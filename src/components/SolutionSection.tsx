@@ -40,9 +40,9 @@ export const SolutionSection: React.FC = () => {
   return (
     <section
       id="services"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#F7F3E9] text-[#070D1A] relative"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#F7F3E9] text-[#070D1A] relative"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl">
@@ -62,7 +62,7 @@ export const SolutionSection: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.05 }}
-              className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#070D1A]"
+              className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#070D1A]"
             >
               The Complete Clinic Growth System
             </motion.h2>
@@ -147,7 +147,7 @@ export const SolutionSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="bg-white rounded-3xl border border-[#070D1A]/10 shadow-[0_18px_48px_rgba(7,13,26,0.08)] p-6 lg:p-8"
+            className="bg-white rounded-3xl border border-[#070D1A]/10 shadow-[0_18px_48px_rgba(7,13,26,0.08)] p-6 sm:p-8 lg:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-5">

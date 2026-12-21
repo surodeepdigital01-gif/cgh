@@ -21,9 +21,9 @@ export const RevenueTeaserSection: React.FC = () => {
   return (
     <section
       id="revenue-prediction"
-      className="scroll-mt-20 py-16 md:py-20 bg-white text-[#0F172A] border-t border-[#E2E8F0] relative overflow-hidden"
+      className="scroll-mt-24 py-16 md:py-20 bg-white text-[#0F172A] border-t border-[#E2E8F0] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#0D9488] mb-3">
@@ -31,7 +31,7 @@ export const RevenueTeaserSection: React.FC = () => {
             <span>1-Year Clinic Growth Projection</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#0F172A] tracking-[-0.01em] leading-[1.12]">
+          <h2 className="text-[clamp(2rem,3.6vw,3rem)] font-serif font-bold text-[#0F172A] tracking-[-0.01em] leading-[1.15]">
             See Your Clinic&apos;s Next 12 Months of Revenue
           </h2>
 
@@ -40,18 +40,18 @@ export const RevenueTeaserSection: React.FC = () => {
           </p>
 
           {/* 3 Proof Stat Pills (unchanged) */}
-          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-4 sm:px-5 py-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs sm:text-sm font-medium text-[#0F172A] max-w-full">
-            <span className="inline-flex items-center gap-2 whitespace-normal sm:whitespace-nowrap">
+          <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 px-5 py-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs sm:text-sm font-medium text-[#0F172A]">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
               <Clock className="w-4 h-4 text-[#0D9488] shrink-0" />
               <span>3 of 4 bookings happen after hours</span>
             </span>
             <span className="hidden sm:inline text-slate-300" aria-hidden="true">|</span>
-            <span className="inline-flex items-center gap-2 whitespace-normal sm:whitespace-nowrap">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
               <CalendarCheck2 className="w-4 h-4 text-[#10B981] shrink-0" />
               <span>82% reminded appointment show-up</span>
             </span>
             <span className="hidden sm:inline text-slate-300" aria-hidden="true">|</span>
-            <span className="inline-flex items-center gap-2 whitespace-normal sm:whitespace-nowrap">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap">
               <Target className="w-4 h-4 text-[#0D9488] shrink-0" />
               <span>4x higher OPD show-up rate benchmark</span>
             </span>
@@ -98,7 +98,7 @@ export const RevenueTeaserSection: React.FC = () => {
           <button
             type="button"
             onClick={handleExploreClick}
-            className="group min-h-[48px] px-5 sm:px-8 py-3.5 rounded-xl bg-[#0D9488] hover:bg-[#10B981] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 text-center transition-colors shadow-[0_10px_28px_rgba(13,148,136,0.25)] cursor-pointer max-w-full whitespace-normal sm:whitespace-nowrap"
+            className="group min-h-[52px] px-8 py-3.5 rounded-xl bg-[#0D9488] hover:bg-[#10B981] text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition-colors shadow-[0_10px_28px_rgba(13,148,136,0.25)] cursor-pointer whitespace-nowrap"
           >
             <span>See Your 12 Months of Future Revenue →</span>
           </button>

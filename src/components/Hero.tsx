@@ -21,13 +21,14 @@ import {
   ExternalLink,
   X,
   Clock,
+  TrendingUp,
 } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   const { navigate } = useRouter();
 
-  const headlinePrefix = 'Predictable High-Ticket Patient Growth';
-  const headlineHighlight = 'for Specialty Clinics.';
+  const headlinePrefix = 'Predictable High-Ticket Patient Growth for';
+  const headlineHighlight = 'Specialty Clinics.';
 
   const [chatStep, setChatStep] = useState(4);
   const [heroTab, setHeroTab] = useState<'demo' | 'audit'>('demo');
@@ -365,10 +366,17 @@ export const Hero: React.FC = () => {
                 />
                 <span className={isInModal ? 'text-[#0B1324]/75' : 'text-[#F7F3E9]/75'}>
                   I agree to Clinic Growth Helpers contacting me about my audit/pricing request under the{' '}
-                  <Link href="/privacy" className="underline text-[#14B8A6] hover:opacity-80">
+                  <Link
+                    href="/privacy"
+                    className={
+                      isInModal
+                        ? 'text-[#0D9488] underline underline-offset-2 font-medium'
+                        : 'text-[#5EEAD4] underline underline-offset-2 font-medium'
+                    }
+                  >
                     Privacy Policy
                   </Link>
-                  . *
+                  .
                 </span>
               </label>
               {fieldErrors.consent && (
@@ -389,7 +397,7 @@ export const Hero: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span>Claim Your Free Growth Audit</span>
+                    <span>Book Free 8:42 PM Audit</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -404,12 +412,12 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative pt-20 pb-12 sm:pt-24 sm:pb-14 lg:pt-24 lg:pb-16 bg-gradient-to-b from-[#070D1A] via-[#0B1324] to-[#0B1324] text-[#F7F3E9] overflow-hidden"
+      className="relative pt-24 pb-14 md:pt-28 md:pb-20 lg:pt-32 lg:pb-24 bg-gradient-to-b from-[#070D1A] via-[#0B1324] to-[#0B1324] text-[#F7F3E9] overflow-hidden"
     >
       {/* Subtle architectural background glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-20 right-0 w-[520px] max-w-full h-[520px] bg-[#14B8A6]/10 rounded-full blur-[160px]" />
-        <div className="absolute bottom-0 left-[-120px] w-[480px] max-w-full h-[480px] bg-[#10B981]/5 rounded-full blur-[160px]" />
+        <div className="absolute -top-20 right-0 w-[520px] h-[520px] bg-[#14B8A6]/10 rounded-full blur-[160px]" />
+        <div className="absolute bottom-0 left-[-120px] w-[480px] h-[480px] bg-[#10B981]/5 rounded-full blur-[160px]" />
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -419,18 +427,18 @@ export const Hero: React.FC = () => {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Authority Positioning, Cleanly Spaced Headline & Dual CTAs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6">
             {/* Eyebrow pill */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111B2E]/90 backdrop-blur-md border border-white/10 text-xs sm:text-[13px] font-medium text-[#14B8A6] max-w-full whitespace-normal sm:whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111B2E]/90 backdrop-blur-md border border-white/10 text-xs font-medium text-[#14B8A6]"
             >
-              <span aria-hidden="true" className="shrink-0">🏥</span>
+              <span aria-hidden="true">🏥</span>
               <span>Trusted by 5+ Specialty Clinics Across India • Kolkata • Pune • Pan-India</span>
             </motion.div>
 
@@ -439,7 +447,7 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="text-3xl sm:text-4xl lg:text-5xl leading-[1.12] tracking-tight font-serif font-bold text-[#FAF8F5] max-w-3xl"
+              className="text-[clamp(2.2rem,4.1vw,3.65rem)] leading-[1.13] tracking-[-0.015em] font-serif font-bold text-[#FAF8F5] max-w-3xl"
             >
               {headlinePrefix}{' '}
               <span className="text-[#14B8A6]">{headlineHighlight}</span>
@@ -452,7 +460,7 @@ export const Hero: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.16 }}
               className="text-base sm:text-lg text-[#F7F3E9]/80 max-w-[65ch] leading-[1.65] font-sans"
             >
-              24/7 trilingual AI front desk in English, Hindi &amp; Bengali + clinic-owned patient acquisition — engineered end-to-end in 14 days.
+              24/7 trilingual AI front desk in English, Hindi &amp; Bengali + clinic-owned acquisition — engineered end-to-end in 14 days.
             </motion.p>
 
             {/* Dual CTAs */}
@@ -476,8 +484,8 @@ export const Hero: React.FC = () => {
                 onClick={() => navigate('/12-month-revenue')}
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#111B2E]/80 hover:bg-[#111B2E] border border-white/15 text-[#FAF8F5] hover:border-[#14B8A6] hover:text-[#14B8A6] font-semibold rounded-xl text-sm transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
+                <TrendingUp className="w-4 h-4 text-[#14B8A6] shrink-0" />
                 <span>See Your 12 Months of Revenue</span>
-                <ArrowRight className="w-4 h-4 text-[#14B8A6] shrink-0" />
               </button>
             </motion.div>
 
@@ -486,20 +494,32 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="pt-5 border-t border-white/10 flex flex-wrap items-center gap-y-2.5 gap-x-5 text-xs sm:text-sm text-[#F7F3E9]/90 font-medium"
+              className="pt-5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3"
             >
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0" />
-                <span>3 of 4 bookings happen after hours</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0" />
-                <span>82% reminded show-up rate</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0" />
-                <span>4× higher OPD show-up benchmark</span>
-              </span>
+              <div className="rounded-xl bg-[#111B2E]/70 border border-white/10 px-3.5 py-2.5">
+                <p className="font-mono text-sm sm:text-base font-bold text-[#14B8A6] tabular-nums">
+                  3 of 4 bookings
+                </p>
+                <p className="text-[11px] text-[#F7F3E9]/75 leading-snug">
+                  happen after clinic hours
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#111B2E]/70 border border-white/10 px-3.5 py-2.5">
+                <p className="font-mono text-sm sm:text-base font-bold text-[#14B8A6] tabular-nums">
+                  82% show-up rate
+                </p>
+                <p className="text-[11px] text-[#F7F3E9]/75 leading-snug">
+                  with automated WhatsApp reminders
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#111B2E]/70 border border-white/10 px-3.5 py-2.5">
+                <p className="font-mono text-sm sm:text-base font-bold text-[#14B8A6] tabular-nums">
+                  4× OPD show-up
+                </p>
+                <p className="text-[11px] text-[#F7F3E9]/75 leading-snug">
+                  benchmark vs manual follow-up
+                </p>
+              </div>
             </motion.div>
           </div>
 

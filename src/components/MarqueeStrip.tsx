@@ -41,7 +41,7 @@ export const MarqueeStrip: React.FC = () => {
       </div>
 
       {/* Compact 5-Client Authority Proof Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
           <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#14B8A6]">
             <ShieldCheck className="w-4 h-4 shrink-0" />

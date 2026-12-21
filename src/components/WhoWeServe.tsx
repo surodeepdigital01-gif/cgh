@@ -59,9 +59,9 @@ export const WhoWeServe: React.FC = () => {
   return (
     <section
       id="who-we-serve"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#070D1A] text-[#FAF8F5] relative border-t border-white/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#070D1A] text-[#FAF8F5] relative border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Interactive Filter Bar */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
@@ -70,7 +70,7 @@ export const WhoWeServe: React.FC = () => {
               <span>Specialty Focus</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
+            <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
               Engineered for Appointment-Led Clinics
             </h2>
 

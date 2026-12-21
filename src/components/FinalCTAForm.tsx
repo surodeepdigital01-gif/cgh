@@ -103,13 +103,13 @@ export const FinalCTAForm: React.FC = () => {
   return (
     <section
       id="book-audit"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#070D1A] to-[#0B1324] text-[#FAF8F5] relative overflow-hidden border-t border-white/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-gradient-to-b from-[#070D1A] to-[#0B1324] text-[#FAF8F5] relative overflow-hidden border-t border-white/10"
     >
       {/* Ambient glows */}
       <div className="absolute top-0 right-0 w-[480px] h-[480px] bg-[#14B8A6]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[480px] h-[480px] bg-[#10B981]/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
@@ -118,7 +118,7 @@ export const FinalCTAForm: React.FC = () => {
               <span>8:42 PM Secret-Shopper Clinic Audit</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
+            <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
               Get Your Free 8:42 PM Secret-Shopper Clinic Audit
             </h2>
 
@@ -144,7 +144,7 @@ export const FinalCTAForm: React.FC = () => {
 
           {/* Right Column: Lead Form */}
           <div className="lg:col-span-6">
-            <div className="bg-[#111B2E]/95 backdrop-blur-xl text-[#FAF8F5] rounded-3xl p-6 lg:p-8 shadow-2xl border border-white/10">
+            <div className="bg-[#111B2E]/95 backdrop-blur-xl text-[#FAF8F5] rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-white/10">
               <AnimatePresence mode="wait">
                 {isSuccess ? (
                   <motion.div
@@ -356,7 +356,7 @@ export const FinalCTAForm: React.FC = () => {
                         />
                         <span className="leading-snug select-none">
                           I agree to Clinic Growth Helpers contacting me about my audit/pricing request under the{' '}
-                          <Link href="/privacy" className="underline text-[#5EEAD4] hover:text-white">
+                          <Link href="/privacy" className="text-[#5EEAD4] underline underline-offset-2 font-medium">
                             Privacy Policy
                           </Link>
                           . *
@@ -381,7 +381,7 @@ export const FinalCTAForm: React.FC = () => {
                         ) : (
                           <>
                             <PhoneCall className="w-4 h-4" />
-                            <span>Claim Your Free Growth Audit</span>
+                            <span>Book Free 8:42 PM Audit</span>
                             <ArrowRight className="w-4 h-4" />
                           </>
                         )}

@@ -3,10 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { RouterProvider, useRouter } from './router/Router.tsx';
-import { applyRouteSeo } from './utils/seo.ts';
 import { Navbar } from './components/Navbar.tsx';
 import { Footer } from './components/Footer.tsx';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
@@ -26,12 +25,14 @@ import { TwelveMonthRevenuePage } from './pages/TwelveMonthRevenuePage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage.tsx';
+import { CookiePolicyPage } from './pages/CookiePolicyPage.tsx';
 import { CompliancePage } from './pages/CompliancePage.tsx';
+import { DpdpCompliancePage } from './pages/DpdpCompliancePage.tsx';
 import { TermsPage } from './pages/TermsPage.tsx';
 import { RefundPolicyPage } from './pages/RefundPolicyPage.tsx';
-import { CookiePolicyPage } from './pages/CookiePolicyPage.tsx';
 import { SpecialtiesPage } from './pages/SpecialtiesPage.tsx';
 import { SpecialtyDetailPage } from './pages/SpecialtyDetailPage.tsx';
+import { applyRouteSeo } from './utils/seo.ts';
 
 const MainLayout: React.FC = () => {
   const { currentPath, navigate } = useRouter();
@@ -86,15 +87,17 @@ const MainLayout: React.FC = () => {
         return <ContactPage />;
       case '/compliance':
         return <CompliancePage />;
+      case '/dpdp-compliance':
+        return <DpdpCompliancePage />;
       case '/privacy':
       case '/privacy-policy':
         return <PrivacyPolicyPage />;
+      case '/cookie-policy':
+        return <CookiePolicyPage />;
       case '/terms':
         return <TermsPage />;
       case '/refund-policy':
         return <RefundPolicyPage />;
-      case '/cookie-policy':
-        return <CookiePolicyPage />;
       default:
         return <HomePage />;
     }

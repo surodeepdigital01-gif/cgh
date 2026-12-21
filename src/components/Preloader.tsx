@@ -39,8 +39,6 @@ export const Preloader: React.FC<{ onComplete?: () => void }> = ({ onComplete })
               <img
                 src="/assets/aistudio/853711482_122147427393242012_2723980234479628581_n_ab7e30f0.jpg"
                 alt="Clinic Growth Helpers Logo"
-                width={64}
-                height={64}
                 className="w-full h-full object-cover scale-[1.16]"
                 referrerPolicy="no-referrer"
               />

@@ -8,13 +8,13 @@ export const CalculatorPage: React.FC = () => {
 
   return (
     <div className="w-full">
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="label-eyebrow text-[#14B8A6] block mb-3">
               Financial Modeling Tool
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.15]">
               Clinic Revenue Leak &amp; Missed-Call Simulator
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-[1.6] max-w-[65ch]">
@@ -25,7 +25,7 @@ export const CalculatorPage: React.FC = () => {
       </section>
 
       <section className="py-16 md:py-20 bg-[#0B1324] border-b border-white/10 text-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <Calculator embedded={false} />
 
           <div className="max-w-5xl mx-auto mt-14 bg-[#111B2E] p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6">
@@ -64,7 +64,7 @@ export const CalculatorPage: React.FC = () => {
 
       <section className="py-16 md:py-20 bg-[#F7F3E9] text-[#070D1A] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#070D1A]">
+          <h2 className="text-[clamp(1.875rem,3.5vw,2.75rem)] font-serif font-bold text-[#070D1A]">
             Want an Exact Secret-Shopper Audit for Your Clinic?
           </h2>
           <p className="text-[#070D1A]/75 text-base sm:text-lg max-w-[65ch] mx-auto leading-[1.6]">

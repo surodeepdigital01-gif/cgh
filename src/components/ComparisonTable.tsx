@@ -7,9 +7,9 @@ export const ComparisonTable: React.FC = () => {
   return (
     <section
       id="comparison"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#0B1324] text-[#FAF8F5] border-t border-white/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#0B1324] text-[#FAF8F5] border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#14B8A6]/10 label-eyebrow text-[#14B8A6] border border-[#14B8A6]/25 mb-3">
@@ -17,7 +17,7 @@ export const ComparisonTable: React.FC = () => {
             <span>Honest Evaluation</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
+          <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
             Done-For-You vs. DIY Software &amp; Generic Agencies
           </h2>
 
@@ -28,7 +28,7 @@ export const ComparisonTable: React.FC = () => {
 
         {/* Comparison Table */}
         <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl border border-white/10 shadow-[0_20px_50px_rgba(3,7,18,0.45)] overflow-hidden">
-          <div className="w-full overflow-x-auto">
+          <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[740px]">
               <thead>
                 <tr className="bg-[#070D1A] border-b border-white/10 label-eyebrow text-[#FAF8F5]/75">

@@ -162,7 +162,7 @@ export const PricingExperience: React.FC<PricingExperienceProps> = ({
         </div>
 
         {/* Main Card Body */}
-        <div className="p-6 lg:p-8 space-y-9">
+        <div className="p-6 sm:p-10 lg:p-12 space-y-9">
           {/* Header & Title */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
             <div className="space-y-2.5 max-w-2xl">
@@ -316,7 +316,7 @@ export const PricingExperience: React.FC<PricingExperienceProps> = ({
       </motion.div>
 
       {/* 12-Month Partnership Billing & ROI Timeline */}
-      <div className="rounded-3xl bg-white border border-[#070D1A]/10 shadow-sm p-6 lg:p-8 space-y-8 text-[#070D1A]">
+      <div className="rounded-3xl bg-white border border-[#070D1A]/10 shadow-sm p-6 sm:p-8 lg:p-10 space-y-8 text-[#070D1A]">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#070D1A]/10 pb-6">
           <div>
             <span className="label-eyebrow text-[#0F8F83] block mb-2">

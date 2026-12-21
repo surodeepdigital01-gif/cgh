@@ -15,7 +15,7 @@ export const siteConfig = {
     tagline: "We help clinics get 50% more patients, online and on autopilot.",
     subheadline:
       "A complete, done-for-you patient acquisition system for modern IVF, dental, orthopaedic, dermatology and eye care clinics. We deploy your high-converting website, WhatsApp booking concierge, 24/7 AI call receptionist, and doctor authority content — so you focus 100% on patient care.",
-    ctaPrimary: "Book Free Growth Audit",
+    ctaPrimary: "Book Free 8:42 PM Audit",
     ctaSecondary: "See How It Works",
     phone: "+91 7863977647 / +91 8293471447",
     phoneNumbers: ["+91 7863977647", "+91 8293471447"],
@@ -48,7 +48,7 @@ export const siteConfig = {
     "Orthopaedic & Physiotherapy",
     "Dermatology (Skin & Hair)",
     "Eye Care & Ophthalmology",
-    "24/7 Trilingual AI Voice",
+    "24/7 Bilingual AI Voice",
     "Zero Missed Calls",
   ],
 
@@ -249,34 +249,34 @@ export const siteConfig = {
     {
       step: "01",
       time: "Days 1–5",
-      title: "Clinic Audit & Infrastructure Build",
+      title: "8:42 PM Audit & Blueprint",
       description:
-        "We run an 8:42 PM secret-shopper speed test on your clinic's phone & WhatsApp lines, register your official Meta WhatsApp API, and build your fast clinic-owned website.",
-      deliverable: "Leakage Audit, Official API & Authority Site",
+        "We run an 8:42 PM secret-shopper speed test on your clinic's phone & WhatsApp lines, audit your local Map Pack ranking, and quantify your monthly inquiry leakage.",
+      deliverable: "Custom Patient Leakage & Opportunity Diagnostic",
     },
     {
       step: "02",
       time: "Days 6–10",
-      title: "AI Call Assistant & Staff Handoff",
+      title: "Turnkey Build & AI Training",
       description:
-        "We deploy your 24/7 trilingual AI Voice Receptionist (English, Hindi & Bengali), activate <5s WhatsApp triage, and run a 45-minute remote handoff with reception.",
-      deliverable: "Trilingual AI Voice & Reception Playbook",
+        "Our engineering team builds your Authority Website, provisions the official Meta WhatsApp Cloud API, and trains your trilingual AI Voice Receptionist on your OPD rules.",
+      deliverable: "Website, Meta Cloud API & AI Voice Infrastructure",
     },
     {
       step: "03",
       time: "Days 11–14",
-      title: "Go Live & Patient Acquisition",
+      title: "Launch & 45-Min Staff Handoff",
       description:
-        "We switch on local SEO, Google Maps dominance, targeted treatment campaigns, call recording CRM, and live 24/7 after-hours booking capture.",
-      deliverable: "Live Multi-Channel Patient Capture",
+        "We conduct one focused 45-minute remote orientation with your reception staff, verify call forwarding, and switch your automated patient capture live.",
+      deliverable: "Live System Deployment & Front-Desk Playbook",
     },
     {
       step: "04",
       time: "Months 2–12",
-      title: "Compounding Growth & Market Dominance",
+      title: "Monthly Strategic Growth Review",
       description:
-        "Ongoing doctor authority reels, automated recalls & reviews, compounding organic rankings, and monthly strategic Zoom growth reviews directly with you.",
-      deliverable: "Monthly Verified Patient Influx & Growth Dashboard",
+        "Every month we reconcile real attended consultations, calls rescued, and patient acquisition momentum on a crisp strategic Zoom review directly with you.",
+      deliverable: "Monthly Verified Attended-Patient Dashboard",
     },
   ],
 
@@ -628,7 +628,7 @@ export const siteConfig = {
     },
     {
       q: "What is the 12-Month Clinic Growth Charter and how are results verified?",
-      a: "We measure success solely through real, attended consultations and billed revenue—never by vanity clicks, impressions, or website traffic. Prior to kickoff, we record your past 90-day baseline consultations and revenue. Under our 12-Month Clinic Growth Charter, if your clinic adheres to agreed operational standards (such as following up on escalated WhatsApp leads and keeping OPD slots open) and has not achieved its agreed target through verified online-sourced patients within 12 months, we continue managing your growth system at zero agency fee until the milestone is reached.",
+      a: "We measure success solely through real, attended consultations and billed revenue—never by vanity clicks, impressions, or website traffic. Prior to kickoff, we record your past 90-day baseline consultations and revenue. Under our 12-Month Clinic Growth Charter, if your clinic adheres to agreed operational standards (such as following up on escalated WhatsApp leads and keeping OPD slots open) and has not recovered its fee through verified online-sourced patients within 12 months, we continue managing your growth system at zero agency fee until the milestone is reached.",
       category: "Commitment & Pricing",
     },
     {
@@ -713,7 +713,7 @@ export const COMMITMENT_TERMS = {
     description:
       "Attended, billed new patients who first reached your clinic through the website, WhatsApp concierge, AI voice line, or search campaigns we build and run.",
     illustrativeLabel: "Illustrative Ramp-Up",
-    trajectoryTitle: "Months 1–12 Growth Trajectory",
+    trajectoryTitle: "0 → 100+ Patients (Months 1–12)",
     milestones: [
       { label: "Month 1: System Live" },
       { label: "Months 2–4: 25+ Patients" },
@@ -780,7 +780,7 @@ export const COMMITMENT_TERMS = {
       description:
         "If the agreed target is not met, there is a clear, limited remedy. It applies only if the clinic kept its side of the agreement.",
       bullets: [
-        "Condition: at the end of month 12, the clinic has not reached its agreed written 12-month growth target through online-sourced revenue, and the clinic met its Pillar 2 commitments as shown in the monthly tracking log.",
+        "Condition: at the end of month 12, the clinic has not achieved the agreed attended-patient growth target through online-sourced consultations, and the clinic met its Pillar 2 commitments as shown in the monthly tracking log.",
         `Remedy: we add ${COMMITMENT_FREE_MONTHS} month(s) of the same service at no fee, with the same tracking and review calls.`,
         "How to claim: write to us within 15 days of the month-12 report. We reply in writing within 7 days.",
         "The remedy applies once per engagement, and any further work after that is agreed separately.",

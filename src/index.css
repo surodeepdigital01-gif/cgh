@@ -30,13 +30,11 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     scrollbar-width: none;
     -ms-overflow-style: none;
     background-color: #070D1A;
     overflow-x: clip;
-    max-width: 100%;
   }
 
   body {
@@ -51,15 +49,10 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     overflow-x: clip;
-    max-width: 100%;
-  }
-
-  img {
-    max-width: 100%;
   }
 
   section {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 96px;
   }
 
   html::-webkit-scrollbar,
@@ -85,14 +78,13 @@
   }
 
   h1 {
-    font-size: clamp(1.875rem, 3.4vw, 3rem);
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
     line-height: 1.12;
-    letter-spacing: -0.02em;
   }
 
   h2 {
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
-    line-height: 1.2;
+    font-size: clamp(1.875rem, 3.3vw, 2.875rem);
+    line-height: 1.16;
   }
 
   .font-mono {
@@ -108,15 +100,6 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   line-height: 1.25;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }
 
 .glass-slate {

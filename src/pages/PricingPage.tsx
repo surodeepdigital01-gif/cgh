@@ -6,8 +6,8 @@ import {
   BillingOptionId,
 } from '../components/PricingExperience.tsx';
 import { RevenuePredictionSection } from '../components/RevenuePredictionSection.tsx';
-import { submitLeadForm, LeadFormData } from '../utils/formSubmit.ts';
 import { trackEvent } from '../utils/analytics.ts';
+import { submitLeadForm, LeadFormData } from '../utils/formSubmit.ts';
 import { FORM_FALLBACK_WHATSAPP } from '../config/siteConfig.ts';
 import {
   ShieldCheck,
@@ -133,7 +133,10 @@ export const PricingPage: React.FC = () => {
       const matched =
         SPECIALTY_OPTIONS.find((s) => s.label === formData.specialty) ||
         SPECIALTY_OPTIONS[0];
-      trackEvent('pricing_form_submit', { specialty: matched.id, city: formData.city.trim() });
+      trackEvent('pricing_form_submit', {
+        specialty: matched.id,
+        city: formData.city.trim(),
+      });
       setUnlocked({
         clinic: formData.clinic.trim(),
         nicheId: matched.id,
@@ -171,14 +174,14 @@ export const PricingPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block">
-              Private Partner Access &amp; Asset Ownership
+              Private Partnership &amp; Asset Ownership
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
-              Private Annual Clinic Growth Plan
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.15]">
+              Private Annual Partnership Details
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg leading-relaxed max-w-[65ch]">
               Fill in your clinic details to unlock our single all-inclusive 12-month Revenue Dominance System—built for all 5 high-ticket specialties with 100% permanent clinic asset ownership.
@@ -189,7 +192,7 @@ export const PricingPage: React.FC = () => {
 
       {/* Main Lead-Gated Pricing Experience */}
       <section className="py-16 md:py-20 bg-[#F7F3E9] text-[#070D1A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {!unlocked ? (
             /* FORM-UNLOCK GATE (before submission: pricing & projections remain hidden) */
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -215,7 +218,7 @@ export const PricingPage: React.FC = () => {
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
-                    <span>Complete 12-month growth models across all 5 specialties</span>
+                    <span>Detailed 12-month growth projections across all 5 specialties</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-0.5" />
@@ -233,7 +236,7 @@ export const PricingPage: React.FC = () => {
                       Pricing Card &amp; Growth Calculator Locked
                     </p>
                     <p className="text-xs text-[#070D1A]/65">
-                      Submit the form to unlock the complete annual plan breakdown and 1-year projection model.
+                      Submit the form to unlock your private annual partnership breakdown and 1-year projection model.
                     </p>
                   </div>
                 </div>
@@ -410,10 +413,10 @@ export const PricingPage: React.FC = () => {
                       />
                       <span>
                         I agree to Clinic Growth Helpers contacting me about my audit/pricing request under the{' '}
-                        <Link href="/privacy" className="underline text-[#5EEAD4] hover:text-white">
+                        <Link href="/privacy" className="text-[#5EEAD4] underline underline-offset-2 font-medium">
                           Privacy Policy
                         </Link>
-                        . *
+                        .
                       </span>
                     </label>
                     {fieldErrors.consent && (
@@ -459,7 +462,7 @@ export const PricingPage: React.FC = () => {
             </div>
           ) : (
             /* UNLOCKED STATE: Status bar + Single Pricing Card + Timeline + ROI Banner + Growth Projections */
-            <div ref={unlockedRef} className="space-y-12 scroll-mt-20">
+            <div ref={unlockedRef} className="space-y-12 scroll-mt-24">
               {/* Unlocked Confirmation Bar */}
               <div className="rounded-2xl bg-[#0B1324] text-[#FAF8F5] border border-[#14B8A6]/45 px-5 sm:px-7 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
                 <div className="flex items-start sm:items-center gap-3 text-sm sm:text-[15px]">
@@ -543,7 +546,7 @@ export const PricingPage: React.FC = () => {
                 Backed by Our 12-Month Clinic Growth Charter
               </h3>
               <p className="text-sm text-[#FAF8F5]/75 leading-relaxed">
-                100 attended new patients target backed by a written baseline audit and zero-fee service continuation remedy.
+                100 attended new patients and sustained clinic growth target backed by a written baseline audit and zero-fee service continuation remedy.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

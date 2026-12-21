@@ -1,13 +1,13 @@
-export type CookieConsentStatus = 'accepted' | 'rejected' | null;
+export type CookieConsentValue = 'accepted' | 'rejected' | null;
 
-export const COOKIE_CONSENT_KEY = 'cgh_cookie_consent_v1';
-export const COOKIE_PREFERENCES_EVENT = 'cgh:open-cookie-preferences';
-
-export type AnalyticsEventName =
+export type TrackableEventName =
   | 'revenue_tab_click'
   | 'pricing_form_submit'
   | 'whatsapp_click'
   | 'audit_booked';
+
+const CONSENT_STORAGE_KEY = 'cgh_cookie_consent_v1';
+const CONSENT_EVENT_NAME = 'cgh:cookie-consent-change';
 
 declare global {
   interface Window {
@@ -17,55 +17,81 @@ declare global {
   }
 }
 
-export function getCookieConsent(): CookieConsentStatus {
+export function getCookieConsent(): CookieConsentValue {
   if (typeof window === 'undefined') return null;
   try {
-    const val = window.localStorage.getItem(COOKIE_CONSENT_KEY);
+    const val = window.localStorage.getItem(CONSENT_STORAGE_KEY);
     if (val === 'accepted' || val === 'rejected') return val;
+    return null;
   } catch {
     return null;
   }
-  return null;
 }
 
-export function setCookieConsent(status: 'accepted' | 'rejected'): void {
+export function hasAnalyticsConsent(): boolean {
+  return getCookieConsent() === 'accepted';
+}
+
+export function setCookieConsent(value: 'accepted' | 'rejected'): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(COOKIE_CONSENT_KEY, status);
+    window.localStorage.setItem(CONSENT_STORAGE_KEY, value);
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT_NAME, { detail: value }));
+  } catch {
+    // Ignore storage quota/privacy errors
+  }
+}
+
+export function clearCookieConsent(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(CONSENT_STORAGE_KEY);
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT_NAME, { detail: null }));
   } catch {
     // Ignore storage errors
   }
-  if (status === 'accepted') {
-    window.dataLayer = window.dataLayer || [];
-  }
 }
 
-export function openCookiePreferences(): void {
-  if (typeof window === 'undefined') return;
-  window.dispatchEvent(new CustomEvent(COOKIE_PREFERENCES_EVENT));
+export function onCookieConsentChange(
+  callback: (value: CookieConsentValue) => void
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const handler = (event: Event) => {
+    const custom = event as CustomEvent<CookieConsentValue>;
+    callback(custom.detail ?? getCookieConsent());
+  };
+  window.addEventListener(CONSENT_EVENT_NAME, handler);
+  return () => window.removeEventListener(CONSENT_EVENT_NAME, handler);
 }
 
 /**
  * Consent-gated event dispatcher.
- * Strictly blocks analytics / advertising pixel events unless the visitor explicitly accepted non-essential cookies.
+ * Strictly blocks analytics / ad pixel events until the visitor clicks "Accept All".
  */
 export function trackEvent(
-  eventName: AnalyticsEventName,
+  eventName: TrackableEventName,
   params?: Record<string, string | number | boolean>
 ): void {
   if (typeof window === 'undefined') return;
-  if (getCookieConsent() !== 'accepted') return;
+  if (!hasAnalyticsConsent()) return;
+
+  const payload = {
+    event: eventName,
+    ...(params || {}),
+    timestamp: new Date().toISOString(),
+  };
 
   try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, params || {});
-    } else if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({ event: eventName, ...(params || {}) });
     }
     if (typeof window.fbq === 'function') {
       window.fbq('trackCustom', eventName, params || {});
     }
   } catch {
-    // Never disrupt UX for analytics failures
+    // Never disrupt UX if analytics fails
   }
 }

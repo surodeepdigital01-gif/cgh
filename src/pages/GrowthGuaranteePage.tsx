@@ -28,8 +28,8 @@ export const GrowthGuaranteePage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-xs font-mono text-[#FAF8F5]/60 mb-4 flex items-center gap-2 flex-wrap">
             <Link href="/" className="hover:text-[#14B8A6] transition-colors">
               Home
@@ -41,7 +41,7 @@ export const GrowthGuaranteePage: React.FC = () => {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block mb-2">
               12-Month Growth Charter
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.15]">
               Our 12-Month Clinic Growth Charter
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-relaxed">

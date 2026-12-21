@@ -388,7 +388,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
             />
             <span className="leading-snug select-none">
               I agree to Clinic Growth Helpers contacting me about my audit/pricing request under the{' '}
-              <Link href="/privacy" className="underline text-[#0D9488] font-medium hover:text-[#0F172A]">
+              <Link href="/privacy" className="text-[#0D9488] font-semibold underline underline-offset-2">
                 Privacy Policy
               </Link>
               . *
@@ -400,29 +400,28 @@ export const BookingForm: React.FC<BookingFormProps> = ({
         </div>
 
         <div className="pt-2 space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 min-h-[48px] py-3.5 px-6 bg-[#14B8A6] hover:bg-[#10B981] disabled:opacity-75 disabled:cursor-not-allowed text-[#070D1A] font-semibold rounded-xl shadow-md transition-colors text-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="md:col-span-7 w-full min-h-[48px] py-3.5 px-6 bg-[#14B8A6] hover:bg-[#10B981] disabled:opacity-75 disabled:cursor-not-allowed text-[#070D1A] font-semibold rounded-xl shadow-md transition-colors text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSubmitting ? (
                 <span className="flex items-center gap-2">
                   <span className="w-4 h-4 border-2 border-[#070D1A]/40 border-t-[#070D1A] rounded-full animate-spin" />
-                  <span>Scheduling Audit...</span>
+                  <span>Booking 8:42 PM Audit...</span>
                 </span>
               ) : (
                 <>
-                  <span>Book Free 8:42 PM Clinic Audit</span>
+                  <span>Book Free 8:42 PM Audit</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-[#0D9488]/[0.08] border border-[#0D9488]/25 text-xs text-[#0F172A] leading-relaxed">
-            <strong className="text-[#0D9488] font-semibold">What happens next: </strong>
-            We run your 8:42 PM test call and send your custom leakage report within 24 hours.
+            <div className="md:col-span-5 rounded-xl bg-[#FBF7F0] border border-[#E2E8F0] px-3.5 py-2.5 text-[11px] text-[#0F172A]/80 leading-snug">
+              <strong className="text-[#0F172A] block font-semibold">What happens next:</strong>
+              We run your 8:42 PM test call and send your custom leakage report within 24 hours.
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between text-xs text-[#070D1A]/60 gap-2 pt-2 border-t border-[#070D1A]/10">
@@ -430,7 +429,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#14B8A6]" />
               <span>100% Confidential · Zero aggressive sales pitch</span>
             </span>
-            <span>Scoped specifically for your clinic specialty</span>
+            <span>DPDP Act 2023 compliant · Data minimized</span>
           </div>
         </div>
       </form>

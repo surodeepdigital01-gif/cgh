@@ -55,8 +55,8 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
   return (
     <div className="w-full">
       {/* 1. Hero Section */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 relative overflow-hidden border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-18 relative overflow-hidden border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-2 label-eyebrow text-[#14B8A6]">
               <Link href="/specialties" className="hover:underline text-[#FAF8F5]/75 min-h-[44px] inline-flex items-center">
@@ -66,7 +66,7 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
               <span>{specialty.shortName}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.15]">
               {specialty.name}
             </h1>
 
@@ -98,12 +98,12 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
 
       {/* 2. Common Bottlenecks */}
       <section className="py-16 md:py-20 bg-[#F7F3E9] border-b border-[#070D1A]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="inline-block label-eyebrow text-[#0F8F83] bg-[#14B8A6]/10 px-3 py-1 rounded-lg mb-3">
               Common Growth Bottlenecks
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#070D1A] tracking-[-0.01em] leading-tight">
+            <h2 className="text-[clamp(1.875rem,3.5vw,2.75rem)] font-serif font-bold text-[#070D1A] tracking-[-0.01em] leading-[1.18]">
               Where clinics in this specialty lose patients online
             </h2>
           </div>
@@ -136,12 +136,12 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
 
       {/* 3. Tailored 5-Element Architecture */}
       <section className="py-16 md:py-20 bg-[#0B1324] text-[#FAF8F5] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="label-eyebrow text-[#14B8A6] block mb-2">
               Tailored Architecture
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-tight">
+            <h2 className="text-[clamp(1.875rem,3.5vw,2.75rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.18]">
               Our system for {specialty.shortName}
             </h2>
           </div>
@@ -188,12 +188,12 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
 
       {/* 4. Sample Patient Journey */}
       <section className="py-16 md:py-20 bg-[#FAF8F5] border-b border-[#070D1A]/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
             <span className="label-eyebrow text-[#0F8F83] block mb-2">
               Illustrative Patient Conversion Timeline
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#070D1A]">
+            <h2 className="text-[clamp(1.875rem,3.5vw,2.75rem)] font-serif font-bold text-[#070D1A]">
               Sample patient journey
             </h2>
           </div>
@@ -280,7 +280,7 @@ export const SpecialtyDetailPage: React.FC<SpecialtyDetailPageProps> = ({ slug: 
 
       {/* 6. Other Specialties Strip */}
       <section className="py-14 bg-[#0B1324] text-[#FAF8F5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <h3 className="font-serif font-bold text-lg text-[#FAF8F5]">
               Explore other clinical specialties

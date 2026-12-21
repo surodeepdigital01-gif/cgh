@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from '../router/Router.tsx';
 import { siteConfig } from '../config/siteConfig.ts';
+import { trackEvent } from '../utils/analytics.ts';
 import {
   Phone,
   Mail,
@@ -44,7 +45,7 @@ export const Footer: React.FC<FooterProps> = () => {
     { label: 'Cookie Policy', href: '/cookie-policy' },
     { label: 'Terms of Service', href: '/terms' },
     { label: 'Refund & Cancellation Policy', href: '/refund-policy' },
-    { label: 'DPDP Data Compliance', href: '/compliance' },
+    { label: 'DPDP Data Compliance', href: '/dpdp-compliance', hasDot: true },
   ];
 
   const trustBadges = [
@@ -59,10 +60,10 @@ export const Footer: React.FC<FooterProps> = () => {
       {/* Subtle Ambient Top Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] max-w-full h-48 bg-[#14B8A6]/[0.05] blur-[110px] rounded-full"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-48 bg-[#14B8A6]/[0.05] blur-[110px] rounded-full"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 font-sans">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 font-sans">
         {/* TIER 1: TOP PRE-FOOTER CONVERSION BAR */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -99,6 +100,7 @@ export const Footer: React.FC<FooterProps> = () => {
               href="https://wa.me/918293471447"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { location: 'footer_cta' })}
               className="min-h-[46px] px-5 py-3 bg-[#0F172A]/80 hover:bg-white/[0.08] text-[#F7F3E9] border border-white/15 hover:border-[#14B8A6]/50 font-medium text-sm rounded-xl transition-colors duration-200 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
             >
               <MessageSquare className="w-4 h-4 text-[#14B8A6]" />
@@ -119,8 +121,6 @@ export const Footer: React.FC<FooterProps> = () => {
                 <img
                   src="/assets/aistudio/853711482_122147427393242012_2723980234479628581_n_ab7e30f0.jpg"
                   alt="Clinic Growth Helpers Logo"
-                  width={40}
-                  height={40}
                   className="w-full h-full object-cover scale-[1.16]"
                   referrerPolicy="no-referrer"
                 />
@@ -234,8 +234,8 @@ export const Footer: React.FC<FooterProps> = () => {
             </div>
           </div>
 
-          {/* System (lg:col-span-3) */}
-          <div className="lg:col-span-3">
+          {/* System (lg:col-span-2) */}
+          <div className="lg:col-span-2">
             <h4 className="text-xs font-semibold text-[#F7F3E9] uppercase tracking-wider mb-5">
               System
             </h4>
@@ -244,7 +244,7 @@ export const Footer: React.FC<FooterProps> = () => {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#14B8A6] transition-colors whitespace-nowrap inline-block"
+                    className="hover:text-[#14B8A6] transition-colors inline-block"
                   >
                     {item.label}
                   </Link>
@@ -260,10 +260,10 @@ export const Footer: React.FC<FooterProps> = () => {
             </h4>
             <ul className="space-y-3 text-sm text-slate-300/80">
               {specialtyLinks.map((item) => (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#14B8A6] transition-colors whitespace-nowrap inline-block"
+                    className="hover:text-[#14B8A6] transition-colors inline-block"
                   >
                     {item.label}
                   </Link>
@@ -281,8 +281,8 @@ export const Footer: React.FC<FooterProps> = () => {
             </ul>
           </div>
 
-          {/* Company & Legal (lg:col-span-2) */}
-          <div className="lg:col-span-2">
+          {/* Company & Legal (lg:col-span-3) */}
+          <div className="lg:col-span-3">
             <h4 className="text-xs font-semibold text-[#F7F3E9] uppercase tracking-wider mb-5">
               Company &amp; Legal
             </h4>
@@ -291,9 +291,15 @@ export const Footer: React.FC<FooterProps> = () => {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="hover:text-[#14B8A6] transition-colors whitespace-nowrap inline-block"
+                    className="hover:text-[#14B8A6] transition-colors inline-flex items-center gap-2"
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {'hasDot' in item && item.hasDot && (
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full bg-[#10B981] shrink-0"
+                      />
+                    )}
                   </Link>
                 </li>
               ))}
@@ -328,13 +334,13 @@ export const Footer: React.FC<FooterProps> = () => {
           </p>
 
           {/* Bottom Bar (with right-side clearance for FloatingWhatsApp widget) */}
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-6 border-t border-white/10 text-xs text-slate-400 pr-0 sm:pr-24">
-            <div className="space-y-1">
-              <p className="whitespace-nowrap">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 border-t border-white/10 text-xs text-slate-400 pr-0 sm:pr-24">
+            <div className="space-y-1 text-center sm:text-left">
+              <p>
                 © {currentYear} {siteConfig.brand.name}. All rights reserved.
               </p>
-              <p className="text-[11px] text-slate-500">
-                Legal Entity: [Registered Entity Name] · Kolkata, West Bengal, India · GSTIN: [GSTIN Placeholder]
+              <p className="text-[11px] font-mono text-slate-500">
+                Legal Entity: Clinic Growth Helpers [Registered Entity Name] · Kolkata, West Bengal, India · GSTIN: [GSTIN Pending]
               </p>
             </div>
 

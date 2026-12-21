@@ -47,7 +47,7 @@ export const Calculator: React.FC<CalculatorProps> = ({ embedded = false }) => {
   };
 
   return (
-    <div id="leak-calculator" className={`scroll-mt-20 w-full ${embedded ? '' : 'max-w-5xl mx-auto'}`}>
+    <div id="leak-calculator" className={`scroll-mt-24 w-full ${embedded ? '' : 'max-w-5xl mx-auto'}`}>
       <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl border border-white/10 shadow-[0_24px_60px_rgba(3,7,18,0.55)] overflow-hidden text-[#FAF8F5]">
         {/* Header Bar */}
         <div className="px-6 py-5 sm:px-8 sm:py-6 border-b border-white/10 bg-[#0B1324] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -66,7 +66,7 @@ export const Calculator: React.FC<CalculatorProps> = ({ embedded = false }) => {
         </div>
 
         {/* Body Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 lg:p-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8 lg:p-10 items-stretch">
           {/* Left: 3 Sliders */}
           <div className="lg:col-span-7 space-y-7 flex flex-col justify-center">
             {/* Slider 1: Missed Calls / Late WhatsApp Inquiries per Day */}

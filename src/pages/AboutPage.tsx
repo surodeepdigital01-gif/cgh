@@ -23,13 +23,13 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block">
               Our Mission &amp; Engineering Standard
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.15]">
               Eliminating the 28%+ After-Hours Call Leak for Indian Clinics
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg leading-relaxed max-w-[65ch]">
@@ -119,9 +119,7 @@ export const AboutPage: React.FC = () => {
                     <img
                       src={FOUNDER.photo}
                       alt={FOUNDER.name}
-                      width={176}
-                      height={176}
-                      className="w-36 h-36 sm:w-44 sm:h-44 max-w-full rounded-2xl object-cover shadow-md border-2 border-white ring-1 ring-[#070D1A]/10"
+                      className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover shadow-md border-2 border-white ring-1 ring-[#070D1A]/10"
                     />
                   )}
                   <div className="space-y-1">

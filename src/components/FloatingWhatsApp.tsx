@@ -10,11 +10,11 @@ export const FloatingWhatsApp: React.FC = () => {
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    trackEvent('whatsapp_click', { source: 'floating_widget' });
     const encoded = encodeURIComponent(
       msg.trim() ||
         'Hello Clinic Growth Helpers, I run a healthcare clinic in India and would like to learn more about your done-for-you patient growth system.'
     );
+    trackEvent('whatsapp_click', { location: 'floating_widget' });
     window.open(`https://wa.me/918293471447?text=${encoded}`, '_blank');
     setIsOpen(false);
   };

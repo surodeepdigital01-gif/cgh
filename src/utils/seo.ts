@@ -1,118 +1,151 @@
-export interface PageSeoMeta {
+const SITE_URL = 'https://clinicgrowthhelpers.com';
+const SITE_NAME = 'Clinic Growth Helpers';
+
+interface RouteSeoMeta {
   title: string;
   description: string;
+  canonicalPath: string;
 }
 
-const DEFAULT_META: PageSeoMeta = {
-  title: 'Clinic Growth Helpers | Patient Acquisition for Clinics',
+const DEFAULT_META: RouteSeoMeta = {
+  title: 'Clinic Growth Helpers | Patient Acquisition Systems for Specialty Clinics',
   description:
-    'Turn missed after-hours calls and WhatsApp inquiries into booked patients for specialty clinics across Kolkata and India in 14 days.',
+    'Done-for-you authority websites, 24/7 WhatsApp concierge, trilingual AI voice receptionists (English, Hindi & Bengali), and patient acquisition systems for Indian specialty clinics.',
+  canonicalPath: '/',
 };
 
-const ROUTE_META: Record<string, PageSeoMeta> = {
+const ROUTE_META: Record<string, RouteSeoMeta> = {
   '/': DEFAULT_META,
   '/services': {
-    title: 'Services | Clinic Growth Helpers',
+    title: 'Services | Authority Website, WhatsApp & AI Receptionist | Clinic Growth Helpers',
     description:
-      'Explore our clinic-owned websites, 24/7 Meta WhatsApp API, trilingual AI voice receptionist, ads, doctor reels, and CRM systems.',
+      'Explore all 5 turnkey growth pillars engineered in 14 days: clinic-owned website, official Meta WhatsApp Cloud API, trilingual AI voice receptionist, doctor authority studio, and acquisition engine.',
+    canonicalPath: '/services',
   },
   '/specialties': {
-    title: 'Specialty Clinic Systems | Clinic Growth Helpers',
+    title: 'Specialty Clinic Growth Systems | Clinic Growth Helpers',
     description:
-      'Tailored patient acquisition workflows for Orthopedics, IVF & Fertility, Hair Transplant, Dental Implants, and Aesthetic Dermatology.',
+      'Tailored patient acquisition and 24/7 AI front-desk workflows for IVF, dental implants & aligners, orthopaedics, dermatology & hair restoration, and eye care clinics across India.',
+    canonicalPath: '/specialties',
+  },
+  '/specialties/ivf-fertility': {
+    title: 'IVF & Fertility Clinic Growth System | Clinic Growth Helpers',
+    description:
+      'Discreet 24/7 WhatsApp counseling triage, trilingual AI voice receptionist, and DPDP-compliant appointment booking for IVF & fertility centres in India.',
+    canonicalPath: '/specialties/ivf-fertility',
+  },
+  '/specialties/dental': {
+    title: 'Dental Clinics & Chains Growth System | Clinic Growth Helpers',
+    description:
+      'Instant booking for implants & aligners, multi-branch chair routing, and automated 6-month hygiene recalls for dental clinics across India.',
+    canonicalPath: '/specialties/dental',
+  },
+  '/specialties/orthopaedic-physiotherapy': {
+    title: 'Orthopaedic & Physiotherapy Clinic Growth System | Clinic Growth Helpers',
+    description:
+      '24/7 acute pain triage, OPD booking, X-ray/MRI pre-qualification, and physiotherapy adherence follow-ups for orthopaedic clinics across India.',
+    canonicalPath: '/specialties/orthopaedic-physiotherapy',
+  },
+  '/specialties/dermatology': {
+    title: 'Dermatology, Skin & Hair Clinic Growth System | Clinic Growth Helpers',
+    description:
+      'Automated skin vs hair restoration triage, trilingual AI call answering, and NMC-compliant authority building for dermatology practices.',
+    canonicalPath: '/specialties/dermatology',
+  },
+  '/specialties/eye-care': {
+    title: 'Eye Care & LASIK Clinic Growth System | Clinic Growth Helpers',
+    description:
+      'LASIK suitability qualification, family-coordinated cataract scheduling, and post-procedure checkup reminders for ophthalmology practices.',
+    canonicalPath: '/specialties/eye-care',
   },
   '/how-it-works': {
-    title: 'How It Works (14-Day Playbook) | Clinic Growth Helpers',
+    title: 'How It Works — 14-Day Turnkey Launch | Clinic Growth Helpers',
     description:
-      'Launch your clinic growth engine in 14 days with only 45 minutes of doctor time and a 45-minute reception team handoff.',
+      'See how we launch your clinic growth engine in 14 days with only 45 minutes of doctor time plus a 45-minute remote handoff for your reception team.',
+    canonicalPath: '/how-it-works',
   },
   '/12-month-revenue': {
-    title: '12-Month Revenue Projection | Clinic Growth Helpers',
+    title: 'Your Clinic’s Next 12 Months of Revenue | Clinic Growth Helpers',
     description:
-      'Explore 2026 Kolkata and Indian specialty clinic benchmarks to model your clinic’s incremental 12-month patient revenue potential.',
+      'Explore 2026 Kolkata and Indian specialty benchmarks for Orthopedics, IVF, Hair Transplant, Dental Implants, and Aesthetic Dermatology.',
+    canonicalPath: '/12-month-revenue',
   },
   '/12-month-growth-charter': {
     title: 'Our 12-Month Clinic Growth Charter | Clinic Growth Helpers',
     description:
-      'Read our written baseline audit rules, operational targets, zero-fee continuation remedy, and 100% clinic asset ownership charter.',
+      'Read our written 12-Month Clinic Growth Charter defining baseline audits, mutual operational standards, monthly reconciliation, and continued service remedy.',
+    canonicalPath: '/12-month-growth-charter',
   },
   '/pricing': {
-    title: 'Private Pricing Access | Clinic Growth Helpers',
+    title: 'Private Annual Partnership Details | Clinic Growth Helpers',
     description:
-      'Verify your clinic details to unlock private annual partnership details and specialty growth models for high-ticket Indian clinics.',
+      'Verify your clinic details to unlock private annual partnership details, full deliverables, and 100% permanent clinic asset ownership terms.',
+    canonicalPath: '/pricing',
+  },
+  '/calculator': {
+    title: 'Clinic Inquiry Leakage Estimator | Clinic Growth Helpers',
+    description:
+      'Estimate how many potential patients your clinic loses to missed OPD calls and delayed WhatsApp replies.',
+    canonicalPath: '/calculator',
   },
   '/about': {
     title: 'About Us | Clinic Growth Helpers',
     description:
-      'Kolkata and India healthcare growth engineering team focused on eliminating after-hours call leaks with NMC-compliant transparency.',
+      'Meet the engineering team building NMC-compliant, clinic-owned patient acquisition and trilingual AI front-desk systems across Kolkata and India.',
+    canonicalPath: '/about',
   },
   '/contact': {
-    title: 'Book Free Clinic Audit | Clinic Growth Helpers',
+    title: 'Book Your Free 8:42 PM Secret-Shopper Clinic Audit | Clinic Growth Helpers',
     description:
-      'Request your free 8:42 PM secret-shopper clinic audit via WhatsApp or email hello@clinicgrowthhelpers.com.',
+      'Request a complimentary 8:42 PM secret-shopper clinic audit on your phone and WhatsApp lines and receive your custom leakage report in 24 hours.',
+    canonicalPath: '/contact',
   },
   '/privacy': {
     title: 'DPDP Privacy Policy | Clinic Growth Helpers',
     description:
-      'How Clinic Growth Helpers protects prospective patient inquiries under India’s Digital Personal Data Protection (DPDP) Act 2023.',
+      'Read how Clinic Growth Helpers collects, protects, and handles clinic and inquiry data under India’s DPDP Act 2023.',
+    canonicalPath: '/privacy',
   },
   '/privacy-policy': {
     title: 'DPDP Privacy Policy | Clinic Growth Helpers',
     description:
-      'How Clinic Growth Helpers protects prospective patient inquiries under India’s Digital Personal Data Protection (DPDP) Act 2023.',
+      'Read how Clinic Growth Helpers collects, protects, and handles clinic and inquiry data under India’s DPDP Act 2023.',
+    canonicalPath: '/privacy',
   },
-  '/compliance': {
-    title: 'DPDP & NMC Compliance | Clinic Growth Helpers',
+  '/cookie-policy': {
+    title: 'Cookie & Storage Policy | Clinic Growth Helpers',
     description:
-      'NMC medical ethics compliance, Meta Cloud API governance, and DPDP Act 2023 data safeguards for Indian specialty clinics.',
+      'Manage DPDP Act 2023 cookie preferences and inspect essential storage versus optional consent-gated analytics on clinicgrowthhelpers.com.',
+    canonicalPath: '/cookie-policy',
   },
   '/terms': {
     title: 'Terms of Service | Clinic Growth Helpers',
     description:
-      'Commercial engagement terms, scope boundaries, NMC standards, and clinic asset ownership for Clinic Growth Helpers partnerships.',
+      'Review the engagement terms, NMC compliance standards, and clinic asset ownership commitments of Clinic Growth Helpers.',
+    canonicalPath: '/terms',
   },
   '/refund-policy': {
     title: 'Refund & Cancellation Policy | Clinic Growth Helpers',
     description:
-      'Clear cancellation terms, direct ad spend billing policy, and complete clinic asset handover procedures upon agreement conclusion.',
+      'Review clear cancellation, refund eligibility, and permanent clinic asset handover policies for Clinic Growth Helpers partner clinics.',
+    canonicalPath: '/refund-policy',
   },
-  '/cookie-policy': {
-    title: 'Cookie Policy | Clinic Growth Helpers',
+  '/compliance': {
+    title: 'NMC Ethics & DPDP Data Compliance | Clinic Growth Helpers',
     description:
-      'Manage essential browser storage and consent-gated analytics cookies under India’s DPDP Act 2023 on Clinic Growth Helpers.',
+      'How Clinic Growth Helpers safeguards physician reputation under NMC guidelines and India’s Digital Personal Data Protection Act 2023.',
+    canonicalPath: '/compliance',
+  },
+  '/dpdp-compliance': {
+    title: 'DPDP Data Compliance | Clinic Growth Helpers',
+    description:
+      'Clinic-first ownership, explicit consent safeguards, Fiduciary vs. Processor roles, and DPDP data request workflow under India’s DPDP Act, 2023.',
+    canonicalPath: '/dpdp-compliance',
   },
 };
 
-const SPECIALTY_TITLES: Record<string, PageSeoMeta> = {
-  'ivf-fertility': {
-    title: 'IVF & Fertility Growth System | Clinic Growth Helpers',
-    description:
-      'Discreet 24/7 trilingual counseling triage, WhatsApp concierge, and ethical patient acquisition built for IVF and fertility centers.',
-  },
-  dental: {
-    title: 'Dental Implants & Aligners | Clinic Growth Helpers',
-    description:
-      '24/7 chair-side booking, multi-branch routing, and automated hygiene recall workflows for dental clinics and chains in India.',
-  },
-  dermatology: {
-    title: 'Dermatology & Hair Transplant | Clinic Growth Helpers',
-    description:
-      'Instant inquiry triage for aesthetic dermatology and hair transplant clinics with automated follow-ups and seasonal campaigns.',
-  },
-  'orthopaedic-physiotherapy': {
-    title: 'Orthopedics & Joint Growth | Clinic Growth Helpers',
-    description:
-      'Urgent joint pain triage, trilingual English/Hindi/Bengali voice reception, and automated OPD scheduling for orthopedic clinics.',
-  },
-  'eye-care': {
-    title: 'Eye Care & LASIK Growth | Clinic Growth Helpers',
-    description:
-      'LASIK suitability screening funnels, family-coordinated cataract scheduling, and 24/7 patient intake for ophthalmology clinics.',
-  },
-};
-
-function setMetaTag(selector: string, attr: 'name' | 'property', key: string, content: string) {
-  let el = document.querySelector(selector);
+function setMetaTag(attr: 'name' | 'property', key: string, content: string): void {
+  let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attr, key);
@@ -121,31 +154,34 @@ function setMetaTag(selector: string, attr: 'name' | 'property', key: string, co
   el.setAttribute('content', content);
 }
 
-export function applyRouteSeo(pathname: string) {
-  if (typeof document === 'undefined') return;
-  const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
-
-  let meta: PageSeoMeta = ROUTE_META[cleanPath] || DEFAULT_META;
-  if (cleanPath.startsWith('/specialties/')) {
-    const slug = cleanPath.replace('/specialties/', '');
-    meta = SPECIALTY_TITLES[slug] || ROUTE_META['/specialties'];
+function setCanonical(url: string): void {
+  let el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', 'canonical');
+    document.head.appendChild(el);
   }
+  el.setAttribute('href', url);
+}
+
+export function applyRouteSeo(pathname: string): void {
+  if (typeof document === 'undefined') return;
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+  const meta =
+    ROUTE_META[normalized] ||
+    (normalized === '/growth-commitment' || normalized === '/growth-guarantee'
+      ? ROUTE_META['/12-month-growth-charter']
+      : DEFAULT_META);
+
+  const canonicalUrl = `${SITE_URL}${meta.canonicalPath}`;
 
   document.title = meta.title;
-  setMetaTag('meta[name="description"]', 'name', 'description', meta.description);
-  setMetaTag('meta[property="og:title"]', 'property', 'og:title', meta.title);
-  setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);
-  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', meta.title);
-  setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', meta.description);
-
-  const canonicalUrl = `https://clinicgrowthhelpers.com${cleanPath === '/' ? '/' : cleanPath}`;
-  setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-
-  let canonicalEl = document.querySelector('link[rel="canonical"]');
-  if (!canonicalEl) {
-    canonicalEl = document.createElement('link');
-    canonicalEl.setAttribute('rel', 'canonical');
-    document.head.appendChild(canonicalEl);
-  }
-  canonicalEl.setAttribute('href', canonicalUrl);
+  setMetaTag('name', 'description', meta.description);
+  setMetaTag('property', 'og:title', meta.title);
+  setMetaTag('property', 'og:description', meta.description);
+  setMetaTag('property', 'og:url', canonicalUrl);
+  setMetaTag('property', 'og:site_name', SITE_NAME);
+  setMetaTag('name', 'twitter:title', meta.title);
+  setMetaTag('name', 'twitter:description', meta.description);
+  setCanonical(canonicalUrl);
 }

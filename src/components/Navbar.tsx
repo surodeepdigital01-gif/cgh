@@ -34,23 +34,21 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 h-16 transition-all duration-200 bg-[#070D1A]/88 backdrop-blur-xl border-b border-white/10 text-[#F7F3E9] ${
+      className={`fixed top-0 left-0 right-0 z-40 h-16 transition-all duration-200 bg-[#070D1A]/90 backdrop-blur-xl border-b border-white/10 text-[#F7F3E9] ${
         isScrolled ? 'shadow-[0_10px_30px_rgba(7,13,26,0.65)] bg-[#070D1A]/95' : ''
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4 lg:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
         {/* Zone 1: Brand Monogram + Wordmark (Single line) */}
         <button
           type="button"
           onClick={() => handleNavClick('/')}
-          className="group flex items-center gap-2.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] rounded-xl min-h-[44px] shrink-0"
+          className="group flex items-center gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] rounded-xl min-h-[44px] shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#070D1A] border border-[#14B8A6]/35 shadow-sm group-hover:border-[#14B8A6] transition-colors overflow-hidden shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#070D1A] border border-[#14B8A6]/35 shadow-sm group-hover:border-[#14B8A6] transition-colors overflow-hidden shrink-0">
             <img
               src="/assets/aistudio/853711482_122147427393242012_2723980234479628581_n_ab7e30f0.jpg"
               alt="Clinic Growth Helpers Logo"
-              width={36}
-              height={36}
               className="w-full h-full object-cover scale-[1.16]"
               referrerPolicy="no-referrer"
             />
@@ -63,7 +61,7 @@ export const Navbar: React.FC = () => {
         {/* Zone 2: Clean Single-Line Nav Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#F7F3E9]/80 font-sans"
+          className="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-[#F7F3E9]/80 font-sans"
         >
           {navLinks.map((link) => {
             const isActive =
@@ -94,10 +92,10 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => handleNavClick('/contact')}
-            className="group inline-flex items-center gap-2 px-5 py-2.5 min-h-[42px] bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] text-sm font-semibold rounded-xl shadow-sm transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070D1A]"
+            className="group inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] text-[13px] font-semibold rounded-xl shadow-sm transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070D1A]"
           >
             <span>Book Free Clinic Audit</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0" />
           </button>
         </div>
 

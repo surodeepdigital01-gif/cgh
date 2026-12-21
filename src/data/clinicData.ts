@@ -91,31 +91,31 @@ export { SPECIALTIES };
 export const TIMELINE_STEPS = [
   {
     step: 'Phase 1',
-    timeframe: 'Month 1',
-    title: 'Clinic Audit & Infrastructure Build',
-    description: 'We audit your current patient journey, identify call leakages, set up official WhatsApp Business API, and design your high-converting website foundation.',
-    deliverables: ['Patient leakage audit', 'WhatsApp API registration', 'Copywriting & doctor positioning', 'Clinic workflow integration']
+    timeframe: 'Days 1 – 5',
+    title: 'Clinic Audit & Architecture Setup',
+    description: 'We run an 8:42 PM secret-shopper audit on your phone and WhatsApp lines, pinpoint inquiry leakage, submit official Meta WhatsApp API verification, and architect your conversion-ready clinic website.',
+    deliverables: ['8:42 PM leakage diagnostic', 'Official Meta WhatsApp API setup', 'Doctor positioning & copywriting', 'OPD workflow mapping']
   },
   {
     step: 'Phase 2',
-    timeframe: 'Month 2',
-    title: 'AI Call Assistant & Automation Launch',
-    description: 'We deploy the 24/7 AI call assistant, test front-desk handoff protocols, and launch the conversion-optimized clinic website with 1-tap WhatsApp booking.',
-    deliverables: ['AI phone assistant activation', 'WhatsApp triage automation live', 'Website launch with local SEO', 'Front-desk staff training']
+    timeframe: 'Days 6 – 10',
+    title: 'Website Build & Trilingual AI Training',
+    description: 'Our engineers build your sub-second clinic-owned website and train your 24/7 trilingual AI Voice Receptionist (English, Hindi & Bengali) on your doctor schedules, specialties, and FAQs.',
+    deliverables: ['Sub-second clinic website build', 'Trilingual AI phone receptionist', 'WhatsApp triage & slot routing', 'Local SEO & Google Maps setup']
   },
   {
     step: 'Phase 3',
-    timeframe: 'Months 3 – 4',
-    title: 'Patient Acquisition & Doctor Authority',
-    description: 'We roll out local patient acquisition campaigns and organic educational video content highlighting your treatments and doctor expertise.',
-    deliverables: ['Targeted treatment campaigns', 'Doctor video scripts & edited reels', 'Google Maps ranking optimization', 'Weekly appointment monitoring']
+    timeframe: 'Days 11 – 14',
+    title: 'Go-Live & 45-Minute Staff Handoff',
+    description: 'We verify live call forwarding, launch your site and WhatsApp concierge, and conduct one focused 45-minute remote handoff with your reception team—zero complex EHR migration.',
+    deliverables: ['Live system launch verification', '45-min reception team handoff', 'WhatsApp booking summary alerts', 'Initial acquisition campaign launch']
   },
   {
     step: 'Phase 4',
-    timeframe: 'Months 5 – 12',
-    title: 'Compounding Growth & Market Leadership',
-    description: 'Continuous conversion optimization, automated patient recall workflows, and performance reviews to drive compounding monthly patient growth across the full 12-month cycle.',
-    deliverables: ['Monthly executive review calls', 'Patient recall automation', 'Conversion rate optimization', 'Transition to maintenance plan']
+    timeframe: 'Months 2 – 12',
+    title: 'Compounding Growth & Monthly Optimization',
+    description: 'Ongoing conversion tuning, Doctor Authority Studio reels, automated recall workflows, and monthly attended-patient reviews under our 12-Month Clinic Growth Charter.',
+    deliverables: ['Monthly attended-patient reviews', 'Automated recall & review loops', 'Doctor authority video reels', 'Continuous AI & funnel optimization']
   }
 ];
 

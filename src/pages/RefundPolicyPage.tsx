@@ -1,145 +1,103 @@
 import React from 'react';
-import { useRouter } from '../router/Router.tsx';
-import { RotateCcw, ArrowRight, ShieldCheck } from 'lucide-react';
+import { LegalCenterLayout } from '../components/LegalCenterLayout.tsx';
+import { Link } from '../router/Router.tsx';
+import { ShieldCheck, CheckCircle2, Mail, ArrowRight } from 'lucide-react';
 
 export const RefundPolicyPage: React.FC = () => {
-  const { navigate } = useRouter();
-
   return (
-    <div className="w-full">
-      {/* Header */}
-      <section className="bg-[#0F172A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block mb-2">
-              Commercial Policy
+    <LegalCenterLayout
+      eyebrow="Legal Center · Billing & Remedies"
+      title="Refund & Cancellation Policy"
+      subtitle="Clear billing, GST, third-party spend, written cancellation, and asset-handover terms for partner clinics across India."
+      activePath="/refund-policy"
+    >
+      <div className="rounded-2xl bg-[#FBF7F0] border border-[#E2E8F0] p-5 sm:p-6 space-y-2">
+        <div className="flex items-center gap-2 text-[#0B1220] font-serif font-bold text-lg">
+          <ShieldCheck className="w-5 h-5 text-[#0D9488] shrink-0" />
+          <span>Fair &amp; Transparent Billing Policy</span>
+        </div>
+        <p className="text-sm text-[#0B1220]/75 leading-relaxed">
+          Because our engineering team immediately starts building custom, clinic-owned websites, official Meta WhatsApp Cloud API flows, and trilingual AI front-desk infrastructure upon onboarding, cancellation and refund terms follow the clear boundaries below.
+        </p>
+      </div>
+
+      <section className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          1. Implementation &amp; Onboarding Work
+        </h2>
+        <p className="text-sm text-[#0B1220]/80">
+          Fees allocated to <strong>implementation, custom setup, and onboarding work are non-refundable once initiated</strong> (including UI design, website deployment, Meta Business API verification, AI voice script calibration, or ad-funnel creation). If cancellation is requested in writing <em>before</em> kickoff begins, collected fees are refunded minus any non-recoverable payment gateway charges.
+        </p>
+      </section>
+
+      <section className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          2. Taxes (18% GST) &amp; Third-Party Usage Spend
+        </h2>
+        <ul className="space-y-2.5 text-sm text-[#0B1220]/80">
+          <li className="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-1" />
+            <span>
+              <strong>GST Exclusion:</strong> Service fees quoted under partnership agreements <strong>exclude 18% GST</strong>, which is invoiced separately as applicable under Indian tax law.
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
-              Refund &amp; Cancellation Policy
-            </h1>
-            <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-relaxed">
-              Clear, fair terms governing cancellation, asset handover, third-party ad spend, and refund eligibility for annual Clinic Growth Helpers partnerships.
-            </p>
-          </div>
-        </div>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-[#0D9488] shrink-0 mt-1" />
+            <span>
+              <strong>Direct Third-Party Spend:</strong> Direct ad budgets (Google Ads, Meta Ads), official Meta WhatsApp conversation fees, AI telephony minutes, and domain registrar charges are paid directly to those providers and are non-refundable by Clinic Growth Helpers.
+            </span>
+          </li>
+        </ul>
       </section>
 
-      {/* Main Content */}
-      <section className="py-16 md:py-20 bg-[#FBF7F0]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-[#0F172A]/80 text-sm sm:text-base leading-relaxed">
-          <div className="p-6 bg-white rounded-2xl border border-[#E2E8F0] shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-[#0F172A] font-serif font-bold text-lg">
-              <RotateCcw className="w-5 h-5 text-[#0D9488]" />
-              <span>Summary of Cancellation &amp; Handover Fairness</span>
-            </div>
-            <p className="text-[#0F172A]/75 text-sm">
-              Every partner clinic retains 100% permanent ownership of its domains, website code, Meta WhatsApp Business API account, ad accounts, and CRM data—regardless of when an engagement concludes.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              1. Pre-Kickoff Cancellation
-            </h2>
-            <p className="text-sm text-[#0F172A]/75">
-              If a clinic elects to cancel its signed agreement in writing before the 14-day technical kickoff call has taken place and before custom engineering work begins, any advance service fee paid (less direct third-party verification fees or payment gateway charges incurred) is eligible for a full refund within 10 business days.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              2. Active 12-Month Partnership Terms
-            </h2>
-            <ul className="space-y-2 list-disc pl-5 text-[#0F172A]/75 text-sm">
-              <li>
-                Because bespoke infrastructure (authority website, official Meta WhatsApp Cloud API, trilingual AI voice receptionist, and campaign architecture) is built upfront inside the first 14 days, service fees for completed engineering phases and active billing cycles are non-refundable once delivered.
-              </li>
-              <li>
-                Recurring installment agreements may be paused or cancelled prior to the next scheduled billing cycle with 30 days&apos; written notice to{' '}
-                <a
-                  href="mailto:hello@clinicgrowthhelpers.com"
-                  className="text-[#0D9488] font-semibold hover:underline"
-                >
-                  hello@clinicgrowthhelpers.com
-                </a>
-                .
-              </li>
-              <li>
-                Full-term partnerships remain protected by the written zero-fee continuation remedy documented inside our 12-Month Clinic Growth Charter.
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              3. Direct Third-Party Ad Spend &amp; Usage Charges
-            </h2>
-            <p className="text-sm text-[#0F172A]/75">
-              Google Ads budgets, Meta Ads budgets, domain registrations, WhatsApp conversation fees, and telephony/AI voice minutes are billed directly by the respective providers to the clinic&apos;s own accounts at zero agency markup. Clinic Growth Helpers does not hold or refund third-party provider balances.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              4. Clean Asset Transfer Upon Exit
-            </h2>
-            <div className="p-5 bg-white rounded-2xl border border-[#E2E8F0] flex items-start gap-3 text-sm text-[#0F172A]/80">
-              <ShieldCheck className="w-5 h-5 text-[#0D9488] shrink-0 mt-0.5" />
-              <p>
-                Upon completion or formal cancellation (with all settled invoices cleared), we complete a structured admin transfer of your source code repository, DNS records, Meta Business Manager permissions, and exported CRM lead logs within 7 business days.
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              5. Billing &amp; Cancellation Support Desk
-            </h2>
-            <div className="p-5 bg-white rounded-xl border border-[#E2E8F0] font-mono text-xs text-[#0F172A] space-y-1.5 shadow-2xs">
-              <p className="font-semibold">Clinic Growth Helpers — Billing &amp; Partner Desk</p>
-              <p>
-                Email:{' '}
-                <a
-                  href="mailto:hello@clinicgrowthhelpers.com"
-                  className="text-[#0D9488] font-bold hover:underline"
-                >
-                  hello@clinicgrowthhelpers.com
-                </a>
-              </p>
-              <p>
-                WhatsApp:{' '}
-                <a
-                  href="https://wa.me/918293471447"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0D9488] font-bold hover:underline"
-                >
-                  +91 8293471447
-                </a>
-              </p>
-              <p>Jurisdiction: Kolkata, West Bengal, India</p>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => navigate('/12-month-growth-charter')}
-              className="text-xs font-semibold text-[#0F172A] hover:text-[#0D9488] underline underline-offset-4 cursor-pointer"
-            >
-              Read 12-Month Clinic Growth Charter
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="px-6 py-2.5 bg-[#0D9488] hover:bg-[#10B981] text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <span>Contact Billing Desk</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
+      <section className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          3. Written Cancellation Process
+        </h2>
+        <p className="text-sm text-[#0B1220]/80">
+          All cancellation or billing review requests must be submitted in writing from the clinic&apos;s authorized email address to{' '}
+          <a
+            href="mailto:hello@clinicgrowthhelpers.com?subject=Cancellation%20or%20Refund%20Request"
+            className="text-[#0D9488] font-semibold underline underline-offset-2"
+          >
+            hello@clinicgrowthhelpers.com
+          </a>
+          . Include your clinic name, agreement start date, and billing cycle details. Requests are acknowledged within <strong>72 hours</strong>, and eligible approved refunds are processed back to the original payment method within <strong>7–14 business days</strong>.
+        </p>
       </section>
-    </div>
+
+      <section className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          4. Zero-Fee Continuation Remedy (12-Month Clinic Growth Charter)
+        </h2>
+        <p className="text-sm text-[#0B1220]/80">
+          Eligible partner clinics that fulfill all mutual operational commitments under their executed agreement are protected by the written <strong>zero-fee service continuation remedy</strong> defined in our{' '}
+          <Link
+            href="/12-month-growth-charter"
+            className="text-[#0D9488] font-semibold underline underline-offset-2"
+          >
+            12-Month Clinic Growth Charter
+          </Link>
+          . Your clinic also retains 100% ownership and handover access to its digital assets upon termination.
+        </p>
+      </section>
+
+      <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap gap-3">
+        <a
+          href="mailto:hello@clinicgrowthhelpers.com?subject=Cancellation%20or%20Refund%20Request"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B1220] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+        >
+          <Mail className="w-4 h-4 text-[#10B981]" />
+          <span>Email hello@clinicgrowthhelpers.com</span>
+        </a>
+        <Link
+          href="/12-month-growth-charter"
+          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FBF7F0] hover:bg-white border border-[#E2E8F0] text-[#0B1220] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+        >
+          <span>View 12-Month Charter</span>
+          <ArrowRight className="w-4 h-4 text-[#0D9488]" />
+        </Link>
+      </div>
+    </LegalCenterLayout>
   );
 };

@@ -19,16 +19,16 @@ export const ResultsSection: React.FC = () => {
   return (
     <section
       id="results"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#0B1324] text-[#FAF8F5] relative overflow-hidden border-t border-white/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#0B1324] text-[#FAF8F5] relative overflow-hidden border-t border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#14B8A6]/10 label-eyebrow text-[#14B8A6] mb-3 border border-[#14B8A6]/25">
             <ShieldCheck className="w-3.5 h-3.5 text-[#14B8A6]" />
             <span>Doctor Proof &amp; Verification</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
+          <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]">
             Built for Doctors Who Value Ethics &amp; Verified Outcomes
           </h2>
 
@@ -42,7 +42,7 @@ export const ResultsSection: React.FC = () => {
           onMouseLeave={() => setIsPaused(false)}
           className="relative w-full"
         >
-          <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl p-6 lg:p-8 border border-white/10 shadow-[0_20px_50px_rgba(3,7,18,0.45)] relative min-h-[300px] flex flex-col justify-between">
+          <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl p-7 sm:p-10 lg:p-12 border border-white/10 shadow-[0_20px_50px_rgba(3,7,18,0.45)] relative min-h-[300px] flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIdx}

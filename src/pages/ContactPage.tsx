@@ -1,18 +1,19 @@
 import React from 'react';
 import { BookingForm } from '../components/BookingForm.tsx';
+import { trackEvent } from '../utils/analytics.ts';
 import { Phone, Mail, MapPin, MessageSquare, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block mb-2">
               Get in Touch
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.15]">
               Book Your Free Clinic Growth Strategy Call
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-relaxed">
@@ -24,7 +25,7 @@ export const ContactPage: React.FC = () => {
 
       {/* Main Grid */}
       <section className="py-16 md:py-20 bg-[#F7F3E9] border-b border-[#070D1A]/10 text-[#070D1A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Column */}
             <div className="lg:col-span-5 space-y-8">
@@ -125,6 +126,7 @@ export const ContactPage: React.FC = () => {
                       href="https://wa.me/918293471447?text=Hello%20Clinic%20Growth%20Helpers,%20I%20would%20like%20to%20discuss%20patient%20growth%20for%20my%20clinic"
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
                       className="px-3 py-1.5 bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] rounded-lg font-sans text-xs font-semibold shadow-xs"
                     >
                       Chat

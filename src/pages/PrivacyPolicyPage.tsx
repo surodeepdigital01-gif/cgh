@@ -1,197 +1,209 @@
 import React from 'react';
-import { useRouter } from '../router/Router.tsx';
-import { ShieldCheck, ArrowRight, UserCheck, Database, Scale } from 'lucide-react';
+import { LegalCenterLayout } from '../components/LegalCenterLayout.tsx';
+import { Link } from '../router/Router.tsx';
+import { ShieldCheck, Lock, FileText, Mail, ArrowRight } from 'lucide-react';
 
 export const PrivacyPolicyPage: React.FC = () => {
-  const { navigate } = useRouter();
+  const dataCategories = [
+    {
+      category: 'Clinic Identity & Contact Info',
+      details:
+        'Clinic name, doctor or director name, specialty, city, Indian mobile / WhatsApp number, and optional work email submitted via forms.',
+    },
+    {
+      category: 'Communications & Requests',
+      details:
+        'Notes, preferred call times, secret-shopper audit context, and messages you share with our desk over email, phone, or WhatsApp.',
+    },
+    {
+      category: 'Opt-In Technical Data',
+      details:
+        'Essential browser storage for cookie preference memory and session unlock state. Optional analytics/marketing tags run only after you click Accept All.',
+    },
+  ];
+
+  const dpdpRights = [
+    { title: 'Access', desc: 'Request a summary of personal data we process about you.' },
+    { title: 'Correction', desc: 'Update inaccurate or incomplete clinic contact details.' },
+    { title: 'Erasure', desc: 'Request deletion of your inquiry data when no longer needed.' },
+    {
+      title: 'Consent Withdrawal',
+      desc: 'Withdraw consent anytime via email, WhatsApp STOP, or Cookie Policy settings.',
+    },
+    {
+      title: 'Grievance Redressal',
+      desc: 'Raise complaints with our Grievance Officer prior to approaching the Data Protection Board of India.',
+    },
+    {
+      title: 'Nominate',
+      desc: 'Nominate another individual to exercise these rights on your behalf in case of incapacity or death.',
+    },
+  ];
 
   return (
-    <div className="w-full">
-      {/* Header */}
-      <section className="bg-[#0F172A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block">
-              DPDP Act 2023 &amp; Healthcare Data Ethics
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
-              Privacy Policy &amp; DPDP Act Notice
-            </h1>
-            <p className="text-[#FAF8F5]/75 text-base sm:text-lg leading-relaxed">
-              Clear disclosures for clinic directors and prospective patients on how personal data is collected, protected, retained, and controlled under India&apos;s Digital Personal Data Protection (DPDP) Act 2023.
+    <LegalCenterLayout
+      eyebrow="Legal Center · India DPDP Act, 2023"
+      title="Privacy Policy"
+      subtitle="How Clinic Growth Helpers collects, uses, secures, retains, and respects personal data submitted on clinicgrowthhelpers.com."
+      activePath="/privacy"
+    >
+      {/* 1. Data Fiduciary */}
+      <section className="space-y-3">
+        <div className="flex items-center gap-2.5 text-[#0B1220]">
+          <ShieldCheck className="w-5 h-5 text-[#0D9488] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-serif font-bold">
+            1. Data Fiduciary for Website Inquiries
+          </h2>
+        </div>
+        <p className="text-sm text-[#0B1220]/80">
+          For personal data collected through inquiry, audit, contact, and pricing unlock forms on{' '}
+          <strong>clinicgrowthhelpers.com</strong>, Clinic Growth Helpers operates as the{' '}
+          <strong>Data Fiduciary</strong> under India&apos;s Digital Personal Data Protection Act, 2023.
+        </p>
+        <div className="rounded-2xl bg-[#FBF7F0] border border-[#E2E8F0] p-4 sm:p-5 font-mono text-xs space-y-1.5 text-[#0B1220]">
+          <p className="font-semibold">Legal Entity: [Legal Entity Name]</p>
+          <p>Registered Address: [Registered Address]</p>
+          <p>Grievance Officer: [Grievance Officer Name]</p>
+          <p>
+            Official Desk:{' '}
+            <a
+              href="mailto:hello@clinicgrowthhelpers.com"
+              className="text-[#0D9488] font-bold hover:underline"
+            >
+              hello@clinicgrowthhelpers.com
+            </a>
+          </p>
+        </div>
+        <p className="text-xs sm:text-sm text-[#0B1220]/75">
+          We never request or collect patient medical histories, diagnostic reports, scans, prescriptions, or payment card numbers via this website.
+        </p>
+      </section>
+
+      {/* 2. Data Collected */}
+      <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <div className="flex items-center gap-2.5 text-[#0B1220]">
+          <FileText className="w-5 h-5 text-[#0D9488] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-serif font-bold">
+            2. Personal Data We Collect
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {dataCategories.map((item) => (
+            <div
+              key={item.category}
+              className="rounded-2xl bg-[#FBF7F0] border border-[#E2E8F0] p-4 space-y-2"
+            >
+              <h3 className="font-serif font-bold text-base text-[#0B1220]">
+                {item.category}
+              </h3>
+              <p className="text-xs text-[#0B1220]/75 leading-relaxed">
+                {item.details}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Granular Purposes */}
+      <section className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          3. Granular Purposes &amp; No Bundled Consent
+        </h2>
+        <ul className="space-y-2 text-sm text-[#0B1220]/80 list-disc pl-5">
+          <li>
+            <strong>Audit &amp; Consultation Requests:</strong> Perform your requested 8:42 PM secret-shopper clinic audit and deliver your custom leakage report.
+          </li>
+          <li>
+            <strong>Private Pricing Verification:</strong> Verify your clinic inquiry and unlock annual partnership details on <code>/pricing</code>.
+          </li>
+          <li>
+            <strong>Direct Support &amp; Scheduling:</strong> Respond to inquiries sent to <code>hello@clinicgrowthhelpers.com</code> or WhatsApp.
+          </li>
+          <li>
+            <strong>Optional Site Measurement:</strong> Anonymous analytics or ad attribution tags run strictly when you click <strong>Accept All</strong> on our Cookie &amp; Privacy Notice.
+          </li>
+        </ul>
+        <p className="text-sm font-semibold text-[#0B1220]">
+          We never bundle unrelated marketing consent with essential service requests, and we never sell personal data to third parties.
+        </p>
+      </section>
+
+      {/* 4. Retention & Security */}
+      <section className="space-y-3 pt-4 border-t border-[#E2E8F0]">
+        <div className="flex items-center gap-2.5 text-[#0B1220]">
+          <Lock className="w-5 h-5 text-[#0D9488] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-serif font-bold">
+            4. Retention Period &amp; Security Safeguards
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div className="rounded-2xl bg-[#FBF7F0] border border-[#E2E8F0] p-4 space-y-1.5">
+            <h3 className="font-serif font-bold text-base text-[#0B1220]">Retention</h3>
+            <p className="text-xs sm:text-sm text-[#0B1220]/75 leading-relaxed">
+              Unconverted website inquiries are retained for <strong>up to 24 months</strong> from last interaction, or deleted sooner upon an erasure request. Contracted partner clinic data follows the executed 12-Month Service Agreement.
             </p>
-            <p className="text-xs font-mono text-[#5EEAD4]">
-              Last Updated: December 2026
+          </div>
+          <div className="rounded-2xl bg-[#FBF7F0] border border-[#E2E8F0] p-4 space-y-1.5">
+            <h3 className="font-serif font-bold text-base text-[#0B1220]">Security Controls</h3>
+            <p className="text-xs sm:text-sm text-[#0B1220]/75 leading-relaxed">
+              All pages and form submissions use <strong>HTTPS/TLS encryption</strong>, strict role-based <strong>access control</strong>, honeypot <strong>spam protection</strong>, and zero public client exposure of private credentials.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="py-16 md:py-20 bg-[#FBF7F0]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-[#0F172A]/80 text-sm leading-relaxed">
-          {/* Summary */}
-          <div className="p-6 bg-white rounded-2xl border border-[#E2E8F0] shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-[#0F172A] font-serif font-bold text-lg">
-              <ShieldCheck className="w-5 h-5 text-[#0D9488]" />
-              <span>Data Fiduciary Identity</span>
-            </div>
-            <p className="text-[#0F172A]/75">
-              For inquiries submitted on <strong>clinicgrowthhelpers.com</strong>, the Data Fiduciary is{' '}
-              <strong>Clinic Growth Helpers</strong> (Legal Entity: <em>[Registered Entity Name — Launch Placeholder]</em>), operating from Kolkata, Malda &amp; Siliguri, West Bengal, India. We act strictly as a front-desk technology and patient acquisition partner and never store diagnostic medical records, lab reports, or prescriptions.
-            </p>
-          </div>
-
-          {/* 1. Data Collected, Purpose & Retention */}
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A] flex items-center gap-2">
-              <Database className="w-5 h-5 text-[#0D9488]" />
-              <span>1. Data Collected, Purpose &amp; Retention</span>
-            </h2>
-            <div className="w-full overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white">
-              <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    <th className="py-3 px-4">Category</th>
-                    <th className="py-3 px-4">Fields Collected</th>
-                    <th className="py-3 px-4">Purpose</th>
-                    <th className="py-3 px-4">Retention</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
-                  <tr>
-                    <td className="py-3.5 px-4 font-semibold text-[#0F172A]">Audit &amp; Pricing Requests</td>
-                    <td className="py-3.5 px-4 text-slate-600">Name, Clinic Name, Specialty, City, Phone/WhatsApp, optional Email</td>
-                    <td className="py-3.5 px-4 text-slate-600">Run your 8:42 PM audit, deliver leakage report, or unlock private pricing access</td>
-                    <td className="py-3.5 px-4 text-slate-600">Up to 18 months or until erasure request</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3.5 px-4 font-semibold text-[#0F172A]">Partner Clinic Operations</td>
-                    <td className="py-3.5 px-4 text-slate-600">Appointment slot requests, preferred branch, inquiry timestamps</td>
-                    <td className="py-3.5 px-4 text-slate-600">Route patient bookings on behalf of the partner clinic</td>
-                    <td className="py-3.5 px-4 text-slate-600">Owned by clinic; purged per clinic instruction</td>
-                  </tr>
-                  <tr>
-                    <td className="py-3.5 px-4 font-semibold text-[#0F172A]">Consent-Gated Analytics</td>
-                    <td className="py-3.5 px-4 text-slate-600">Anonymized page &amp; event metrics (only after Accept All)</td>
-                    <td className="py-3.5 px-4 text-slate-600">Improve site usability and measure inquiry flows</td>
-                    <td className="py-3.5 px-4 text-slate-600">Up to 14 months</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-[#0F172A]/70">
-              <strong>Data Minimization &amp; Sensitive Data Exclusion:</strong> We never ask for or store patient diagnoses, X-rays/MRI scans, prescriptions, Aadhaar numbers, or payment card details on our marketing site.
-            </p>
-          </div>
-
-          {/* 2. Third-Party Processors */}
-          <div className="space-y-3">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              2. Authorized Third-Party Data Processors
-            </h2>
-            <p className="text-[#0F172A]/75">
-              We share inquiry data strictly with processors required to deliver the requested service—never selling or renting personal data:
-            </p>
-            <ul className="space-y-2 list-disc pl-5 text-[#0F172A]/75">
-              <li><strong>Form Delivery Processor (Web3Forms):</strong> Delivers submitted audit/pricing requests securely over HTTPS to our team inbox.</li>
-              <li><strong>Messaging Infrastructure (Meta WhatsApp Cloud API):</strong> Processes opt-in WhatsApp notifications and clinic triage messages.</li>
-              <li><strong>Cloud Hosting &amp; CDN:</strong> Serves website pages securely over TLS/HTTPS with DDoS protection.</li>
-              <li><strong>Optional Analytics (GA4 / Meta Pixel):</strong> Activated strictly if you click <em>Accept All</em> in our cookie banner.</li>
-            </ul>
-          </div>
-
-          {/* 3. Your Rights Under India's DPDP Act 2023 */}
-          <div className="space-y-4">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A] flex items-center gap-2">
-              <UserCheck className="w-5 h-5 text-[#0D9488]" />
-              <span>3. Your Rights as a Data Principal (DPDP Act 2023)</span>
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {[
-                { title: 'Right to Access', desc: 'Request a summary of personal data we hold about you and how it is processed.' },
-                { title: 'Right to Correction', desc: 'Request correction, completion, or updating of inaccurate contact details.' },
-                { title: 'Right to Erasure', desc: 'Request permanent deletion of your inquiry data unless required by Indian law.' },
-                { title: 'Right to Grievance Redressal', desc: 'Raise concerns directly with our Grievance Officer for timely resolution.' },
-                { title: 'Right to Nominate', desc: 'Nominate an individual to exercise your DPDP rights in the event of incapacity or death.' },
-              ].map((right) => (
-                <div key={right.title} className="p-4 bg-white rounded-xl border border-[#E2E8F0] space-y-1">
-                  <h3 className="font-semibold text-[#0F172A] text-sm">{right.title}</h3>
-                  <p className="text-xs text-[#0F172A]/70">{right.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 4. Consent Withdrawal */}
-          <div className="space-y-3">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A] flex items-center gap-2">
-              <Scale className="w-5 h-5 text-[#0D9488]" />
-              <span>4. Withdrawing Consent</span>
-            </h2>
-            <p className="text-[#0F172A]/75">
-              Consent is never bundled with marketing and is collected via non-pre-ticked checkboxes. You may withdraw consent anytime by emailing{' '}
-              <a
-                href="mailto:hello@clinicgrowthhelpers.com"
-                className="text-[#0D9488] font-semibold hover:underline"
-              >
-                hello@clinicgrowthhelpers.com
-              </a>{' '}
-              with subject <strong>&ldquo;Withdraw Consent&rdquo;</strong>, replying <strong>STOP</strong> on WhatsApp, or updating your choices in our{' '}
-              <button
-                type="button"
-                onClick={() => navigate('/cookie-policy')}
-                className="text-[#0D9488] font-semibold underline underline-offset-2 cursor-pointer"
-              >
-                Cookie Policy
-              </button>
-              . We acknowledge requests within 72 hours and fulfill valid requests within 15 business days.
-            </p>
-          </div>
-
-          {/* 5. Grievance Officer */}
-          <div className="space-y-3">
-            <h2 className="text-xl font-serif font-bold text-[#0F172A]">
-              5. Grievance Officer &amp; Data Request Desk
-            </h2>
-            <div className="p-5 bg-white rounded-xl border border-[#E2E8F0] font-mono text-xs text-[#0F172A] space-y-1.5 shadow-2xs">
-              <p className="font-semibold">Clinic Growth Helpers — Grievance &amp; DPDP Compliance Officer</p>
-              <p>
-                Email:{' '}
-                <a href="mailto:hello@clinicgrowthhelpers.com" className="text-[#0D9488] font-bold hover:underline">
-                  hello@clinicgrowthhelpers.com
-                </a>
-              </p>
-              <p>
-                Phone / WhatsApp:{' '}
-                <a href="tel:+918293471447" className="text-[#0D9488] font-bold hover:underline">
-                  +91 8293471447
-                </a>
-              </p>
-              <p>Registered Operations: Kolkata, Malda &amp; Siliguri, West Bengal, India</p>
-              <p className="text-slate-500">GSTIN: [GSTIN Placeholder — Updated Upon Launch]</p>
-            </div>
-          </div>
-
-          <div className="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => navigate('/compliance')}
-              className="text-xs font-semibold text-[#0F172A] hover:text-[#0D9488] underline underline-offset-4 cursor-pointer"
+      {/* 5. DPDP Rights */}
+      <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          5. Your Rights Under India&apos;s DPDP Act, 2023
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {dpdpRights.map((r) => (
+            <div
+              key={r.title}
+              className="rounded-xl bg-white border border-[#E2E8F0] p-4 space-y-1"
             >
-              View NMC Ethics &amp; Compliance
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="px-6 py-2.5 bg-[#0D9488] hover:bg-[#10B981] text-white font-semibold rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5"
-            >
-              <span>Book Free Clinic Audit</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+              <h3 className="font-serif font-bold text-base text-[#0D9488]">{r.title}</h3>
+              <p className="text-xs text-[#0B1220]/75 leading-relaxed">{r.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
-    </div>
+
+      {/* 6. Grievance Officer */}
+      <section className="space-y-4 pt-4 border-t border-[#E2E8F0]">
+        <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#0B1220]">
+          6. Grievance Officer &amp; Response SLA
+        </h2>
+        <p className="text-sm text-[#0B1220]/80">
+          To exercise any DPDP right or raise a privacy grievance, email our Grievance Officer at{' '}
+          <a
+            href="mailto:hello@clinicgrowthhelpers.com?subject=DPDP%20Privacy%20Grievance"
+            className="text-[#0D9488] font-semibold underline underline-offset-2"
+          >
+            hello@clinicgrowthhelpers.com
+          </a>
+          . Every request receives a <strong>72-hour acknowledgment</strong> and is resolved within{' '}
+          <strong>15 business days</strong>.
+        </p>
+
+        <div className="flex flex-wrap gap-3 pt-1">
+          <a
+            href="mailto:hello@clinicgrowthhelpers.com?subject=DPDP%20Data%20Request"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B1220] hover:bg-[#1E293B] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+          >
+            <Mail className="w-4 h-4 text-[#10B981]" />
+            <span>Submit DPDP Request</span>
+          </a>
+          <Link
+            href="/dpdp-compliance"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FBF7F0] hover:bg-white border border-[#E2E8F0] text-[#0B1220] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+          >
+            <span>View DPDP Data Compliance</span>
+            <ArrowRight className="w-4 h-4 text-[#0D9488]" />
+          </Link>
+        </div>
+      </section>
+    </LegalCenterLayout>
   );
 };

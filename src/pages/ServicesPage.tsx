@@ -41,8 +41,8 @@ export const ServicesPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Header Banner */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ export const ServicesPage: React.FC = () => {
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#14B8A6] block mb-2">
               5 Connected Growth Pillars
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-tight leading-[1.15]">
               Connected Patient Acquisition &amp; Front-Desk Architecture
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-relaxed max-w-[65ch]">
@@ -64,7 +64,7 @@ export const ServicesPage: React.FC = () => {
 
       {/* Interactive Tab Deep-Dive */}
       <section className="py-12 md:py-16 bg-[#0B1324] text-[#FAF8F5] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
             {CLINIC_SERVICES.map((srv) => {
               const isSelected = srv.id === selectedId;
@@ -106,7 +106,7 @@ export const ServicesPage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25 }}
-              className="bg-[#111B2E] rounded-3xl border border-white/10 p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-2xl"
+              className="bg-[#111B2E] rounded-3xl border border-white/10 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-2xl"
             >
               <div className="lg:col-span-7 space-y-5">
                 <div className="flex items-center gap-3">
@@ -176,7 +176,7 @@ export const ServicesPage: React.FC = () => {
 
       {/* Complete 5-Pillar Reference Stack */}
       <section className="py-16 md:py-20 bg-[#F7F3E9] text-[#070D1A]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl">
             <span className="label-eyebrow text-[#0F8F83] block mb-2">
               Full Infrastructure Breakdown
@@ -195,7 +195,7 @@ export const ServicesPage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.4, delay: idx * 0.04 }}
-                className="scroll-mt-20 p-6 sm:p-9 rounded-3xl border border-[#070D1A]/10 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8"
+                className="scroll-mt-24 p-6 sm:p-9 rounded-3xl border border-[#070D1A]/10 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8"
               >
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex items-center gap-3">

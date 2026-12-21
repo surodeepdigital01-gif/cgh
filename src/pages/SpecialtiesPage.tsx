@@ -10,13 +10,13 @@ export const SpecialtiesPage: React.FC = () => {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 relative overflow-hidden border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-14 md:pt-28 md:pb-16 relative overflow-hidden border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <span className="label-eyebrow text-[#14B8A6] block mb-3">
               Clinical Specialization
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.12]">
+            <h1 className="text-[clamp(2.25rem,4.5vw,3.5rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.15]">
               Growth Systems for Appointment-Led Clinics
             </h1>
             <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-[1.6] font-sans max-w-[65ch]">
@@ -28,7 +28,7 @@ export const SpecialtiesPage: React.FC = () => {
 
       {/* Specialty Grid Section */}
       <section className="py-16 md:py-20 bg-[#F7F3E9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {SPECIALTIES.map((spec, idx) => (
               <motion.div
@@ -83,20 +83,20 @@ export const SpecialtiesPage: React.FC = () => {
 
       {/* Custom Super-Specialty Diagnostic Banner */}
       <section className="py-16 md:py-20 bg-[#070D1A] text-[#FAF8F5] border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#111B2E] border border-white/10 rounded-3xl p-6 lg:p-8 text-[#FAF8F5] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#111B2E] border border-white/10 rounded-3xl p-8 sm:p-12 text-[#FAF8F5] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-4">
               <span className="label-eyebrow text-[#14B8A6] block">
                 Custom Super-Specialty Diagnostic
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.2]">
+              <h2 className="text-[clamp(1.75rem,3vw,2.5rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.2]">
                 Run a Multi-Specialty or Surgical Centre?
               </h2>
               <p className="text-[#FAF8F5]/75 text-base leading-[1.6] font-sans">
                 We run a complimentary 30-minute secret-shopper inquiry audit for your practice and design a custom super-specialty triage workflow for ENT, cardiology, neurology, or multi-doctor hospitals.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
@@ -107,15 +107,10 @@ export const SpecialtiesPage: React.FC = () => {
               </button>
               <Link
                 href="/12-month-revenue"
-                className="min-h-[48px] px-6 py-3.5 bg-white/[0.06] hover:bg-white/[0.12] text-[#5EEAD4] border border-[#14B8A6]/40 font-semibold rounded-xl text-sm transition-colors inline-flex items-center justify-center text-center whitespace-nowrap"
+                className="min-h-[48px] px-6 py-3.5 bg-white/[0.06] hover:bg-white/[0.12] text-[#FAF8F5] border border-white/15 font-medium rounded-xl text-sm transition-colors inline-flex items-center justify-center gap-2 text-center whitespace-nowrap"
               >
-                See 12-Month Revenue Potential →
-              </Link>
-              <Link
-                href="/12-month-growth-charter"
-                className="min-h-[48px] px-6 py-3.5 bg-white/[0.06] hover:bg-white/[0.12] text-[#FAF8F5] border border-white/15 font-medium rounded-xl text-sm transition-colors inline-flex items-center justify-center text-center whitespace-nowrap"
-              >
-                12-Month Clinic Growth Charter
+                <span>See 12-Month Revenue Potential</span>
+                <ArrowRight className="w-4 h-4 text-[#14B8A6]" />
               </Link>
             </div>
           </div>

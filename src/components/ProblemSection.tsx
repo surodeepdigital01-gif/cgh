@@ -17,8 +17,8 @@ export const ProblemSection: React.FC = () => {
   };
 
   return (
-    <section id="problem" className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#070D1A] text-[#FAF8F5] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="problem" className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#070D1A] text-[#FAF8F5] relative">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="max-w-3xl mx-auto text-center mb-12">
           <motion.div
@@ -37,7 +37,7 @@ export const ProblemSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]"
+            className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#FAF8F5]"
           >
             Why Modern Clinics Lose Bookable Patients Every Day
           </motion.h2>

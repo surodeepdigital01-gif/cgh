@@ -103,8 +103,8 @@ export const TwelveMonthRevenuePage: React.FC = () => {
   return (
     <div className="w-full bg-white text-[#0F172A]">
       {/* 1. Page Header & Back Link */}
-      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-24 pb-12 md:pt-28 md:pb-14 border-b border-white/10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#5EEAD4] hover:text-white transition-colors"
@@ -119,7 +119,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
               <span>12-Month Future Revenue Projection</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.12]">
+            <h1 className="text-[clamp(2.1rem,4.2vw,3.4rem)] font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.15]">
               Your Clinic&apos;s Next 12 Months of Growth
             </h1>
 
@@ -132,12 +132,12 @@ export const TwelveMonthRevenuePage: React.FC = () => {
 
       {/* Main Content */}
       <section className="py-12 md:py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Interactive Specialty Tabs */}
           <div
             role="tablist"
             aria-label="Select Clinic Specialty"
-            className="flex items-center sm:flex-wrap sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0"
+            className="flex flex-wrap items-center justify-center gap-2"
           >
             {REVENUE_BENCHMARKS.map((niche) => {
               const isSelected = niche.id === activeNicheId;
@@ -178,7 +178,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.24, ease: 'easeOut' }}
-              className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 lg:p-8 shadow-sm space-y-8"
+              className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 lg:p-10 shadow-sm space-y-8"
             >
               {/* Spotlight Heading */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
@@ -262,11 +262,10 @@ export const TwelveMonthRevenuePage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="w-full min-w-0 h-[260px] sm:h-[300px] lg:h-[320px] flex items-center justify-center">
+                  <div className="w-full overflow-x-auto">
                     <svg
                       viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                      className="w-full h-full max-w-full"
-                      preserveAspectRatio="xMidYMid meet"
+                      className="w-full h-auto min-w-[360px]"
                       role="img"
                       aria-label={`12-month projected incremental revenue bar chart for ${activeNiche.fullName}`}
                     >
@@ -521,7 +520,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
               </span>
             </div>
 
-            <div className="w-full overflow-x-auto">
+            <div className="overflow-x-auto">
               <table className="w-full min-w-[820px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
@@ -539,10 +538,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
                     return (
                       <tr
                         key={niche.id}
-                        onClick={() => {
-                          setActiveNicheId(niche.id);
-                          trackEvent('revenue_tab_click', { niche: niche.id, source: 'table' });
-                        }}
+                        onClick={() => setActiveNicheId(niche.id)}
                         className={`cursor-pointer transition-colors ${
                           isActiveRow
                             ? 'bg-[#0D9488]/[0.07]'
@@ -625,7 +621,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
           </div>
 
           {/* 7. Bottom CTA (Zero Price Revealed) */}
-          <div className="rounded-3xl bg-[#0F172A] text-white p-6 lg:p-8 border border-[#0D9488]/35 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-3xl bg-[#0F172A] text-white p-7 sm:p-10 border border-[#0D9488]/35 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em] text-[#5EEAD4]">
                 <Lock className="w-3.5 h-3.5 text-[#14B8A6]" />
@@ -635,7 +631,7 @@ export const TwelveMonthRevenuePage: React.FC = () => {
                 Ready to View Your Private Annual Partnership Plan?
               </h3>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                Sign in on our Pricing page to unlock your clinic&apos;s full annual partnership details, or book a live 8:42 PM secret-shopper clinic audit.
+                Verify your clinic on our Pricing page to unlock your full annual partnership details, or book a free 8:42 PM secret-shopper clinic audit.
               </p>
             </div>
 
@@ -652,13 +648,13 @@ export const TwelveMonthRevenuePage: React.FC = () => {
                 type="button"
                 onClick={() =>
                   navigate('/contact', {
-                    notes: `Requested Live 8:42 PM Secret-Shopper Clinic Audit · Specialty: ${activeNiche.fullName}`,
+                    notes: `Requested 8:42 PM Secret-Shopper Audit · Specialty: ${activeNiche.fullName}`,
                   })
                 }
                 className="min-h-[50px] px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <PhoneCall className="w-4 h-4 text-[#5EEAD4]" />
-                <span>Book 8:42 PM Secret-Shopper Audit</span>
+                <span>Book Free 8:42 PM Audit</span>
               </button>
             </div>
           </div>

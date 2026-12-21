@@ -8,9 +8,9 @@ export const PricingSection: React.FC = () => {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#F7F3E9] text-[#070D1A] border-t border-[#070D1A]/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#F7F3E9] text-[#070D1A] border-t border-[#070D1A]/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#070D1A]/5 border border-[#070D1A]/15 label-eyebrow text-[#0F8F83] mb-3">
@@ -18,7 +18,7 @@ export const PricingSection: React.FC = () => {
             <span>Turnkey Engagement &amp; Ownership</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#070D1A]">
+          <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#070D1A]">
             Predictable Investment. 100% Asset Ownership.
           </h2>
 

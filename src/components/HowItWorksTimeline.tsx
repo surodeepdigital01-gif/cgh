@@ -10,9 +10,9 @@ export const HowItWorksTimeline: React.FC = () => {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#FAF8F5] text-[#070D1A] relative"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#FAF8F5] text-[#070D1A] relative"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <motion.div
@@ -31,7 +31,7 @@ export const HowItWorksTimeline: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#070D1A]"
+            className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#070D1A]"
           >
             How It Works: Live in Your Clinic in 14 Days
           </motion.h2>

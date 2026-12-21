@@ -63,7 +63,7 @@ const ReliableKPICounter: React.FC<KPICounterProps> = ({
 export const StatsCounter: React.FC = () => {
   return (
     <section className="py-12 md:py-14 bg-[#FAF8F5] text-[#0B1324] border-b border-[#0B1324]/10 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-[#0B1324]/10">
           {siteConfig.stats.map((stat, idx) => (
             <motion.div

@@ -439,12 +439,12 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
   const investmentY = valToY(activePlan.annualLakhs);
 
   const outerClass = embedded
-    ? 'scroll-mt-20 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-sm py-10 sm:py-12 px-5 sm:px-8 lg:px-10 relative overflow-hidden'
-    : 'scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-white text-[#0F172A] border-t border-[#E2E8F0] relative overflow-hidden';
+    ? 'scroll-mt-24 rounded-3xl bg-white text-[#0F172A] border border-[#E2E8F0] shadow-sm py-10 sm:py-12 px-5 sm:px-8 lg:px-10 relative overflow-hidden'
+    : 'scroll-mt-24 py-16 md:py-20 lg:py-24 bg-white text-[#0F172A] border-t border-[#E2E8F0] relative overflow-hidden';
 
   const innerClass = embedded
     ? 'w-full'
-    : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
+    : 'max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8';
 
   return (
     <section
@@ -459,7 +459,7 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
             <span>1-Year Revenue Growth Prediction</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#0F172A] tracking-[-0.01em] leading-[1.12]">
+          <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-serif font-bold text-[#0F172A] tracking-[-0.01em] leading-[1.15]">
             See Your Clinic&apos;s Next 12 Months of Revenue
           </h2>
 
@@ -554,7 +554,7 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
         <div
           role="tablist"
           aria-label="Select Clinic Specialty"
-          className="flex items-center sm:flex-wrap sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8"
+          className="flex flex-wrap items-center justify-center gap-2 mb-8"
         >
           {NICHE_DATA.map((niche) => {
             const isSelected = niche.id === activeNicheId;
@@ -592,7 +592,7 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: 'easeOut' }}
-            className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 lg:p-8 shadow-sm mb-10"
+            className="rounded-3xl bg-[#F8FAFC] border border-[#E2E8F0] p-6 sm:p-8 lg:p-10 shadow-sm mb-10"
           >
             {/* Spotlight Top Row */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#E2E8F0]">
@@ -681,11 +681,10 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
                   </div>
                 </div>
 
-                <div className="w-full min-w-0 h-[260px] sm:h-[300px] lg:h-[320px] flex-1 flex items-center justify-center">
+                <div className="w-full flex-1 flex items-center">
                   <svg
                     viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                    className="w-full h-full max-w-full"
-                    preserveAspectRatio="xMidYMid meet"
+                    className="w-full h-auto overflow-visible"
                     role="img"
                     aria-label={`12-month revenue scenario bar chart for ${activeNiche.fullName}`}
                   >
@@ -1009,7 +1008,7 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
             </span>
           </div>
 
-          <div className="w-full overflow-x-auto">
+          <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
@@ -1129,7 +1128,7 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
         </div>
 
         {/* 5. BOTTOM CTA & DISCLAIMER */}
-        <div className="rounded-3xl bg-[#0F172A] text-white p-6 lg:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+        <div className="rounded-3xl bg-[#0F172A] text-white p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2 max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-[0.08em] text-[#5EEAD4] block">
               Live Verification Call
@@ -1148,13 +1147,13 @@ export const RevenuePredictionSection: React.FC<RevenuePredictionSectionProps> =
               type="button"
               onClick={() =>
                 navigate('/contact', {
-                  notes: `Requested Live 8:42 PM Secret-Shopper Audit · Specialty: ${activeNiche.fullName} · Plan: ${activePlan.name} (${activePlan.priceDisplay})`,
+                  notes: `Requested 8:42 PM Secret-Shopper Audit · Specialty: ${activeNiche.fullName} · Plan: ${activePlan.name} (${activePlan.priceDisplay})`,
                 })
               }
               className="group min-h-[48px] px-6 py-3.5 rounded-xl bg-[#0D9488] hover:bg-[#10B981] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer whitespace-nowrap"
             >
               <PhoneCall className="w-4 h-4" />
-              <span>Book 8:42 PM Secret-Shopper Audit</span>
+              <span>Book Free 8:42 PM Secret-Shopper Audit</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
 

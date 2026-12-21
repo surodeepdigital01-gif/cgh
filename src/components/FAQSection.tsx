@@ -45,9 +45,9 @@ export const FAQSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#FAF8F5] text-[#070D1A] border-t border-[#070D1A]/10"
+      className="scroll-mt-24 py-16 md:py-20 lg:py-24 bg-[#FAF8F5] text-[#070D1A] border-t border-[#070D1A]/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12">
@@ -56,7 +56,7 @@ export const FAQSection: React.FC = () => {
               <span>Clinic Director Q&amp;A</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#070D1A]">
+            <h2 className="text-[clamp(2rem,3.5vw,3rem)] leading-[1.18] tracking-[-0.01em] font-serif font-bold text-[#070D1A]">
               Frequently Asked Questions by Clinic Owners
             </h2>
 
