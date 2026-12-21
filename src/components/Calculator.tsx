@@ -1,8 +1,7 @@
 import React, { useState, useId } from 'react';
+import { motion } from 'motion/react';
 import { useRouter } from '../router/Router.tsx';
-import { SPECIALTIES_DATA } from '../data/clinicData.ts';
-import { SpecialtyKey } from '../types/index.ts';
-import { Calculator as CalcIcon, TrendingUp, ArrowRight, ShieldAlert, Sparkles } from 'lucide-react';
+import { Calculator as CalcIcon, ArrowRight, ShieldAlert, TrendingDown, Sparkles } from 'lucide-react';
 
 interface CalculatorProps {
   embedded?: boolean;
@@ -10,36 +9,20 @@ interface CalculatorProps {
 
 export const Calculator: React.FC<CalculatorProps> = ({ embedded = false }) => {
   const { navigate } = useRouter();
-  const specialtyId = useId();
-  const monthlyPatientsId = useId();
-  const avgTicketId = useId();
-  const missedRateId = useId();
+  const missedPerDayId = useId();
+  const avgLtvId = useId();
+  const conversionRateId = useId();
 
-  const [selectedSpecialty, setSelectedSpecialty] = useState<SpecialtyKey>('dermatology');
-  const [monthlyPatients, setMonthlyPatients] = useState<number>(220);
-  const [avgTicket, setAvgTicket] = useState<number>(3500);
-  const [missedRate, setMissedRate] = useState<number>(22);
+  const [missedPerDay, setMissedPerDay] = useState<number>(10);
+  const [avgLtv, setAvgLtv] = useState<number>(15000);
+  const [conversionRate, setConversionRate] = useState<number>(30);
 
-  const handleSpecialtyChange = (specKey: SpecialtyKey) => {
-    setSelectedSpecialty(specKey);
-    const spec = SPECIALTIES_DATA.find((s) => s.key === specKey);
-    if (spec) {
-      setAvgTicket(spec.typicalAvgTicket);
-      setMonthlyPatients(spec.typicalMonthlyPatients);
-    }
-  };
+  // Calculations
+  const totalMissedMonthly = missedPerDay * 30;
+  const lostPatientsMonthly = Math.max(1, Math.round(totalMissedMonthly * (conversionRate / 100)));
+  const monthlyLeak = lostPatientsMonthly * avgLtv;
+  const annualizedLeak = monthlyLeak * 12;
 
-  // Mathematical Calculations
-  const estimatedTotalInquiries = Math.round(monthlyPatients / (1 - missedRate / 100));
-  const lostInquiriesMonthly = Math.max(0, estimatedTotalInquiries - monthlyPatients);
-  const leakedRevenueMonthly = lostInquiriesMonthly * avgTicket;
-
-  // Realistic recovery rate achievable by 24/7 AI call assistant + <15s WhatsApp response:
-  const recoverablePatientsMonthly = Math.round(lostInquiriesMonthly * 0.35);
-  const recoveredRevenueMonthly = recoverablePatientsMonthly * avgTicket;
-  const sixMonthRecoveredRevenue = recoveredRevenueMonthly * 6;
-
-  // Formatting helpers for Indian currency
   const formatINR = (val: number): string => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -48,215 +31,189 @@ export const Calculator: React.FC<CalculatorProps> = ({ embedded = false }) => {
     }).format(val);
   };
 
-  const handleBookWithData = () => {
+  const handleRecoverAction = () => {
+    if (embedded && typeof document !== 'undefined') {
+      const target = document.getElementById('book-audit');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     navigate('/contact', {
-      specialty: selectedSpecialty,
-      monthlyPatients: monthlyPatients.toString(),
-      avgTicket: avgTicket.toString(),
-      estimatedRecovery: recoveredRevenueMonthly.toString(),
+      monthlyPatients: lostPatientsMonthly.toString(),
+      avgTicket: avgLtv.toString(),
+      estimatedRecovery: monthlyLeak.toString(),
     });
   };
 
   return (
-    <div className={`w-full ${embedded ? '' : 'max-w-5xl mx-auto'}`}>
-      <div className="bg-white rounded-2xl border border-[#0F2A4A]/10 shadow-xl overflow-hidden">
-        
-        {/* Calculator Header */}
-        <div className="bg-[#0F2A4A] text-[#F6F1E9] p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-[#14B8A6] label-eyebrow mb-1">
-                <CalcIcon className="w-4 h-4 text-[#14B8A6]" />
-                <span>Clinic Revenue Leakage & Patient Recovery Model</span>
-              </div>
-              <h3 className="text-[1.5rem] font-serif font-bold tracking-[-0.01em] leading-[1.2] text-[#F6F1E9]">
-                Interactive Clinic Growth & Missed-Call Calculator
-              </h3>
+    <div id="leak-calculator" className={`scroll-mt-20 w-full ${embedded ? '' : 'max-w-5xl mx-auto'}`}>
+      <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl border border-white/10 shadow-[0_24px_60px_rgba(3,7,18,0.55)] overflow-hidden text-[#FAF8F5]">
+        {/* Header Bar */}
+        <div className="px-6 py-5 sm:px-8 sm:py-6 border-b border-white/10 bg-[#0B1324] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#14B8A6] mb-1">
+              <CalcIcon className="w-4 h-4 text-[#14B8A6]" />
+              <span>Interactive Practice Leak Simulator</span>
             </div>
-            <div className="px-3 py-1 bg-white/10 border border-[#F6F1E9]/20 rounded-md text-xs text-[#F6F1E9] self-start sm:self-auto font-sans font-medium">
-              India Healthcare Benchmark
-            </div>
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#FAF8F5] tracking-tight">
+              Calculate Your Monthly Revenue Leak
+            </h3>
           </div>
-          <p className="text-sm text-[#F6F1E9]/70 mt-2 max-w-2xl">
-            See how many patient inquiries your clinic may be losing to unanswered phone calls during OPD and after-hours, and project your 6-month recoverable opportunity.
-          </p>
+          <span className="text-xs font-mono text-[#FAF8F5]/65 border border-white/15 bg-white/[0.04] px-3 py-1.5 rounded-lg self-start sm:self-auto whitespace-nowrap">
+            India Private OPD Benchmark
+          </span>
         </div>
 
-        {/* Calculator Body Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-8">
-          
-          {/* Controls Column (Inputs) */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* Specialty Selector */}
-            <div>
-              <label htmlFor={specialtyId} className="block text-xs font-semibold uppercase tracking-wider text-[#0F2A4A] mb-2">
-                1. Select Clinic Specialty
-              </label>
-              <select
-                id={specialtyId}
-                value={selectedSpecialty}
-                onChange={(e) => handleSpecialtyChange(e.target.value as SpecialtyKey)}
-                className="w-full px-4 py-2.5 bg-white border border-[#0F2A4A]/15 rounded-xl text-sm font-medium text-[#0F2A4A] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]"
-              >
-                {SPECIALTIES_DATA.map((spec) => (
-                  <option key={spec.key} value={spec.key}>
-                    {spec.name} (Typical ticket: {formatINR(spec.typicalAvgTicket)})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Slider 1: Monthly Patients */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <label htmlFor={monthlyPatientsId} className="font-semibold text-[#0F2A4A]">
-                  2. Current Monthly Patients / Consultations
+        {/* Body Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 lg:p-8 items-stretch">
+          {/* Left: 3 Sliders */}
+          <div className="lg:col-span-7 space-y-7 flex flex-col justify-center">
+            {/* Slider 1: Missed Calls / Late WhatsApp Inquiries per Day */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap justify-between items-center gap-2">
+                <label htmlFor={missedPerDayId} className="text-sm sm:text-base font-semibold text-[#FAF8F5]">
+                  1. Missed Calls / Late WhatsApp Inquiries per Day
                 </label>
-                <span className="font-mono font-bold text-[#0F2A4A] bg-[#14B8A6]/15 px-2.5 py-0.5 rounded text-sm">
-                  {monthlyPatients} patients/mo
+                <span className="font-mono tabular-nums font-bold text-sm text-[#14B8A6] bg-[#14B8A6]/15 border border-[#14B8A6]/30 px-3 py-1 rounded-lg">
+                  {missedPerDay} / day
                 </span>
               </div>
               <input
-                id={monthlyPatientsId}
+                id={missedPerDayId}
                 type="range"
-                min="20"
-                max="1000"
-                step="10"
-                value={monthlyPatients}
-                onChange={(e) => setMonthlyPatients(Number(e.target.value))}
-                className="w-full accent-[#14B8A6] cursor-pointer h-2 bg-[#F6F1E9] rounded-lg"
+                min={3}
+                max={40}
+                step={1}
+                value={missedPerDay}
+                onChange={(e) => setMissedPerDay(Number(e.target.value))}
+                className="cgh-slider w-full"
               />
-              <div className="flex justify-between text-[11px] text-[#0F2A4A]/50 font-mono">
-                <span>20 patients</span>
-                <span>500</span>
-                <span>1,000+ patients</span>
+              <div className="flex justify-between text-[11px] font-mono tabular-nums text-[#FAF8F5]/50">
+                <span>3 / day</span>
+                <span>20 / day</span>
+                <span>40 / day</span>
               </div>
             </div>
 
-            {/* Slider 2: Average Revenue Per Patient */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <label htmlFor={avgTicketId} className="font-semibold text-[#0F2A4A]">
-                  3. Average Revenue per Patient / Procedure (₹)
+            {/* Slider 2: Average Patient Value / Treatment LTV */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap justify-between items-center gap-2">
+                <label htmlFor={avgLtvId} className="text-sm sm:text-base font-semibold text-[#FAF8F5]">
+                  2. Average Patient Value / Treatment LTV
                 </label>
-                <span className="font-mono font-bold text-[#0F2A4A] bg-[#14B8A6]/15 px-2.5 py-0.5 rounded text-sm">
-                  {formatINR(avgTicket)}
+                <span className="font-mono tabular-nums font-bold text-sm text-[#14B8A6] bg-[#14B8A6]/15 border border-[#14B8A6]/30 px-3 py-1 rounded-lg">
+                  {formatINR(avgLtv)}
                 </span>
               </div>
               <input
-                id={avgTicketId}
+                id={avgLtvId}
                 type="range"
-                min="1000"
-                max="150000"
-                step="500"
-                value={avgTicket}
-                onChange={(e) => setAvgTicket(Number(e.target.value))}
-                className="w-full accent-[#14B8A6] cursor-pointer h-2 bg-[#F6F1E9] rounded-lg"
+                min={3000}
+                max={100000}
+                step={500}
+                value={avgLtv}
+                onChange={(e) => setAvgLtv(Number(e.target.value))}
+                className="cgh-slider w-full"
               />
-              <div className="flex justify-between text-[11px] text-[#0F2A4A]/50 font-mono">
-                <span>₹1,000</span>
-                <span>₹75,000</span>
-                <span>₹1,50,000+</span>
+              <div className="flex justify-between text-[11px] font-mono tabular-nums text-[#FAF8F5]/50">
+                <span>₹3,000</span>
+                <span>₹50,000</span>
+                <span>₹1,00,000</span>
               </div>
             </div>
 
-            {/* Slider 3: Missed Call / WhatsApp Delay Percentage */}
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm">
-                <label htmlFor={missedRateId} className="font-semibold text-[#0F2A4A]">
-                  4. Estimated Missed Calls & Slow WhatsApp Replies (%)
+            {/* Slider 3: Expected Booking Conversion Rate */}
+            <div className="space-y-3">
+              <div className="flex flex-wrap justify-between items-center gap-2">
+                <label htmlFor={conversionRateId} className="text-sm sm:text-base font-semibold text-[#FAF8F5]">
+                  3. Expected Booking Conversion Rate
                 </label>
-                <span className="font-mono font-bold text-[#0F2A4A] bg-[#14B8A6]/15 px-2.5 py-0.5 rounded text-sm">
-                  {missedRate}% unhandled
+                <span className="font-mono tabular-nums font-bold text-sm text-[#14B8A6] bg-[#14B8A6]/15 border border-[#14B8A6]/30 px-3 py-1 rounded-lg">
+                  {conversionRate}%
                 </span>
               </div>
               <input
-                id={missedRateId}
+                id={conversionRateId}
                 type="range"
-                min="5"
-                max="50"
-                step="1"
-                value={missedRate}
-                onChange={(e) => setMissedRate(Number(e.target.value))}
-                className="w-full accent-[#14B8A6] cursor-pointer h-2 bg-[#F6F1E9] rounded-lg"
+                min={15}
+                max={50}
+                step={1}
+                value={conversionRate}
+                onChange={(e) => setConversionRate(Number(e.target.value))}
+                className="cgh-slider w-full"
               />
-              <div className="flex justify-between text-[11px] text-[#0F2A4A]/50 font-mono">
-                <span>5% (Rare)</span>
-                <span>20% (Typical Indian clinic average)</span>
-                <span>50% (High leakage)</span>
+              <div className="flex justify-between text-[11px] font-mono tabular-nums text-[#FAF8F5]/50">
+                <span>15% (Conservative)</span>
+                <span>30% (Clinic Avg)</span>
+                <span>50% (High-Intent)</span>
               </div>
-              <p className="text-xs text-[#0F2A4A]/60">
-                Industry studies indicate Indian clinics lose 18% to 32% of prospective phone inquiries during lunch hours, peak doctor consultations, and after 8 PM.
-              </p>
             </div>
           </div>
 
-          {/* Results Column (Outputs) */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#F6F1E9] p-6 rounded-xl border border-[#0F2A4A]/10 space-y-6">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0F2A4A]/60 mb-4">
-                <TrendingUp className="w-4 h-4 text-[#14B8A6]" />
-                <span>Estimated Monthly Opportunity</span>
+          {/* Right: Live Output Card */}
+          <div className="lg:col-span-5 bg-[#070D1A] rounded-2xl border border-white/10 p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#14B8A6] flex items-center gap-1.5">
+                  <TrendingDown className="w-4 h-4" />
+                  <span>Live Leakage Estimate</span>
+                </span>
+                <span className="text-[11px] font-mono text-[#FAF8F5]/55 tabular-nums">
+                  {totalMissedMonthly} inquiries/mo
+                </span>
               </div>
 
-              {/* Highlight Box: Estimated Recoverable Revenue */}
-              <div className="bg-white p-5 rounded-xl border border-[#0F2A4A]/10 shadow-xs mb-4">
-                <span className="text-xs text-[#0F2A4A]/60 block mb-1">
-                  Estimated Monthly Recoverable Revenue
+              {/* Primary Monthly Revenue Leak */}
+              <div className="p-4 sm:p-5 rounded-xl bg-[#111B2E] border border-[#14B8A6]/30">
+                <span className="text-xs font-sans text-[#FAF8F5]/65 block mb-1">
+                  Estimated Monthly Revenue Leak
                 </span>
-                <p className="text-2xl sm:text-3xl font-bold font-mono text-[#0F2A4A] tracking-[-0.01em]">
-                  {formatINR(recoveredRevenueMonthly)}
-                  <span className="text-xs font-normal text-[#0F2A4A]/60"> / month</span>
+                <p className="text-3xl sm:text-4xl font-mono font-bold tabular-nums text-[#14B8A6] tracking-tight">
+                  {formatINR(monthlyLeak)}
                 </p>
-                <p className="text-xs text-[#0F2A4A]/80 mt-1.5 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#14B8A6] shrink-0" />
+                <p className="text-xs text-[#FAF8F5]/75 mt-2 flex items-center gap-1.5 font-sans">
+                  <Sparkles className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
                   <span>
-                    Recovers <strong>~{recoverablePatientsMonthly} patients/mo</strong> with instant 24/7 AI &amp; WhatsApp concierge
+                    <strong className="font-mono tabular-nums text-[#FAF8F5]">{lostPatientsMonthly}</strong> lost patients / month at {conversionRate}% booking rate
                   </span>
                 </p>
               </div>
 
               {/* Secondary Breakdown */}
-              <div className="space-y-3 text-xs">
-                <div className="flex justify-between items-center py-2 border-b border-[#0F2A4A]/10">
-                  <span className="text-[#0F2A4A]/70">Lost patient inquiries/mo:</span>
-                  <span className="font-mono font-semibold text-[#0F2A4A]">
-                    ~{lostInquiriesMonthly} inquiries
+              <div className="space-y-2.5 text-sm">
+                <div className="flex items-center justify-between py-2 border-b border-white/10">
+                  <span className="text-[#FAF8F5]/70">Lost Patients / Month</span>
+                  <span className="font-mono font-bold tabular-nums text-[#FAF8F5]">
+                    {lostPatientsMonthly} patients
                   </span>
                 </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#0F2A4A]/10">
-                  <span className="text-[#0F2A4A]/70">Total leaked patient opportunity:</span>
-                  <span className="font-mono font-semibold text-[#0F2A4A] bg-[#14B8A6]/10 px-2 py-0.5 rounded">
-                    {formatINR(leakedRevenueMonthly)} / mo
-                  </span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-[#0F2A4A]/10">
-                  <span className="text-[#0F2A4A]/70">6-Month Projected System Impact:</span>
-                  <span className="font-mono font-bold text-[#0F2A4A] text-sm">
-                    {formatINR(sixMonthRecoveredRevenue)}
+                <div className="flex items-center justify-between py-2 border-b border-white/10">
+                  <span className="text-[#FAF8F5]/70">Annualized Practice Leak</span>
+                  <span className="font-mono font-bold tabular-nums text-[#FAF8F5] text-base">
+                    {formatINR(annualizedLeak)}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* CTA & Disclaimer */}
-            <div className="space-y-3 pt-2">
-              <button
+            <div className="space-y-3">
+              <motion.button
                 type="button"
-                onClick={handleBookWithData}
-                className="w-full py-3 px-4 bg-[#14B8A6] hover:bg-[#0F8F83] text-[#0F2A4A] font-semibold rounded-xl shadow-sm hover:shadow transition-all text-sm flex items-center justify-center gap-2 cursor-pointer"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={handleRecoverAction}
+                className="w-full min-h-[48px] px-5 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-[0_8px_24px_rgba(20,184,166,0.25)] cursor-pointer"
               >
-                <span>Discuss These Numbers on a Strategy Call</span>
-                <ArrowRight className="w-4 h-4 text-[#0F2A4A]" />
-              </button>
+                <span className="tabular-nums">Recover My {formatINR(monthlyLeak)} Monthly Leak</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </motion.button>
 
-              {/* Truthfulness Label */}
-              <div className="p-3 bg-[#14B8A6]/10 border border-[#14B8A6]/20 rounded-lg text-[11px] text-[#0F2A4A] leading-normal flex items-start gap-2">
-                <ShieldAlert className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
-                <p>
-                  <strong>Estimate based on your inputs, not a promise of results.</strong> Actual clinic results depend on patient demand, clinical reputation, response velocity, and doctor consultation fees.
-                </p>
+              <div className="flex items-start gap-2 text-[11px] text-[#FAF8F5]/55 leading-relaxed">
+                <ShieldAlert className="w-3.5 h-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                <span>
+                  Illustrative estimate based on your inputs, not a guarantee of patient volume or clinic revenue.
+                </span>
               </div>
             </div>
           </div>

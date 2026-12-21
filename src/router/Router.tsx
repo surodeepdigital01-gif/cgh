@@ -47,15 +47,33 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const handlePopState = () => {
       setCurrentPath(window.location.pathname || '/');
       setQuery(parseQuery(window.location.search));
-      scrollToTopInstant();
+      if (window.location.hash) {
+        const targetId = window.location.hash.slice(1);
+        window.setTimeout(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      } else {
+        scrollToTopInstant();
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Ensure every route transition opens strictly at the top of the new page after DOM updates
   useLayoutEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const targetId = window.location.hash.slice(1);
+      const rafId = window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          scrollToTopInstant();
+        }
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    }
     scrollToTopInstant();
     const rafId = window.requestAnimationFrame(() => {
       scrollToTopInstant();
@@ -64,17 +82,36 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [currentPath]);
 
   const navigate = (to: string, params?: Record<string, string>) => {
-    let url = to;
+    const [rawPath, hashPart] = to.split('#');
+    const cleanPath = rawPath || '/';
+    let url = cleanPath;
+
     if (params && Object.keys(params).length > 0) {
       const searchParams = new URLSearchParams(params);
-      url = `${to}?${searchParams.toString()}`;
+      url = `${cleanPath}?${searchParams.toString()}`;
+    }
+
+    if (hashPart) {
+      url = `${url}#${hashPart}`;
     }
 
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', url);
-      setCurrentPath(to);
+      setCurrentPath(cleanPath);
       setQuery(params || {});
-      scrollToTopInstant();
+
+      if (hashPart) {
+        window.setTimeout(() => {
+          const el = document.getElementById(hashPart);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            scrollToTopInstant();
+          }
+        }, 80);
+      } else {
+        scrollToTopInstant();
+      }
     }
   };
 
@@ -95,18 +132,17 @@ interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
 
 export const Link: React.FC<LinkProps> = ({ href, className, children, onClick, ...props }) => {
   const { navigate, currentPath } = useRouter();
-  const isActive = currentPath === href;
+  const cleanHref = href.split('#')[0] || '/';
+  const isActive = currentPath === cleanHref;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
     if (e.defaultPrevented) return;
 
-    // Allow standard browser handling for cmd/ctrl click (open new tab)
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || props.target === '_blank') {
       return;
     }
 
-    // External or hash links
     if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
       return;
     }

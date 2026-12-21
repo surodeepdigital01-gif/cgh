@@ -2,100 +2,84 @@ import { ServiceItem, SpecialtyInfo } from '../types/index.ts';
 
 export const CLINIC_SERVICES: ServiceItem[] = [
   {
-    id: 'clinic-website',
+    id: 'authority-website',
     number: '01',
-    title: 'High-Converting Clinic Website',
-    shortDesc: 'Mobile-first, lightning-fast web infrastructure engineered for patient trust and immediate appointment booking.',
-    longDesc: 'Most healthcare websites read like medical textbooks with slow loading speeds and hidden phone numbers. We design and engineer modern clinic web systems with verified doctor bios, clear treatment explanations, procedure pricing indicators, and direct 1-tap WhatsApp and appointment booking.',
+    title: 'Authority Website',
+    shortDesc: 'Sub-second 4G/5G mobile load, NMC-compliant doctor credentials, 1-tap WhatsApp booking, and Google Map Pack SEO.',
+    longDesc: 'Most healthcare websites read like dense brochures with slow mobile load times and buried booking triggers. We engineer mobile-first clinical websites with verified doctor degrees, transparent procedure education, ethical before/after pathways (within NMC rules), and 1-tap WhatsApp + OPD slot booking.',
     deliverables: [
-      'Sub-second mobile loading speed with mobile-first layout',
-      'Specialty-specific treatment landing pages with verified clinical credentials',
-      '1-tap appointment booking widget and verified WhatsApp trigger',
-      'Local SEO foundation with Google Business Profile synchronization',
-      'Compliant medical copywriting adhering to National Medical Commission ethics'
+      'Sub-second mobile load performance tuned for Indian 4G/5G networks',
+      'NMC-compliant doctor credentials, fellowships & hospital privilege showcases',
+      '1-tap WhatsApp booking triggers and structured specialty landing pages',
+      'Google Business Profile & Local Map Pack search synchronization',
+      '100% clinic ownership of domain, source code, and patient web analytics'
     ],
-    impactMetric: 'Eliminates bounce rates on patient mobile traffic',
-    howItWorks: 'Built specifically for high-intent patients searching in your city who need immediate confidence in your doctor credentials.'
+    impactMetric: 'Sub-second 4G/5G load & higher booking conversion',
+    howItWorks: 'Built around patient trust and speed—visitors immediately verify the specialist credentials and reserve an OPD slot in two taps.'
   },
   {
-    id: 'whatsapp-chatbot',
+    id: 'instant-whatsapp',
     number: '02',
-    title: 'WhatsApp Clinic Concierge',
-    shortDesc: 'Instant 24/7 automated replies, verified clinic FAQ triage, appointment slot selection, and warm lead capture.',
-    longDesc: 'Indian patients default to WhatsApp for everything—pricing inquiries, clinic location, doctor availability, and pre-consultation questions. When inquiries sit unreplied for 2 hours, patients book elsewhere. Our official WhatsApp Business automation responds in under 15 seconds, pre-qualifies the patient, and schedules the visit.',
+    title: '24/7 Instant WhatsApp Concierge',
+    shortDesc: 'Official Meta Cloud API replying in <5 seconds, running symptom triage with hot/warm/cold tags and day 1/3/7/30 follow-ups.',
+    longDesc: 'Indian patients default to WhatsApp for pricing, doctor timings, and pre-consultation questions. When inquiries wait 2 hours on a reception smartphone, patients book elsewhere. Our official Meta WhatsApp Cloud API responds in under 5 seconds around the clock, qualifies symptoms, tags hot/warm/cold intent, and follows up automatically.',
     deliverables: [
-      'Official Meta WhatsApp Business Cloud API setup & green badge readiness',
-      'Automated instant responses (<15 seconds) 24 hours a day, 7 days a week',
-      'Pre-consultation triage: specialty needed, symptoms, preferred doctor slot',
-      'Automated appointment reminder flows to curb clinic no-shows',
-      'Front-desk escalation: smoothly hands off complex inquiries to your staff'
+      'Official Meta WhatsApp Business Cloud API registered in your clinic name',
+      '<5 second instant replies 24/7 across OPD hours, lunch breaks & nights',
+      'Structured symptom triage with Hot, Warm, and Cold lead priority tags',
+      'Automated Day 1, 3, 7 & 30 follow-up and appointment reminder loops',
+      'Instant front-desk escalation when human counseling is needed'
     ],
-    impactMetric: 'Responds in <15 seconds even during peak OT hours',
-    howItWorks: 'Integrates with your clinic WhatsApp number to handle routine patient questions and capture bookings while your front desk is busy.'
+    impactMetric: '<5s reply 24/7 with automated follow-ups',
+    howItWorks: 'Runs safely on Meta Cloud API under your clinic Meta Business Manager—pre-qualifies patients and sends confirmed slots straight to reception.'
   },
   {
-    id: 'ai-call-assistant',
+    id: 'ai-voice-receptionist',
     number: '03',
-    title: '24/7 AI Front-Desk Call Assistant',
-    shortDesc: 'Never miss another patient call during busy clinic hours, lunch breaks, surgical procedures, or late nights.',
-    longDesc: 'During active consultation hours, receptionists are busy billing, welcoming walk-ins, and checking vitals. Phone lines ring out. Our voice-enabled call assistant answers incoming and missed calls with a polite, professional human-like tone, answers clinic timings, sends booking links via WhatsApp, and logs details in your dashboard.',
+    title: '24/7 AI Voice Call Receptionist',
+    shortDesc: 'Speaks English, Hindi & Bengali with zero busy tones, dispatches instant SMS/WhatsApp booking links, and logs summaries.',
+    longDesc: 'Over 28% of clinic calls ring out after 7 PM or while receptionists attend walk-ins. Our trilingual AI Voice Receptionist handles multiple simultaneous incoming calls in natural Indian English, Hindi, and Bengali, answers OPD questions politely, and texts a live booking link to the caller within seconds.',
     deliverables: [
-      'Zero ring-outs: answers secondary and busy phone lines instantly',
-      'Polite bilingual clinic greeting tailored to Indian healthcare patients',
-      'Instant missed-call SMS & WhatsApp rescue link sent within 10 seconds',
-      'Captures patient name, condition category, and callback preference',
-      'Complete call recording and timestamped summary dashboard for reception staff'
+      'Zero busy tones: answers multiple simultaneous calls effortlessly',
+      'Fluent Indian conversational English, Hindi & Bengali voice engine',
+      'Instant SMS & WhatsApp booking link dispatched to caller’s mobile',
+      'Urgent clinical symptom detection & doctor emergency forwarding',
+      'Dashboard with full call recordings, transcripts, and structured summaries'
     ],
-    impactMetric: 'Zero missed calls during OPD and after-hours',
-    howItWorks: 'Pairs with your existing clinic telephone or virtual PBX. When your desk is engaged, the assistant steps in without letting the caller hang up.'
+    impactMetric: '0 missed patient calls during OPD or after hours',
+    howItWorks: 'Pairs cleanly with your existing clinic landline or virtual number—never drops a caller during busy procedures or after clinic hours.'
   },
   {
-    id: 'social-media-growth',
+    id: 'doctor-authority-studio',
     number: '04',
-    title: 'Organic Doctor Authority & Social Growth',
-    shortDesc: 'Doctor-led educational video reels, patient myth-busting carousels, and local community positioning.',
-    longDesc: 'Patients do not want generic stock graphics. They want to see the doctor explaining treatments clearly with dignity and empathy. We script, edit, and curate short-form video reels and educational carousels that establish your clinic as the most trusted authority in your geographic territory.',
+    title: 'Doctor Authority Studio',
+    shortDesc: 'Ethical, dignity-first educational reels, myth-busting carousels, and monthly script decks tailored to your clinical voice.',
+    longDesc: 'Patients book doctors whose voice and clinical judgment they already trust. Our medical editorial team writes monthly script decks tailored to your specialty. You record short 45-second explanations in your clinic; we edit captions, medical B-roll, and NMC-compliant educational carousels.',
     deliverables: [
-      'Done-for-you monthly script decks tailored to your specialty and clinical voice',
-      'High-retention editing of doctor videos optimized for Instagram and YouTube Shorts',
-      'Educational myth-busting carousels on common patient questions and procedures',
-      'Google Business Profile post updates and local patient updates',
-      'Strict compliance with Indian medical ethics (no misleading guarantees or clinical claims)'
+      'Pre-researched monthly script decks tailored to your clinical specialty',
+      'High-retention educational video reel editing with clean captions & B-roll',
+      'Myth-busting patient education carousels within strict NMC advertising ethics',
+      'Instagram, YouTube Shorts, and Google Business Profile visual publishing',
+      'Less than 30 minutes per week required from the consulting doctor'
     ],
-    impactMetric: 'Organic local authority and patient referral growth',
-    howItWorks: 'You record short 30-to-60-second video clips following our pre-written prompts; our healthcare editing team handles all production and publishing.'
+    impactMetric: 'Organic city authority with <30 mins/week doctor time',
+    howItWorks: 'No dancing or trends—dignified clinical education that positions your doctor as the trusted specialist before the patient walks in.'
   },
   {
-    id: 'growth-strategy',
+    id: 'patient-acquisition-engine',
     number: '05',
-    title: 'Clinic Positioning & Patient Acquisition Strategy',
-    shortDesc: 'Targeted local patient acquisition funnels focused on high-intent treatments in your local catchment area.',
-    longDesc: 'General awareness does not fill consultation calendars. We build targeted patient acquisition pathways focused on specific high-consideration procedures—such as clear aligners, IVF consultation, joint rehabilitation, dermatology procedures, or cataract evaluation—targeting patients searching in your city.',
+    title: 'Patient Acquisition & Revenue Engine',
+    shortDesc: 'Google Search & Meta Ads, treatment landing pages, Lead CRM & Revenue Dashboard, plus automated 6-month recall & reviews.',
+    longDesc: 'Turn visibility into verifiable clinic revenue. We manage high-intent local Google Search and Meta Ads paired with treatment-specific landing pages, full Lead CRM attribution, an executive Revenue Dashboard tracking cost per attended visit, and automated 6-month patient recall & Google review workflows.',
     deliverables: [
-      'Geographic catchment analysis (10–15 km patient radius mapping)',
-      'High-intent treatment packaging with clear consultation pathway',
-      'Local search engine ranking optimization for "near me" clinical searches',
-      'Competitor clinic gap analysis and distinct positioning strategy',
-      'Front-desk telephone training script for handling high-intent patient inquiries'
+      'Google Search & Meta Ads targeting high-intent treatment searches locally',
+      'Dedicated conversion landing pages for implants, IVF, LASIK, skin & joints',
+      'Full Lead CRM & Revenue Dashboard tracking cost per attended patient',
+      'Automated 6-month patient recall reminders (hygiene, follow-ups, annuals)',
+      'Ethical post-visit Google review & reputation workflow'
     ],
-    impactMetric: 'Higher average revenue per booked consultation',
-    howItWorks: 'We align your clinic presence with the exact treatments that yield highest clinical satisfaction and healthy revenue margins.'
-  },
-  {
-    id: 'performance-reporting',
-    number: '06',
-    title: 'Monthly Performance Reports & Strategy Review',
-    shortDesc: 'Transparent patient acquisition analytics, call recovery breakdowns, and monthly doctor strategy meetings.',
-    longDesc: 'No confusing vanity metrics or technical agency jargon. We present verified business and operational data: how many patient inquiries arrived, how many missed calls were recovered, which treatments drove interest, and what we are optimizing for the following month.',
-    deliverables: [
-      'Monthly executive report: total patient inquiries, calls rescued, bookings logged',
-      'Front-desk response velocity analysis and patient drop-off insights',
-      '30-minute monthly strategy Zoom review directly with clinic directors',
-      'Continuous refinement of WhatsApp chatbot conversation flows',
-      'Quarterly patient acquisition roadmap adjustment'
-    ],
-    impactMetric: '100% transparent reporting tied to real clinic visits',
-    howItWorks: 'Every month you review exact numbers with your dedicated growth strategist to ensure your clinic investment stays on track.'
+    impactMetric: 'Tracks real attended revenue & powers 6-month patient recall',
+    howItWorks: 'Connects every enquiry source directly to attended clinic billing so you never wonder whether your marketing paid for itself.'
   }
 ];
 
@@ -128,9 +112,9 @@ export const TIMELINE_STEPS = [
   },
   {
     step: 'Phase 4',
-    timeframe: 'Months 5 – 6',
-    title: 'Compounding Growth & Investment Recovery',
-    description: 'Continuous conversion optimization, automated patient recall workflows, and performance reviews to ensure full investment recovery within 6 months.',
+    timeframe: 'Months 5 – 12',
+    title: 'Compounding Growth & Market Leadership',
+    description: 'Continuous conversion optimization, automated patient recall workflows, and performance reviews to drive compounding monthly patient growth across the full 12-month cycle.',
     deliverables: ['Monthly executive review calls', 'Patient recall automation', 'Conversion rate optimization', 'Transition to maintenance plan']
   }
 ];

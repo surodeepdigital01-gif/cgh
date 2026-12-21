@@ -1,6 +1,6 @@
 import { FORM_ENDPOINT, FORM_ACCESS_KEY, FORM_FALLBACK_WHATSAPP } from '../config/siteConfig.ts';
 
-export type FormLocation = 'Hero form' | 'Contact page' | 'CTA band';
+export type FormLocation = 'Hero form' | 'Contact page' | 'CTA band' | 'Pricing unlock gate';
 
 export interface LeadFormData {
   name: string;

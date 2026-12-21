@@ -38,7 +38,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
       },
       {
         title: '24/7 AI Call Receptionist',
-        description: 'Polite bilingual voice assistance fluent in English, Hindi, and Bengali.',
+        description: 'Polite trilingual voice assistance fluent in English, Hindi, and Bengali.',
         detail: 'Discreetly handles secondary clinic lines during busy OPD hours, answers doctor consulting times, and immediately sends a confidential WhatsApp booking link to the caller.',
       },
       {
@@ -84,7 +84,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
         a: 'No. The system is built for front-of-house intake and appointment scheduling. It removes front-desk friction so prospective parents can connect directly with your qualified counselors and fertility specialists faster.',
       },
       {
-        q: 'How does bilingual call assistance help prospective patients?',
+        q: 'How does trilingual call assistance help prospective patients?',
         a: 'Many patients prefer speaking in their regional language when discussing sensitive appointments. The AI call receptionist greets callers naturally in English, Hindi, or Bengali, eliminating language barriers during initial booking.',
       },
     ],
@@ -214,7 +214,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
       },
       {
         title: '24/7 AI Call Receptionist',
-        description: 'Polite bilingual emergency and OPD phone triage.',
+        description: 'Polite trilingual emergency and OPD phone triage.',
         detail: 'Answers secondary clinic lines when staff are occupied with traction or electrotherapy sessions, providing consulting hours and sending booking links immediately.',
       },
       {
@@ -302,7 +302,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
       },
       {
         title: '24/7 AI Call Receptionist',
-        description: 'Polite bilingual voice receptionist in English, Hindi, and Bengali.',
+        description: 'Polite trilingual voice receptionist in English, Hindi, and Bengali.',
         detail: 'Answers secondary clinic phone lines during active laser treatments and after-hours, ensuring zero busy tones and dispatching instant booking links.',
       },
       {
@@ -370,7 +370,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
       },
       {
         title: 'Cataract Inquiries Coordinated by Family Members',
-        description: 'Elderly patients often have consultations booked by adult children who need clear scheduling, hospital timing flexibility, and bilingual reassurance.',
+        description: 'Elderly patients often have consultations booked by adult children who need clear scheduling, hospital timing flexibility, and trilingual reassurance.',
       },
       {
         title: 'Post-Procedure Follow-Up Gaps',
@@ -390,7 +390,7 @@ export const SPECIALTIES: SpecialtyInfo[] = [
       },
       {
         title: '24/7 AI Call Receptionist',
-        description: 'Calm bilingual assistance in English, Hindi, and Bengali.',
+        description: 'Calm trilingual assistance in English, Hindi, and Bengali.',
         detail: 'Politely answers incoming patient and family calls during busy surgical OT days, answering surgeon consultation hours and sending booking links immediately.',
       },
       {

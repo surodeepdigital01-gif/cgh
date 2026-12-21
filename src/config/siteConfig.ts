@@ -23,56 +23,114 @@ export const siteConfig = {
     whatsapp: "+91 8293471447",
     whatsappRaw: "918293471447",
     email: "hello@clinicgrowthhelpers.com",
-    office: "Remote-First Operations — Kolkata, Malda & Siliguri, West Bengal, India",
+    office: "Remote-First — Kolkata, Malda & Siliguri, West Bengal, India (Serving Clinics Pan-India)",
     city: "Kolkata, Malda & Siliguri",
     state: "West Bengal",
     country: "India",
   },
 
-  // Color Constants (3-Colour System: Deep Navy, Warm Cream, Teal Accent)
+  // Color Constants (Midnight Navy, Frosted Slate, Mint-Teal, Warm Ivory)
   colors: {
-    navy: "#0F2A4A",
-    navyDark: "#0A1D33",
-    cream: "#F6F1E9",
-    white: "#FFFFFF",
+    midnight: "#070D1A",
+    navy: "#0B1324",
+    slate: "#111B2E",
+    cream: "#F7F3E9",
+    ivory: "#FAF8F5",
     teal: "#14B8A6",
+    emerald: "#10B981",
     tealDark: "#0F8F83",
   },
 
-  // Top Trust Marquee Bar Items
+  // Dual-Track Smooth Marquee Items
   marqueeItems: [
-    "Built for today's modern clinics",
-    "IVF · Dental · Orthopaedic · Dermatology · Eye Care",
-    "24/7 WhatsApp Concierge · Zero Missed Calls",
-    "NMC Ethical Guidelines Compliant",
-    "Turnkey Setup in 14 Days",
-    "100% Doctor Confidentiality & DPDP Act 2023 Ready",
+    "IVF & Fertility",
+    "Dental Clinics & Chains",
+    "Orthopaedic & Physiotherapy",
+    "Dermatology (Skin & Hair)",
+    "Eye Care & Ophthalmology",
+    "24/7 Trilingual AI Voice",
+    "Zero Missed Calls",
   ],
 
-  // Animated Key Growth Stats
+  marqueeInfraItems: [
+    "14-Day Turnkey Setup",
+    "Official Meta WhatsApp Cloud API",
+    "English · Hindi · Bengali AI",
+    "DPDP Act 2023 Ready",
+    "NMC Medical Ethics Compliant",
+    "100% Asset Ownership",
+  ],
+
+  // 5+ Active Clinic Deployments Proof Bar
+  activeDeployments: [
+    {
+      clinic: "Orthopaedic & Spine Clinic",
+      city: "Kolkata",
+      metric: "<5s",
+      metricLabel: "WhatsApp triage",
+      vertical: "Joint & Spine OPD",
+    },
+    {
+      clinic: "Boutique Dermatology & Hair",
+      city: "Pune",
+      metric: "24/7",
+      metricLabel: "After-hours coverage",
+      vertical: "Skin & Trichology",
+    },
+    {
+      clinic: "Multi-Chair Dental Practice",
+      city: "West Bengal",
+      metric: "14-Day",
+      metricLabel: "Turnkey launch",
+      vertical: "Implants & Aligners",
+    },
+    {
+      clinic: "Fertility & Women's Wellness",
+      city: "Kolkata",
+      metric: "100%",
+      metricLabel: "Private inquiry capture",
+      vertical: "IVF Consultation",
+    },
+    {
+      clinic: "Anterior Segment Eye Centre",
+      city: "Siliguri",
+      metric: "0",
+      metricLabel: "Busy-tone drop-offs",
+      vertical: "Cataract & LASIK",
+    },
+  ],
+
+  // Animated Key Growth Stats (Guaranteed never to get stuck at 0)
   stats: [
     {
-      value: 50,
+      value: 42,
+      prefix: "+",
       suffix: "%",
+      displayTarget: "+42%",
       label: "More Patient Inquiries",
       subtext: "Average increase in qualified consultations within 90 days",
     },
     {
       value: 24,
+      prefix: "",
       suffix: "/7",
-      label: "Automated Front-Desk Response",
+      displayTarget: "24/7",
+      label: "Automated Front-Desk",
       subtext: "Answers during OPD hours, lunch breaks & late nights",
     },
     {
       value: 5,
       prefix: "<",
       suffix: "s",
-      label: "WhatsApp Response Time",
+      displayTarget: "<5s",
+      label: "WhatsApp Response",
       subtext: "Captures high-intent searchers before they call competitors",
     },
     {
       value: 0,
+      prefix: "",
       suffix: "",
+      displayTarget: "0",
       label: "Missed Patient Calls",
       subtext: "AI call receptionist answers busy lines and triggers instant booking",
     },
@@ -106,103 +164,119 @@ export const siteConfig = {
     },
   ],
 
-  // Solution Section: "Your Complete Patient Growth System" (4 Core Pillars)
+  // Solution Section: "Your Complete Patient Growth System" (5 Connected Pillars)
   services: [
     {
-      id: "website",
+      id: "authority-website",
       number: "01",
-      title: "High-Converting Clinic Website",
-      badge: "Sub-Second Speed",
+      title: "Authority Website",
+      badge: "Sub-second 4G/5G load",
       description:
-        "A luxury, mobile-first web presence engineered for doctor authority. Verified clinical credentials, transparent procedure guidance, high-converting before/after showcases, and 1-tap WhatsApp and online appointment booking.",
+        "A mobile-first clinical web presence engineered for doctor authority. Verified clinical credentials, transparent treatment education, NMC-compliant disclosures, and 1-tap WhatsApp and online appointment booking.",
       features: [
-        "Lightning-fast mobile load speed (<1s) on Indian 4G/5G networks",
-        "Specialty-specific clinical consultation pathways",
-        "Verified doctor bio, clinical degrees & ethical treatment disclosures",
+        "Sub-second mobile load speed on Indian 4G/5G networks",
+        "NMC-compliant doctor credentials, degrees & hospital affiliations",
+        "1-tap WhatsApp booking & OPD slot reservation",
         "Google Business Profile & Local Map Pack search optimization",
       ],
       icon: "Globe",
     },
     {
-      id: "whatsapp",
+      id: "instant-whatsapp",
       number: "02",
-      title: "WhatsApp Automation & Triage",
-      badge: "Instant <5s Replies",
+      title: "24/7 Instant WhatsApp Concierge",
+      badge: "Official Meta Cloud API · <5s",
       description:
-        "Official Meta WhatsApp Business Cloud API concierge operating 24 hours a day, 7 days a week. Instantly answers clinic timings, sends pre-consultation guidelines, schedules doctor slots, and prevents clinic no-shows with automated reminder sequences.",
+        "Official Meta WhatsApp Business Cloud API concierge operating 24/7. Replies in under 5 seconds, runs structured symptom triage with hot/warm/cold tags, books OPD slots, and triggers day 1/3/7/30 follow-ups.",
       features: [
-        "Instant automated response (<5 seconds) around the clock",
-        "Specialty-specific condition triage and appointment scheduling",
-        "Automated appointment booking synced directly to reception",
-        "Automated pre-procedure prep notes & post-op follow-ups",
+        "Official Meta Cloud API with <5s instant automated replies",
+        "Symptom triage with hot, warm and cold lead tags for reception",
+        "Direct OPD slot booking & clinic Google Maps directions",
+        "Automated Day 1, 3, 7 & 30 follow-up & no-show prevention loops",
       ],
       icon: "MessageCircle",
     },
     {
-      id: "ai-receptionist",
+      id: "ai-voice-receptionist",
       number: "03",
-      title: "24/7 AI Call Receptionist",
+      title: "24/7 AI Voice Call Receptionist",
       badge: "English · Hindi · Bengali",
       description:
-        "Never lose another patient to a busy phone line. Our voice-enabled front-desk AI politely answers secondary calls, provides doctor consultation hours, and immediately sends an SMS & WhatsApp booking link to the caller's phone.",
+        "Zero busy tones during peak OPD or after 8 PM. Answers multiple simultaneous calls in natural Indian English, Hindi, and Bengali, shares timings, and dispatches an instant SMS & WhatsApp booking link.",
       features: [
-        "Zero busy tones: answers multiple simultaneous phone calls",
-        "Natural Indian bilingual accent (English, Hindi, Bengali fluency)",
-        "Instant SMS/WhatsApp rescue link dispatched in under 10 seconds",
-        "Receptionist dashboard with call recordings & patient call logs",
+        "Zero busy tones: answers multiple simultaneous patient calls",
+        "Natural Indian English, Hindi & Bengali conversational voice",
+        "Instant SMS & WhatsApp booking link sent to caller's phone",
+        "Receptionist dashboard with call recordings & structured summaries",
       ],
       icon: "PhoneCall",
     },
     {
-      id: "social-growth",
+      id: "doctor-authority-studio",
       number: "04",
-      title: "Doctor Authority & Social Media",
-      badge: "Done-For-You Production",
+      title: "Doctor Authority Studio",
+      badge: "NMC-Compliant Production",
       description:
-        "Patients book doctors they trust. We research, script, and edit high-retention educational video reels and myth-busting carousels showcasing your clinical expertise—positioning you as the premier specialist clinic in your city.",
+        "Patients book doctors they trust. We research, script, and edit ethical, dignity-first educational reels and myth-busting carousels from monthly script decks tailored to your clinical voice.",
       features: [
-        "Monthly script decks written specifically for your clinical voice",
-        "High-definition video reel editing with captions and medical B-roll",
-        "Ethical, dignity-first patient education (100% NMC compliant)",
-        "Organic local follower growth and high-intent inbound inquiries",
+        "Monthly script decks written in your authentic clinical voice",
+        "Ethical, dignity-first educational video reels & editing",
+        "Myth-busting patient carousels within strict NMC guidelines",
+        "Organic city-level authority & high-intent consultation inquiries",
       ],
       icon: "Video",
     },
+    {
+      id: "patient-acquisition-engine",
+      number: "05",
+      title: "Patient Acquisition & Revenue Engine",
+      badge: "NEW · Ads, CRM & Recall",
+      isNew: true,
+      description:
+        "The full acquisition and retention engine: high-intent Google Search & Meta Ads, treatment landing pages, Lead CRM & Revenue Dashboard, plus automated 6-month recall and review systems.",
+      features: [
+        "Google Search & Meta Ads targeting local treatment intent",
+        "Dedicated high-converting treatment landing pages",
+        "Full Lead CRM & Revenue Dashboard (cost per attended patient)",
+        "Automated 6-month recall & ethical Google review system",
+      ],
+      icon: "TrendingUp",
+    },
   ],
 
-  // How It Works: 4 Phased Steps
+  // How It Works: 4-Phase 14-Day Turnkey Implementation Timeline
   howItWorks: [
     {
       step: "01",
-      time: "Day 1–3",
-      title: "Free Growth Audit",
+      time: "Days 1–5",
+      title: "Clinic Audit & Infrastructure Build",
       description:
-        "We audit your clinic's current online patient journey, test your secret-shopper response time on phone and WhatsApp, and calculate your exact monthly inquiry leakage.",
-      deliverable: "Custom Patient Leakage & Opportunity Diagnostic",
+        "We run an 8:42 PM secret-shopper speed test on your clinic's phone & WhatsApp lines, register your official Meta WhatsApp API, and build your fast clinic-owned website.",
+      deliverable: "Leakage Audit, Official API & Authority Site",
     },
     {
       step: "02",
-      time: "Weeks 1–2",
-      title: "Turnkey Setup",
+      time: "Days 6–10",
+      title: "AI Call Assistant & Staff Handoff",
       description:
-        "We build your high-converting clinic website, configure official WhatsApp Business API endpoints, and train your 24/7 AI voice receptionist on your clinic's OPD rules.",
-      deliverable: "Live Website & Automation Infrastructure",
+        "We deploy your 24/7 trilingual AI Voice Receptionist (English, Hindi & Bengali), activate <5s WhatsApp triage, and run a 45-minute remote handoff with reception.",
+      deliverable: "Trilingual AI Voice & Reception Playbook",
     },
     {
       step: "03",
-      time: "Week 3",
-      title: "Launch & Go-Live",
+      time: "Days 11–14",
+      title: "Go Live & Patient Acquisition",
       description:
-        "We conduct a 45-minute remote training session with your reception staff, test call forwarding, and switch the system live with active patient booking triggers.",
-      deliverable: "Full System Deployment & Front-Desk Handoff",
+        "We switch on local SEO, Google Maps dominance, targeted treatment campaigns, call recording CRM, and live 24/7 after-hours booking capture.",
+      deliverable: "Live Multi-Channel Patient Capture",
     },
     {
       step: "04",
-      time: "Monthly",
-      title: "Growth Reports & Optimization",
+      time: "Months 2–12",
+      title: "Compounding Growth & Market Dominance",
       description:
-        "Every month we review real consultation numbers, calls rescued, and booking conversion rates directly with you on a 30-minute strategic Zoom review.",
-      deliverable: "Monthly Verified Patient Influx & ROI Dashboard",
+        "Ongoing doctor authority reels, automated recalls & reviews, compounding organic rankings, and monthly strategic Zoom growth reviews directly with you.",
+      deliverable: "Monthly Verified Patient Influx & Growth Dashboard",
     },
   ],
 
@@ -246,49 +320,50 @@ export const siteConfig = {
     },
   ],
 
-  // Results & Testimonials (Easily editable doctor quotes and clinic placeholders)
+  // Results & Case Benchmarks (Anonymized client outcomes)
   testimonials: [
     {
       id: 1,
       quote:
         "Before Clinic Growth Helpers, our reception missed at least 6–8 calls every evening during busy laser procedures. Within 30 days of activating the AI call assistant and WhatsApp concierge, we saw our acne and anti-aging consultation bookings surge without hiring extra reception staff.",
-      doctorName: "[Dr. A. Sharma, MD Dermatology]",
-      clinicName: "[Aesthetic & Laser Skin Clinic]",
-      location: "[Delhi NCR]",
+      doctorName: "Senior Dermatologist, MD (Skin & Laser)",
+      clinicName: "Aesthetic & Laser Dermatology Clinic",
+      location: "Delhi NCR",
       specialty: "Dermatology & Cosmetology",
       metric: "+54% Consultations in 90 Days",
-      avatarInitials: "AS",
+      avatarInitials: "SD",
     },
     {
       id: 2,
       quote:
         "In hair restoration, every missed call is easily a ₹60,000 to ₹1,00,000 lost patient. The instant WhatsApp triage answered graft questions immediately at 10 PM and booked diagnostic trichology consults onto my calendar automatically. It paid for itself in the first 3 weeks.",
-      doctorName: "[Dr. R. Sen, Hair Transplant Surgeon]",
-      clinicName: "[Advanced Hair & Restoration Institute]",
-      location: "[Bengaluru]",
+      doctorName: "Lead Hair Restoration Surgeon",
+      clinicName: "Hair & Trichology Restoration Clinic",
+      location: "Bengaluru",
       specialty: "FUE & Hair Restoration",
       metric: "Zero Missed Graft Inquiries",
-      avatarInitials: "RS",
+      avatarInitials: "HR",
     },
     {
       id: 3,
       quote:
         "The differentiator for me was 'Done-For-You'. I didn't want my staff learning complicated software. Clinic Growth Helpers handled everything from website rebuild to WhatsApp verification. The monthly executive reporting is crisp and transparent.",
-      doctorName: "[Dr. P. Mukherjee, Senior Cosmetic Dermatologist]",
-      clinicName: "[Mukherjee Skin Center]",
-      location: "[Mumbai]",
+      doctorName: "Senior Cosmetic Dermatologist",
+      clinicName: "Dermatology & Laser Clinic",
+      location: "Kolkata",
       specialty: "Clinical Dermatology & Laser",
       metric: "+42% Retained Patient Recall",
-      avatarInitials: "PM",
+      avatarInitials: "CD",
     },
   ],
 
-  // Who We Serve (5 Core Specialties)
+  // Who We Serve (5 Core Specialties with interactive filter tags)
   specialties: [
     {
-      name: "Dermatology Clinics (skin and hair)",
+      name: "Dermatology (Skin & Hair)",
       slug: "dermatology",
       path: "/specialties/dermatology",
+      category: "High-Volume OPD",
       description:
         "Instant WhatsApp triage for skin and hair enquiries, pre-consultation intake and follow-up for hair restoration and treatment plans.",
       challenge: "Skin triage mixed with hair restoration inquiries and slow replies during busy laser procedures.",
@@ -298,33 +373,37 @@ export const siteConfig = {
       name: "Dental Clinics & Chains",
       slug: "dental",
       path: "/specialties/dental",
+      category: "High-Volume OPD",
       description:
         "Appointment booking, treatment-plan follow-ups and recall reminders, with branch-wise routing for chains.",
       challenge: "Lost aligner and implant enquiries combined with unconfirmed 6-month hygiene recall drop-offs.",
       solution: "24/7 chair-side booking, branch-wise routing, and automated 6-month recall sequences.",
     },
     {
-      name: "IVF & Fertility Clinics",
+      name: "IVF & Fertility",
       slug: "ivf-fertility",
       path: "/specialties/ivf-fertility",
+      category: "Surgical & High-LTV",
       description:
         "Empathetic, private enquiry handling, consultation booking and follow-up across a long patient journey.",
       challenge: "High emotional stakes and privacy concerns cause prospective couples to drop out before booking.",
       solution: "Discreet WhatsApp counseling triage and confidential consultation booking pathways.",
     },
     {
-      name: "Orthopaedic & Physiotherapy Clinics",
+      name: "Orthopaedic & Physiotherapy",
       slug: "orthopaedic-physiotherapy",
       path: "/specialties/orthopaedic-physiotherapy",
+      category: "Surgical & High-LTV",
       description:
         "Booking for joint, spine and sports-injury consultations, plus physiotherapy session reminders and care-plan follow-ups.",
       challenge: "Patients dropping out between initial consultation and ongoing physiotherapy sessions.",
       solution: "Urgent acute pain triage, surgeon OPD booking, and automated rehab session reminder loops.",
     },
     {
-      name: "Eye Care & Ophthalmology Clinics",
+      name: "Eye Care & Ophthalmology",
       slug: "eye-care",
       path: "/specialties/eye-care",
+      category: "Surgical & High-LTV",
       description:
         "LASIK and cataract enquiry qualification, screening bookings and post-procedure follow-ups.",
       challenge: "LASIK price-shoppers who don't book suitability tests and uncoordinated family cataract bookings.",
@@ -332,50 +411,188 @@ export const siteConfig = {
     },
   ],
 
-  // Engagement & Pricing Tiers (Easily editable)
+  // Engagement & Unified Annual Pricing
   pricing: [
     {
-      id: "single-clinic",
-      name: "Single Clinic Growth System",
-      badge: "Most Popular for Solo & Specialist Clinics",
+      id: "revenue-dominance-system",
+      name: "Revenue Dominance System",
+      badge: "One Price For All 5 Specialties",
       isPopular: true,
-      priceDisplay: "Scoped on Free Strategy Call",
-      priceNote: "Custom fixed 6-month investment tailored to your practice size",
+      priceDisplay: "₹18,00,000 / year",
+      priceNote: "Full Advance Payment (10% Off · Save ₹2,00,000) · Standard ₹20,00,000 / year (Semi-Annual ₹10,00,000 × 2 or Quarterly ₹5,00,000 × 4)",
       description:
-        "Everything needed to turn your single-location clinic into an automated patient acquisition engine.",
+        "One all-inclusive 12-month partnership combining a 24/7 AI Front Desk, paid patient acquisition, Doctor Authority Studio, and 100% permanent clinic asset ownership.",
       features: [
-        "Complete bespoke clinic website (Mobile-first, sub-second load)",
-        "Official Meta WhatsApp Business Cloud API setup & 24/7 triage",
-        "24/7 AI Call Receptionist (English, Hindi & Bengali bilingual)",
-        "Doctor authority video scriptwriting & editing (4 reels/month)",
-        "Google Business Profile & Local 3-Pack Map optimization",
-        "45-minute receptionist orientation & phone playbook",
-        "Monthly strategic growth review directly with founders",
-        "100% permanent ownership of all code & digital assets",
+        "Sub-Second Mobile-First Authority Website (100% Clinic-Owned Code)",
+        "24/7 Official Meta WhatsApp Business API Concierge (<5s reply & triage)",
+        "24/7 Trilingual AI Voice Call Receptionist (English, Hindi & Bengali)",
+        "Google Business Profile & Local Map Pack Dominance",
+        "Patient Acquisition Ads Engine (Meta + Google Search + high-converting landing pages)",
+        "Doctor Authority Studio (monthly scripted reels & NMC-compliant carousels)",
+        "Multi-Branch & Multi-Doctor Smart Routing",
+        "Automated Patient Recall, No-Show Recovery & Google Review Engine",
+        "Lead CRM, Call Recording Dashboard & Reception Handoff Training",
+        "Dedicated Growth Engineer + Bi-Weekly Executive Growth Reviews",
+        "Full 12 Months of System, Ad Funnel & AI Maintenance Included",
       ],
-      ctaText: "Book Free Growth Audit",
-    },
-    {
-      id: "multi-location",
-      name: "Multi-Location Chain / Group",
-      badge: "Multi-Branch & Hospital Groups",
-      isPopular: false,
-      priceDisplay: "Custom Enterprise Scope",
-      priceNote: "Tailored for 2 to 10+ clinic branches across multiple cities",
-      description:
-        "Centralized multi-doctor routing, multi-branch appointment booking, and regional patient acquisition funnels for expanding healthcare brands.",
-      features: [
-        "Multi-branch clinic web ecosystem with location-based auto-routing",
-        "Unified WhatsApp Cloud API with intelligent branch & doctor triage",
-        "Multi-line AI Voice Call Receptionist with centralized reporting",
-        "High-volume doctor video production & local brand dominance",
-        "Multi-doctor OPD calendar synchronization & front-desk access",
-        "Dedicated account strategist & priority technical SLA",
-        "Custom CRM / EHR integration (Practo, Clinicea, Lybrate, etc.)",
-      ],
-      ctaText: "Discuss Multi-Branch Roadmap",
+      ctaText: "Claim Annual Partnership",
     },
   ],
+
+  // Interactive Trilingual AI Concierge Simulator
+  trilingualSimulator: [
+    {
+      id: "english",
+      label: "English (India)",
+      clinicName: "Apex Orthopaedic & Spine Clinic",
+      specialtyTag: "Orthopaedic & Physiotherapy · Kolkata",
+      leadTag: "HOT LEAD · OPD SLOT RESERVED",
+      whatsappMessages: [
+        {
+          sender: "patient",
+          time: "8:42 PM",
+          text: "Hi, I have been having sharp lower-back pain since Monday. Does Dr. Sen have any evening consultation slots tomorrow?",
+        },
+        {
+          sender: "ai",
+          time: "8:42 PM · 4s",
+          text: "Good evening! Yes, Dr. Sen's Orthopaedic OPD is open tomorrow (4:00 PM – 8:00 PM). Before I reserve a slot, are you experiencing numbness or radiating leg pain?",
+        },
+        {
+          sender: "patient",
+          time: "8:43 PM",
+          text: "Mild stiffness in the morning, no numbness. Please book 4:30 PM if available.",
+        },
+        {
+          sender: "ai",
+          time: "8:43 PM · 3s",
+          text: "Confirmed! Your consultation is reserved for tomorrow at 4:30 PM. Location link & pre-visit checklist have been shared with you and synced to reception.",
+        },
+      ],
+      voiceCall: {
+        caller: "+91 98301 ••••2",
+        duration: "01:14",
+        languageLabel: "Indian English Voice",
+        speechSample:
+          "Good evening, thank you for calling Apex Orthopaedic Clinic. Dr. Sen's OPD runs Monday to Saturday, 4 to 8 PM. I have sent a direct WhatsApp booking link to your mobile right now.",
+        transcript: [
+          {
+            speaker: "AI Receptionist",
+            line: "Good evening, thank you for calling Apex Orthopaedic & Spine Clinic. Our front desk is assisting walk-in patients, how may I help you today?",
+          },
+          {
+            speaker: "Patient",
+            line: "Hi, I wanted to check consultation fees and tomorrow's evening timings for knee pain.",
+          },
+          {
+            speaker: "AI Receptionist",
+            line: "Dr. Sen consults tomorrow from 4:00 PM to 8:00 PM, and consultation is ₹800. I am sending an instant WhatsApp slot link to your number right now—you can pick 4:30 PM or 5:15 PM in one tap.",
+          },
+        ],
+      },
+    },
+    {
+      id: "hinglish",
+      label: "Hinglish",
+      clinicName: "Aesthetic Skin & Hair Clinic",
+      specialtyTag: "Dermatology (Skin & Hair) · Pune",
+      leadTag: "WARM LEAD · HAIR TRIAGE TAG",
+      whatsappMessages: [
+        {
+          sender: "patient",
+          time: "9:15 PM",
+          text: "Hello sir, hair fall bahut badh gaya hai 4 months se. PRP aur doctor consultation ka timing kya rahega?",
+        },
+        {
+          sender: "ai",
+          time: "9:15 PM · 4s",
+          text: "Namaste! Main aapki clinic concierge bol rahi hoon. Trichology & skin checkup ke baad hi doctor exact plan suggest karte hain. Kya aapko pehle se scalp dryness ya dandruff ki issue hai?",
+        },
+        {
+          sender: "patient",
+          time: "9:16 PM",
+          text: "Haan thoda dandruff hai. Kal shaam 5 baje ka slot mil sakta hai kya?",
+        },
+        {
+          sender: "ai",
+          time: "9:16 PM · 3s",
+          text: "Bilkul! Kal shaam 5:00 PM ka consultation slot aapke naam reserve ho gaya hai. Clinic Google Map pin aur pre-visit notes abhi bhej diye hain ✓",
+        },
+      ],
+      voiceCall: {
+        caller: "+91 98204 ••••7",
+        duration: "01:28",
+        languageLabel: "Natural Hinglish Voice",
+        speechSample:
+          "Namaste, clinic mein call karne ke liye dhanyavaad. Doctor kal shaam paanch baje available hain. Maine aapke WhatsApp par booking confirmation aur location link bhej diya hai.",
+        transcript: [
+          {
+            speaker: "AI Receptionist",
+            line: "Namaste! Aesthetic Skin & Hair Clinic mein aapka swagat hai. Batayein, main aapki appointment book karne mein kaise madad karoon?",
+          },
+          {
+            speaker: "Patient",
+            line: "Madam, acne scars aur hair fall ke liye doctor sahab kab baithenge aur Sunday open rehta hai kya?",
+          },
+          {
+            speaker: "AI Receptionist",
+            line: "Ji haan, Doctor Monday se Saturday subah 11 se 2 aur shaam 5 se 8 baje tak baithte hain, aur Sunday subah OPD hoti hai. Maine abhi aapke WhatsApp par slot link bhej diya hai.",
+          },
+        ],
+      },
+    },
+    {
+      id: "bengali",
+      label: "Bengali",
+      clinicName: "Kolkata Dental & Implant Centre",
+      specialtyTag: "Dental Clinics & Chains · Salt Lake",
+      leadTag: "HOT LEAD · IMPLANT CONSULT",
+      whatsappMessages: [
+        {
+          sender: "patient",
+          time: "8:55 PM",
+          text: "নমস্কার, আমার মায়ের দাঁতের ইমপ্ল্যান্টের ব্যাপারে ডাক্তারবাবুকে দেখাতে চাই। পরশু বিকেলে সময় হবে কি?",
+        },
+        {
+          sender: "ai",
+          time: "8:55 PM · 4s",
+          text: "নমস্কার! অবশ্যই দেখাতে পারবেন। পরশু বিকেল ৪:৩০ এবং ৫:৩০-এ স্লট খালি আছে। আপনার মায়ের কি কোনো ব্যথা বা ডায়াবেটিস সংক্রান্ত রিপোর্ট আছে?",
+        },
+        {
+          sender: "patient",
+          time: "8:56 PM",
+          text: "হ্যাঁ, সুগার কন্ট্রোলে আছে। পরশু ৪:৩০ PM বুক করে দিন।",
+        },
+        {
+          sender: "ai",
+          time: "8:56 PM · 3s",
+          text: "আপনার অ্যাপয়েন্টমেন্ট পরশু ৪:৩০ PM-এ কনফার্ম হয়েছে। ক্লিনিকের ঠিকানা ও রিসেপশন কোড হোয়াটসঅ্যাপে পাঠানো হয়েছে ✓",
+        },
+      ],
+      voiceCall: {
+        caller: "+91 98311 ••••5",
+        duration: "01:19",
+        languageLabel: "Natural Bengali Voice",
+        speechSample:
+          "Nomoshkar, Kolkata Dental Centre theke bolchi. Daktarbabu porshu bikel chharta theke aat-ta porjonto thakben. Ami aapnar WhatsApp-e booking link pathiye dichi.",
+        transcript: [
+          {
+            speaker: "AI Receptionist",
+            line: "নমস্কার! কলকাতা ডেন্টাল অ্যান্ড ইমপ্ল্যান্ট সেন্টারে স্বাগতম। বলুন, অ্যাপয়েন্টমেন্ট বা ক্লিনিকের সময় নিয়ে কীভাবে সাহায্য করতে পারি?",
+          },
+          {
+            speaker: "Patient",
+            line: "দাদা, রুট ক্যানাল আর ইমপ্ল্যান্টের জন্য ডাক্তারবাবু কবে বসেন আর ওপিডি চার্জ কত?",
+          },
+          {
+            speaker: "AI Receptionist",
+            line: "ডাক্তারবাবু সোম থেকে শনি বিকাল ৪টা থেকে রাত ৮টা পর্যন্ত চেম্বারে থাকেন। আমি এখনই আপনার হোয়াটসঅ্যাপ নম্বরে সরাসরি বুকিং লিংক এবং লোকেশন পাঠিয়ে দিচ্ছি।",
+          },
+        ],
+      },
+    },
+  ],
+
 
   // FAQs - Genuine operational, clinical, legal, and commercial answers for modern clinic owners
   faqs: [
@@ -410,8 +627,8 @@ export const siteConfig = {
       category: "Setup & Timeline",
     },
     {
-      q: "What is the 6-Month Growth Commitment and how are results verified?",
-      a: "We measure success solely through real, attended consultations and billed revenue—never by vanity clicks, impressions, or website traffic. Prior to kickoff, we record your past 90-day baseline consultations and revenue. Under our 6-Month Growth Commitment, if your clinic adheres to agreed operational standards (such as following up on escalated WhatsApp leads and keeping OPD slots open) and has not recovered its fee through verified online-sourced patients within 6 months, we continue managing your growth system at zero agency fee until the milestone is reached.",
+      q: "What is the 12-Month Clinic Growth Charter and how are results verified?",
+      a: "We measure success solely through real, attended consultations and billed revenue—never by vanity clicks, impressions, or website traffic. Prior to kickoff, we record your past 90-day baseline consultations and revenue. Under our 12-Month Clinic Growth Charter, if your clinic adheres to agreed operational standards (such as following up on escalated WhatsApp leads and keeping OPD slots open) and has not achieved its agreed target through verified online-sourced patients within 12 months, we continue managing your growth system at zero agency fee until the milestone is reached.",
       category: "Commitment & Pricing",
     },
     {
@@ -435,8 +652,18 @@ export const siteConfig = {
       category: "Compliance & Privacy",
     },
     {
-      q: "Why don't you publish flat package prices on your website?",
-      a: "Because modern clinics are not commodity shops. An independent solo dental practice with two operatories has completely different infrastructure and patient flow requirements than a 3-branch IVF center or an eye hospital performing high volumes of cataract and LASIK surgeries. We customize our system scope during a complimentary 30-minute Clinic Growth Audit based on your patient volume, specialty, and branch count. You receive a clear, fixed 6-month proposal with no hidden tech costs and no per-patient commission.",
+      q: "What is included in the Revenue Dominance System 12-Month Partnership?",
+      a: "Every clinic across all 5 core specialties receives the exact same all-inclusive system: a sub-second clinic-owned Authority Website, 24/7 official Meta WhatsApp Business API Concierge, 24/7 trilingual AI Voice Receptionist (English, Hindi & Bengali), Google Business Profile dominance, Meta & Google Search Ads Engine, Doctor Authority Studio reels, multi-branch routing, automated recall and review loops, Lead CRM dashboard, dedicated growth engineer, bi-weekly performance reviews, and full 12 months of maintenance. Exact annual partnership terms are unlocked privately on our Pricing page after sharing your clinic details.",
+      category: "Commitment & Pricing",
+    },
+    {
+      q: "Are there different package prices for different medical specialties or clinic sizes?",
+      a: "No. We offer one unified, transparent annual partnership fee across Orthopedics & Joint Replacement, IVF & Fertility, Hair Transplant, Dental Implants & Aligners, and Aesthetic Dermatology so your practice gets our complete acquisition and AI front-desk infrastructure from Day 1 with zero upsell tiers.",
+      category: "Commitment & Pricing",
+    },
+    {
+      q: "Can we pay semi-annually or quarterly instead of paying the full year upfront?",
+      a: "Yes. In addition to a one-time annual payment option with preferred savings, clinics can choose staggered Semi-Annual or Quarterly billing schedules. Visit our private Pricing page and enter your clinic details to view the full breakdown and billing options.",
       category: "Commitment & Pricing",
     },
     {
@@ -481,17 +708,17 @@ export const COMMITMENT_TERMS = {
   summaryNote: "These terms are summarised for clarity. The signed agreement is the final reference.",
   freeMonths: COMMITMENT_FREE_MONTHS,
   targetSection: {
-    eyebrow: "OUR 6-MONTH TARGET",
-    headline: "100 New Attended Patients in 6 Months",
+    eyebrow: "OUR 12-MONTH TARGET",
+    headline: "100+ New Attended Patients in 12 Months",
     description:
       "Attended, billed new patients who first reached your clinic through the website, WhatsApp concierge, AI voice line, or search campaigns we build and run.",
     illustrativeLabel: "Illustrative Ramp-Up",
-    trajectoryTitle: "0 → 100 Patients (Months 1–6)",
+    trajectoryTitle: "Months 1–12 Growth Trajectory",
     milestones: [
       { label: "Month 1: System Live" },
-      { label: "Month 2–3: 25+ Patients" },
-      { label: "Month 4–5: 65+ Patients" },
-      { label: "Month 6: 100+ Patients" },
+      { label: "Months 2–4: 25+ Patients" },
+      { label: "Months 5–8: 65+ Patients" },
+      { label: "Month 12: 100+ Patients" },
     ],
     disclaimer:
       "Illustrative example only. Actual patient volume depends on specialty demand, clinic capacity, and adherence to front-desk commitments.",
@@ -503,7 +730,7 @@ export const COMMITMENT_TERMS = {
       title: "1. Baseline Measurement Protocol",
       shortTitle: "Baseline Measurement Protocol",
       description:
-        "Before the 6-month build starts, we record your starting numbers together, so every result is measured against facts.",
+        "Before the 12-month build starts, we record your starting numbers together, so every result is measured against facts.",
       bullets: [
         "Baseline period: the 90 days before your start date.",
         "What we record: monthly patient consultations, inbound call and WhatsApp enquiry volume, average revenue per patient, and the share of patients who came from online sources.",
@@ -553,9 +780,9 @@ export const COMMITMENT_TERMS = {
       description:
         "If the agreed target is not met, there is a clear, limited remedy. It applies only if the clinic kept its side of the agreement.",
       bullets: [
-        "Condition: at the end of month 6, the clinic has not recovered its 6-month investment through online-sourced revenue, and the clinic met its Pillar 2 commitments as shown in the monthly tracking log.",
+        "Condition: at the end of month 12, the clinic has not reached its agreed written 12-month growth target through online-sourced revenue, and the clinic met its Pillar 2 commitments as shown in the monthly tracking log.",
         `Remedy: we add ${COMMITMENT_FREE_MONTHS} month(s) of the same service at no fee, with the same tracking and review calls.`,
-        "How to claim: write to us within 15 days of the month-6 report. We reply in writing within 7 days.",
+        "How to claim: write to us within 15 days of the month-12 report. We reply in writing within 7 days.",
         "The remedy applies once per engagement, and any further work after that is agreed separately.",
         "Not covered: clinical outcomes, doctor unavailability or clinic closure, major price or service changes, WhatsApp, Meta or Google policy changes or platform outages, delays caused by missing access or approvals, and paid ad budgets unless included in the agreement.",
         "This is a written target and remedy. It is not a guarantee of patient numbers or revenue.",

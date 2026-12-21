@@ -4,51 +4,55 @@ import { MarqueeStrip } from '../components/MarqueeStrip.tsx';
 import { StatsCounter } from '../components/StatsCounter.tsx';
 import { ProblemSection } from '../components/ProblemSection.tsx';
 import { SolutionSection } from '../components/SolutionSection.tsx';
+import { TrilingualSimulator } from '../components/TrilingualSimulator.tsx';
 import { HowItWorksTimeline } from '../components/HowItWorksTimeline.tsx';
-import { ResultsSection } from '../components/ResultsSection.tsx';
 import { ComparisonTable } from '../components/ComparisonTable.tsx';
 import { WhoWeServe } from '../components/WhoWeServe.tsx';
-import { PricingSection } from '../components/PricingSection.tsx';
+import { RevenueTeaserSection } from '../components/RevenueTeaserSection.tsx';
+import { ResultsSection } from '../components/ResultsSection.tsx';
 import { FAQSection } from '../components/FAQSection.tsx';
 import { FinalCTAForm } from '../components/FinalCTAForm.tsx';
 
 export const HomePage: React.FC = () => {
   return (
     <div className="w-full">
-      {/* 1. Hero with Word-by-Word Reveal & WhatsApp Phone Mockup */}
+      {/* 1. Hero Section & Animated Apex Clinic Concierge Card */}
       <Hero />
 
-      {/* 2. Marquee Trust Strip */}
+      {/* 2. Dual-Track Smooth Marquee + 5-Client Authority Strip */}
       <MarqueeStrip />
 
-      {/* 3. Animated Count-Up Stats */}
+      {/* 3. KPI Metrics Strip */}
       <StatsCounter />
 
-      {/* 4. Problem Section: Why Most Clinics Lose Patients Online */}
+      {/* 4. Hidden Revenue Leak Cards + Embedded Practice Leak Calculator */}
       <ProblemSection />
 
-      {/* 5. Solution: Your Complete Patient Growth System (4 Core Pillars) */}
+      {/* 5. Interactive 5-Pillar Growth System Showcase */}
       <SolutionSection />
 
-      {/* 6. How It Works Timeline (14-Day Setup) */}
+      {/* 6. Trilingual Interactive AI Concierge Simulator (EN / Hinglish / Bengali) */}
+      <TrilingualSimulator />
+
+      {/* 7. 14-Day 4-Phase Turnkey Rollout */}
       <HowItWorksTimeline />
 
-      {/* 7. Done-For-You vs DIY Software Comparison Table */}
+      {/* 8. Done-For-You vs DIY Software & Agencies */}
       <ComparisonTable />
 
-      {/* 8. Who We Serve: IVF, Dental, Orthopaedic, Dermatology & Eye Care */}
+      {/* 9. Specialty Focus Grid with Interactive Filter */}
       <WhoWeServe />
 
-      {/* 9. Engagement & Pricing Tiers (Single vs Multi-Location) */}
-      <PricingSection />
+      {/* 10. Compact 1-Year Clinic Growth Projection Teaser */}
+      <RevenueTeaserSection />
 
-      {/* 10. Results & Verified Doctor Testimonials (Built for Doctors Who Care About Ethics and Results) */}
+      {/* 11. Ethical Results & Doctor Scenarios */}
       <ResultsSection />
 
-      {/* 11. FAQ Section with Rotating Plus Accordion */}
+      {/* 12. Searchable Clinic Director FAQ */}
       <FAQSection />
 
-      {/* 12. Final CTA Band with Animated Lead Form */}
+      {/* 13. Free 8:42 PM Secret-Shopper Clinic Audit Form */}
       <FinalCTAForm />
     </div>
   );

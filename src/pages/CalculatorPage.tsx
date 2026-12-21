@@ -1,96 +1,83 @@
 import React from 'react';
 import { Calculator } from '../components/Calculator.tsx';
 import { useRouter } from '../router/Router.tsx';
-import { PhoneCall, ShieldAlert, HelpCircle } from 'lucide-react';
+import { PhoneCall, HelpCircle } from 'lucide-react';
 
 export const CalculatorPage: React.FC = () => {
   const { navigate } = useRouter();
 
   return (
     <div className="w-full">
-      {/* Header */}
-      <section className="bg-[#0F2A4A] text-[#F6F1E9] pt-24 pb-12 md:pt-28 md:pb-16 lg:pt-32 lg:pb-24 border-b border-[#F6F1E9]/10">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+      <section className="bg-[#070D1A] text-[#FAF8F5] pt-20 pb-10 sm:pt-24 sm:pb-12 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="label-eyebrow text-[#14B8A6] block mb-3">
               Financial Modeling Tool
             </span>
-            <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-serif font-bold text-[#F6F1E9] tracking-[-0.01em] leading-[1.15]">
-              Clinic Revenue Opportunity &amp; Missed-Call Calculator
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-[-0.01em] leading-[1.12]">
+              Clinic Revenue Leak &amp; Missed-Call Simulator
             </h1>
-            <p className="text-[#F6F1E9]/75 text-base sm:text-lg mt-4 leading-[1.6] max-w-[65ch]">
-              Understand how much revenue your practice is leaving on the table through missed phone calls during OPD, delayed WhatsApp responses, and uncaptured digital searchers.
+            <p className="text-[#FAF8F5]/75 text-base sm:text-lg mt-4 leading-[1.6] max-w-[65ch]">
+              Model how many consultations your clinic loses each month to unanswered phone calls and slow WhatsApp replies—and quantify the recoverable annual practice value.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Main Interactive Tool Section */}
-      <section className="py-12 md:py-16 lg:py-24 bg-[#F6F1E9] border-b border-[#0F2A4A]/10 text-[#0F2A4A]">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+      <section className="py-16 md:py-20 bg-[#0B1324] border-b border-white/10 text-[#FAF8F5]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Calculator embedded={false} />
 
-          {/* Methodology & Assumptions */}
-          <div className="max-w-5xl mx-auto mt-16 bg-white p-8 sm:p-10 rounded-3xl border border-[#0F2A4A]/10 shadow-xs space-y-6">
+          <div className="max-w-5xl mx-auto mt-14 bg-[#111B2E] p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6">
             <div className="flex items-center gap-3">
               <HelpCircle className="w-6 h-6 text-[#14B8A6]" />
-              <h3 className="text-xl font-serif font-bold text-[#0F2A4A]">
-                How Are These Projections Calculated?
+              <h3 className="text-xl font-serif font-bold text-[#FAF8F5]">
+                How These Projections Are Modeled
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#0F2A4A]/70 leading-relaxed">
-              <div className="p-4 bg-[#F6F1E9] rounded-xl border border-[#0F2A4A]/10 space-y-2">
-                <strong className="text-[#0F2A4A] block font-semibold">1. Leakage Estimation</strong>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#FAF8F5]/75 leading-relaxed">
+              <div className="p-4 bg-[#070D1A] rounded-xl border border-white/10 space-y-2">
+                <strong className="text-[#14B8A6] block font-semibold">1. Monthly Inquiry Leakage</strong>
                 <p>
-                  When your clinic reports a 20% missed-call or delayed-reply rate, total patient inquiry volume is approximated as Current Patients ÷ (1 - Missed Rate). The delta represents lost prospective patients.
+                  Daily unhandled calls and delayed WhatsApp replies multiplied across a 30-day OPD cycle represent high-intent prospective patients who move to competing nearby listings.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#F6F1E9] rounded-xl border border-[#0F2A4A]/10 space-y-2">
-                <strong className="text-[#0F2A4A] block font-semibold">2. Conservative 35% Recovery</strong>
+              <div className="p-4 bg-[#070D1A] rounded-xl border border-white/10 space-y-2">
+                <strong className="text-[#14B8A6] block font-semibold">2. Booking Conversion Assumption</strong>
                 <p>
-                  Not all lost callers will book. We apply a conservative 35% recovery rate achievable when an AI call assistant immediately rescues missed calls with an instant SMS/WhatsApp consultation link.
+                  When answered in under 5 seconds via AI voice or official Meta WhatsApp API, 15%–50% of qualified callers reserve a slot depending on specialty urgency.
                 </p>
               </div>
 
-              <div className="p-4 bg-[#F6F1E9] rounded-xl border border-[#0F2A4A]/10 space-y-2">
-                <strong className="text-[#0F2A4A] block font-semibold">3. Procedure Ticket Values</strong>
+              <div className="p-4 bg-[#070D1A] rounded-xl border border-white/10 space-y-2">
+                <strong className="text-[#14B8A6] block font-semibold">3. Treatment LTV Benchmarks</strong>
                 <p>
-                  Average revenue per patient is based on typical Indian private clinic procedure charges (e.g., IVF & Fertility ₹1,25,000; Dental Clinics & Chains ₹4,500; Orthopaedic & Physio ₹3,200; Dermatology ₹4,200; Eye Care ₹18,000).
+                  Typical Indian private treatment LTV spans ₹3,000–₹1,00,000+ across clinical dermatology, aligners/implants, orthopaedic surgery, LASIK, and IVF pathways.
                 </p>
               </div>
-            </div>
-
-            <div className="p-4 bg-[#14B8A6]/10 border border-[#14B8A6]/20 rounded-xl text-xs text-[#0F2A4A] flex items-start gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
-              <p>
-                <strong>Estimate based on your inputs, not a promise of results.</strong> Every clinic operates within unique local competitive environments, pricing structures, and clinical reputations. Use this model as an illustrative scenario to evaluate front-desk leakages.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Band */}
-      <section className="py-12 md:py-16 lg:py-24 bg-[#0F2A4A] text-[#F6F1E9] text-center border-t border-[#F6F1E9]/10">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 space-y-6">
-          <h2 className="text-[clamp(2rem,3.5vw,3rem)] font-serif font-bold text-[#F6F1E9] tracking-[-0.01em] leading-[1.18]">
-            Want an Exact Leakage Audit for Your Clinic?
+      <section className="py-16 md:py-20 bg-[#F7F3E9] text-[#070D1A] text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#070D1A]">
+            Want an Exact Secret-Shopper Audit for Your Clinic?
           </h2>
-          <p className="text-[#F6F1E9]/75 text-base sm:text-lg max-w-[65ch] mx-auto leading-[1.6]">
-            Book a free 30-minute strategy call. We will review your clinic’s specific phone call volume, location catchment, and front-desk workflows.
+          <p className="text-[#070D1A]/75 text-base sm:text-lg max-w-[65ch] mx-auto leading-[1.6]">
+            Book a free 30-minute audit. We test your clinic&apos;s after-hours phone &amp; WhatsApp speed and review your local Map Pack rankings.
           </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => navigate('/contact')}
-              className="min-h-[48px] px-8 py-3.5 bg-[#14B8A6] hover:bg-[#0F8F83] text-[#0F2A4A] font-semibold rounded-xl text-sm transition-colors shadow-lg inline-flex items-center gap-2 cursor-pointer"
-            >
-              <PhoneCall className="w-4 h-4 text-[#0F2A4A]" />
-              <span>Book Strategy Call</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/contact')}
+            className="min-h-[48px] px-8 py-3.5 bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold rounded-xl text-sm transition-colors shadow-lg inline-flex items-center gap-2 cursor-pointer"
+          >
+            <PhoneCall className="w-4 h-4" />
+            <span>Book Free Clinic Audit</span>
+          </button>
         </div>
       </section>
     </div>

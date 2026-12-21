@@ -113,7 +113,7 @@ export const DashboardMockup: React.FC = () => {
           <div className="bg-[#0F2A4A] rounded-xl p-4 border border-[#F6F1E9]/10">
             <div className="flex items-center justify-between mb-3 text-xs">
               <div>
-                <span className="font-semibold text-[#F6F1E9]">6-Month Patient Acquisition Curve</span>
+                <span className="font-semibold text-[#F6F1E9]">12-Month Patient Acquisition Curve</span>
                 <p className="text-[11px] text-[#F6F1E9]/70">Baseline before audit vs. System launch</p>
               </div>
               <div className="flex items-center gap-3 text-[11px]">
@@ -171,9 +171,9 @@ export const DashboardMockup: React.FC = () => {
 
             <div className="flex justify-between text-[10px] text-[#F6F1E9]/50 font-mono mt-2 pt-1 border-t border-[#F6F1E9]/10">
               <span>Month 0 (Audit)</span>
-              <span>Month 2 (Launch)</span>
-              <span>Month 4 (Scale)</span>
-              <span>Month 6 (Matured)</span>
+              <span>Month 4 (Launch)</span>
+              <span>Month 8 (Scale)</span>
+              <span>Month 12 (Matured)</span>
             </div>
           </div>
         </div>

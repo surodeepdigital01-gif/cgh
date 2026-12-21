@@ -1,348 +1,263 @@
-import React from 'react';
-import { motion, type Variants } from 'motion/react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   Globe,
   MessageCircle,
   PhoneCall,
   Video,
-  BarChart3,
+  TrendingUp,
   CheckCircle2,
   ArrowRight,
   Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig.ts';
 import { useRouter } from '../router/Router.tsx';
-
-/**
- * EDITABLE CONTENT OBJECT FOR THE SERVICES / PILLARS SECTION
- * Modify any copy, badges, checklists, or titles directly here.
- */
-export interface PillarItem {
-  id: string;
-  number: string;
-  label: string;
-  title: string;
-  badge: string;
-  description: string;
-  features: string[];
-  isFeatured?: boolean;
-  isNew?: boolean;
-}
-
-export const SERVICES_CONTENT = {
-  sectionTitle: 'The Clinic Growth System',
-  sectionSubtitle:
-    'Five connected growth engines that capture, reassure, book and retain patients, around the clock, without adding workload to your staff.',
-  tag: 'The Unified Solution',
-  closingStrip: {
-    title: 'The Doctor Never Touches Any Software',
-    description:
-      'Our engineering team integrates the complete system with your phone numbers and Google accounts. You only see confirmed consultations.',
-    buttonText: 'Book Free Growth Audit',
-  },
-  pillars: [
-    {
-      id: 'authority-website',
-      number: '01',
-      label: 'PILLAR 01',
-      title: 'Authority Website',
-      badge: 'Fast mobile load',
-      description:
-        'A luxury, mobile-first web presence engineered for doctor authority. Verified clinical credentials, transparent procedure guidance, before/after showcases (with consent, within NMC rules), and 1-tap WhatsApp and online appointment booking.',
-      features: [
-        'Fast mobile load speed on Indian 4G/5G networks',
-        'Specialty-specific clinical consultation pathways',
-        'Verified doctor bio, clinical degrees and ethical treatment disclosures',
-        'Google Business Profile and local Map Pack optimisation',
-      ],
-    },
-    {
-      id: 'instant-whatsapp',
-      number: '02',
-      label: 'PILLAR 02',
-      title: 'Instant WhatsApp Concierge',
-      badge: 'Instant replies, 24/7',
-      description:
-        'Official Meta WhatsApp Business Cloud API concierge operating 24 hours a day, 7 days a week. Answers clinic timings, sends pre-consultation guidelines, schedules doctor slots, and reduces no-shows with automated reminders.',
-      features: [
-        'Instant automated response around the clock',
-        'Specialty-specific condition triage with hot, warm and cold lead labels',
-        'Appointment booking synced directly to reception',
-        'Pre-procedure prep notes and post-op follow-ups',
-        'Follow-up sequences on day 1, 3, 7 and 30',
-      ],
-    },
-    {
-      id: 'ai-voice-receptionist',
-      number: '03',
-      label: 'PILLAR 03',
-      title: '24/7 AI Voice Receptionist',
-      badge: 'English - Hindi - Bengali',
-      description:
-        'Never lose a patient to a busy phone line. A voice-enabled front-desk AI answers calls, gives consultation hours, and sends an SMS and WhatsApp booking link to the caller.',
-      features: [
-        'Answers multiple simultaneous calls, so no busy tones',
-        'Natural Indian bilingual accent (English, Hindi, Bengali)',
-        'Instant SMS/WhatsApp booking link sent to the caller',
-        'Missed-call text-back and emergency forwarding to the doctor',
-        'Dashboard with call recordings, summaries and call logs',
-      ],
-    },
-    {
-      id: 'doctor-authority-studio',
-      number: '04',
-      label: 'PILLAR 04',
-      title: 'Doctor Authority Studio',
-      badge: 'Done-for-you content',
-      description:
-        'Patients book doctors they trust. We research, script and edit educational video reels and myth-busting carousels that show your clinical expertise.',
-      features: [
-        'Monthly script decks written in your clinical voice',
-        'Reel editing with captions and medical B-roll',
-        'Ethical, dignity-first patient education, following NMC guidelines',
-        'Organic local growth and high-intent inbound enquiries',
-      ],
-    },
-    {
-      id: 'patient-acquisition-engine',
-      number: '05',
-      label: 'PILLAR 05',
-      title: 'Patient Acquisition and Revenue Engine',
-      badge: 'Ads, tracking, retention',
-      description:
-        'The engine that brings patients in and shows you the revenue.',
-      features: [
-        'Google Search and Meta ads management',
-        'Local SEO and treatment landing pages',
-        'Lead CRM, call and form tracking',
-        'Revenue dashboard: enquiries, bookings, attended visits and cost per patient, by source',
-        'Patient reactivation, review and reputation system, recall automation',
-      ],
-      isFeatured: true,
-      isNew: true,
-    },
-  ] as PillarItem[],
-};
-
-const pillarEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-const pillarRevealVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 28,
-  },
-  visible: (index: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      delay: index * 0.1,
-      ease: pillarEase,
-    },
-  }),
-};
 
 export const SolutionSection: React.FC = () => {
   const { navigate } = useRouter();
+  const [activeId, setActiveId] = useState<string>(siteConfig.services[0].id);
 
-  const getPillarIcon = (id: string) => {
+  const activePillar =
+    siteConfig.services.find((s) => s.id === activeId) || siteConfig.services[0];
+
+  const getPillarIcon = (id: string, className = 'w-5 h-5') => {
     switch (id) {
       case 'authority-website':
-        return <Globe className="w-5 h-5 text-[#14B8A6]" />;
+        return <Globe className={className} />;
       case 'instant-whatsapp':
-        return <MessageCircle className="w-5 h-5 text-[#14B8A6]" />;
+        return <MessageCircle className={className} />;
       case 'ai-voice-receptionist':
-        return <PhoneCall className="w-5 h-5 text-[#14B8A6]" />;
+        return <PhoneCall className={className} />;
       case 'doctor-authority-studio':
-        return <Video className="w-5 h-5 text-[#14B8A6]" />;
+        return <Video className={className} />;
       case 'patient-acquisition-engine':
       default:
-        return <BarChart3 className="w-5 h-5 text-[#14B8A6]" />;
+        return <TrendingUp className={className} />;
     }
   };
 
-  const row1Pillars = SERVICES_CONTENT.pillars.slice(0, 3);
-  const row2Pillars = SERVICES_CONTENT.pillars.slice(3, 5);
+  return (
+    <section
+      id="services"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-[#F7F3E9] text-[#070D1A] relative"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#070D1A]/5 border border-[#070D1A]/15 label-eyebrow text-[#0F8F83] mb-3"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#14B8A6]" />
+              <span>5 Connected Patient Growth Pillars</span>
+            </motion.div>
 
-  const renderPillarCard = (pillar: PillarItem, rowLocalIndex: number) => {
-    const isFeatured = pillar.isFeatured;
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="text-2xl sm:text-3xl lg:text-4xl leading-tight tracking-[-0.01em] font-serif font-bold text-[#070D1A]"
+            >
+              The Complete Clinic Growth System
+            </motion.h2>
 
-    return (
-      <motion.div
-        key={pillar.id}
-        variants={pillarRevealVariants}
-        custom={rowLocalIndex}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.15, margin: '0px 0px -48px 0px' }}
-        className="h-full flex-1"
-      >
-        <motion.div
-          whileHover={{
-            y: -6,
-            transition: { duration: 0.22, ease: pillarEase },
-          }}
-          transition={{ duration: 0.22, ease: pillarEase }}
-          className={`group relative bg-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between h-full transition-shadow transition-colors duration-200 ${
-            isFeatured
-              ? 'border-2 border-[#14B8A6] shadow-[0_14px_38px_rgba(20,184,166,0.12)] hover:shadow-[0_18px_44px_rgba(20,184,166,0.18)]'
-              : 'border border-[#0F2A4A]/10 shadow-[0_10px_30px_rgba(15,42,74,0.06)] hover:shadow-xl hover:border-[#14B8A6]/40'
-          }`}
-        >
-        <div>
-          {/* Card Top: Pillar Label, Icon, Key-Metric Badge & Featured New Tag */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-5">
-            <div className="flex items-center gap-2.5">
-              <motion.div
-                whileHover={{ rotate: 8, scale: 1.05 }}
-                className="w-10 h-10 rounded-xl bg-[#F6F1E9] border border-[#0F2A4A]/10 shadow-2xs flex items-center justify-center shrink-0"
-              >
-                {getPillarIcon(pillar.id)}
-              </motion.div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-[#14B8A6] uppercase tracking-wider">
-                  {pillar.label}
-                </span>
-                {pillar.isNew && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#14B8A6] text-[#0F2A4A] text-[10px] font-bold uppercase tracking-wider font-mono">
-                    New
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <span className="px-3 py-1 rounded-full bg-[#14B8A6]/10 text-[#0F2A4A] text-xs font-semibold font-mono tracking-tight border border-[#14B8A6]/25 whitespace-nowrap">
-              {pillar.badge}
-            </span>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-[#070D1A]/75 text-base sm:text-lg mt-3 leading-[1.6] max-w-[65ch] font-sans"
+            >
+              Five integrated infrastructure layers built, launched, and operated end-to-end in 14 days — engineered so your doctor and reception never touch complex software.
+            </motion.p>
           </div>
 
-          {/* Title */}
-          <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#0F2A4A] mb-3 group-hover:text-[#0F8F83] transition-colors leading-snug">
-            {pillar.title}
-          </h3>
-
-          {/* Description */}
-          <p className="text-xs sm:text-sm text-[#0F2A4A]/70 leading-relaxed font-sans mb-5">
-            {pillar.description}
-          </p>
-
-          {/* Checklist with check icons */}
-          <ul className="space-y-2.5 my-6">
-            {pillar.features.map((feat, fIdx) => (
-              <li
-                key={fIdx}
-                className="flex items-start gap-2.5 text-xs sm:text-sm text-[#0F2A4A]/90 leading-snug font-sans"
-              >
-                <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
-                <span>{feat}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Card Footer: 100% Done-For-You badge & Action Button */}
-        <div className="mt-auto pt-5 border-t border-[#0F2A4A]/10 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-3">
-          <span className="inline-flex items-center text-xs font-medium text-[#0F2A4A]/60 font-mono bg-[#0F2A4A]/5 px-2.5 py-1 rounded-md border border-[#0F2A4A]/10">
-            100% Done-For-You
-          </span>
           <button
             type="button"
-            onClick={() =>
-              navigate('/contact', {
-                notes: `Interested in ${pillar.label}: ${pillar.title}`,
-              })
-            }
-            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-5 py-2.5 bg-[#14B8A6] hover:bg-[#0F8F83] text-[#0F2A4A] text-sm sm:text-xs font-semibold rounded-xl transition-all shadow-2xs group/btn cursor-pointer"
+            onClick={() => navigate('/services')}
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#070D1A] hover:text-[#0F8F83] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>See This in Action</span>
-            <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+            <span>Explore Full Technical Architecture</span>
+            <ArrowRight className="w-4 h-4 text-[#14B8A6]" />
           </button>
         </div>
-        </motion.div>
-      </motion.div>
-    );
-  };
 
-  return (
-    <section id="services" className="py-20 sm:py-28 bg-[#F6F1E9] text-[#0F2A4A] relative">
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
+        {/* Interactive 5-Pillar Tab Strip with Framer Motion layoutId */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
+          {siteConfig.services.map((pillar) => {
+            const isActive = pillar.id === activeId;
+            return (
+              <button
+                key={pillar.id}
+                type="button"
+                onClick={() => setActiveId(pillar.id)}
+                className={`relative text-left p-4 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between min-h-[104px] ${
+                  isActive
+                    ? 'border-[#14B8A6] text-[#FAF8F5]'
+                    : 'bg-white/75 border-[#070D1A]/10 text-[#070D1A] hover:bg-white hover:border-[#14B8A6]/40'
+                }`}
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="pillar-tab"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 bg-[#0B1324] rounded-2xl shadow-lg"
+                  />
+                )}
+
+                <div className="relative z-10 flex items-center justify-between gap-2 w-full mb-2">
+                  <span
+                    className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                      isActive ? 'text-[#14B8A6]' : 'text-[#0F8F83]'
+                    }`}
+                  >
+                    Pillar {pillar.number}
+                  </span>
+                  {pillar.isNew && (
+                    <span className="px-2 py-0.5 rounded bg-[#14B8A6] text-[#070D1A] font-mono text-[10px] font-bold uppercase tracking-wider">
+                      NEW
+                    </span>
+                  )}
+                </div>
+
+                <div className="relative z-10 flex items-center gap-2.5">
+                  <span className={isActive ? 'text-[#14B8A6]' : 'text-[#0F8F83]'}>
+                    {getPillarIcon(pillar.id, 'w-4 h-4 shrink-0')}
+                  </span>
+                  <span className="font-serif font-bold text-sm leading-snug">
+                    {pillar.title}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Pillar Detail Showcase */}
+        <AnimatePresence mode="wait">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, ease: pillarEase }}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#14B8A6]/10 text-xs font-semibold uppercase tracking-wider text-[#0F2A4A] border border-[#14B8A6]/20 mb-3"
+            key={activePillar.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="bg-white rounded-3xl border border-[#070D1A]/10 shadow-[0_18px_48px_rgba(7,13,26,0.08)] p-6 lg:p-8"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#14B8A6]" />
-            <span>{SERVICES_CONTENT.tag}</span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#0B1324] text-[#14B8A6] flex items-center justify-center shrink-0">
+                    {getPillarIcon(activePillar.id, 'w-5 h-5')}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F8F83]">
+                        Pillar {activePillar.number}
+                      </span>
+                      <span className="text-[#070D1A]/30">·</span>
+                      <span className="text-xs font-mono font-semibold text-[#070D1A]/70">
+                        {activePillar.badge}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#070D1A] tracking-tight mt-0.5">
+                      {activePillar.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-base sm:text-lg text-[#070D1A]/80 leading-relaxed font-sans max-w-[62ch]">
+                  {activePillar.description}
+                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigate('/contact', {
+                        notes: `Interested in Pillar ${activePillar.number}: ${activePillar.title}`,
+                      })
+                    }
+                    className="min-h-[46px] px-6 py-3 rounded-xl bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+                  >
+                    <span>See {activePillar.title} in Action</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/services#${activePillar.id}`)}
+                    className="min-h-[46px] px-5 py-3 rounded-xl border border-[#070D1A]/15 hover:border-[#14B8A6] text-[#070D1A] font-semibold text-sm transition-colors cursor-pointer"
+                  >
+                    View Technical Specs
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Deliverable Checklist */}
+              <div className="lg:col-span-5 bg-[#FAF8F5] rounded-2xl border border-[#070D1A]/10 p-6 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#070D1A]/10 pb-3">
+                  <span className="label-eyebrow text-[#0F8F83]">
+                    Included Engineering Deliverables
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-[#070D1A]/60">
+                    100% Done-For-You
+                  </span>
+                </div>
+
+                <ul className="space-y-3">
+                  {activePillar.features.map((feat, fIdx) => (
+                    <li
+                      key={fIdx}
+                      className="flex items-start gap-2.5 text-sm text-[#070D1A]/85 leading-snug"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </motion.div>
+        </AnimatePresence>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: pillarEase }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#0F2A4A] tracking-tight"
-          >
-            {SERVICES_CONTENT.sectionTitle}
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: pillarEase }}
-            className="text-[#0F2A4A]/70 text-base sm:text-lg mt-3 leading-relaxed font-sans"
-          >
-            {SERVICES_CONTENT.sectionSubtitle}
-          </motion.p>
-        </div>
-
-        {/* Row 1: Pillars 01 to 03 (3-column grid on desktop, 1-col on mobile) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8 items-stretch">
-          {row1Pillars.map((pillar, idx) => renderPillarCard(pillar, idx))}
-        </div>
-
-        {/* Row 2: Pillars 04 & 05 (2-column layout on desktop: Pillar 04 col-span-5, Pillar 05 col-span-7) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          <div className="lg:col-span-5 flex flex-col">
-            {renderPillarCard(row2Pillars[0], 0)}
-          </div>
-          <div className="lg:col-span-7 flex flex-col">
-            {renderPillarCard(row2Pillars[1], 1)}
-          </div>
-        </div>
-
-        {/* Global Closing Strip */}
+        {/* Closing Engineering Standard Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: pillarEase }}
-          className="mt-14 sm:mt-16 p-6 sm:p-10 rounded-3xl bg-[#0F2A4A] text-[#F6F1E9] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6 shadow-xl border border-[#F6F1E9]/10"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#0B1324] text-[#FAF8F5] border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl"
         >
-          <div>
-            <h4 className="text-xl sm:text-2xl font-serif font-bold text-[#F6F1E9]">
-              {SERVICES_CONTENT.closingStrip.title}
-            </h4>
-            <p className="text-xs sm:text-sm text-[#F6F1E9]/80 mt-1.5 max-w-2xl leading-relaxed font-sans">
-              {SERVICES_CONTENT.closingStrip.description}
-            </p>
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-[#14B8A6]/15 border border-[#14B8A6]/30 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-6 h-6 text-[#14B8A6]" />
+            </div>
+            <div>
+              <h4 className="text-lg sm:text-xl font-serif font-bold text-[#FAF8F5]">
+                The Doctor Never Touches Any Software
+              </h4>
+              <p className="text-sm text-[#FAF8F5]/75 mt-1 max-w-2xl leading-relaxed">
+                Our engineering team wires your website, official Meta WhatsApp Cloud API, and AI voice line directly to your reception. You only see confirmed consultations.
+              </p>
+            </div>
           </div>
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
+
+          <button
             type="button"
             onClick={() => navigate('/contact')}
-            className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#14B8A6] hover:bg-[#0F8F83] text-[#0F2A4A] text-sm font-semibold rounded-xl shrink-0 transition-all cursor-pointer shadow-md inline-flex items-center justify-center gap-2"
+            className="w-full md:w-auto min-h-[46px] px-6 py-3 bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-sm rounded-xl shrink-0 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>{SERVICES_CONTENT.closingStrip.buttonText}</span>
-            <ArrowRight className="w-4 h-4 text-[#0F2A4A]" />
-          </motion.button>
+            <span>Book Free Clinic Audit</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </motion.div>
       </div>
     </section>
   );
 };
-
