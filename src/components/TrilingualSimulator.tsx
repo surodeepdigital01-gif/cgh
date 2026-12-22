@@ -11,71 +11,145 @@ import {
   ArrowRight,
   Mic,
   X,
+  Loader2,
 } from 'lucide-react';
 import { useRouter } from '../router/Router.tsx';
+
+const VOICE_SAMPLE_URLS: Record<string, string> = {
+  english: "", // Optional real MP3 URL (e.g., /audio/receptionist-en.mp3)
+  hinglish: "", // Optional real MP3 URL (e.g., /audio/receptionist-hi.mp3)
+  bengali: "", // Optional real MP3 URL (e.g., /audio/receptionist-bn.mp3)
+};
 
 export const TrilingualSimulator: React.FC = () => {
   const { navigate } = useRouter();
   const [activeLangId, setActiveLangId] = useState<string>(siteConfig.trilingualSimulator[0].id);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoadingAudio, setIsLoadingAudio] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
-  const fallbackTimerRef = useRef<number | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const blobUrlCacheRef = useRef<Record<string, string>>({});
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   const currentSim =
     siteConfig.trilingualSimulator.find((item) => item.id === activeLangId) ||
     siteConfig.trilingualSimulator[0];
 
-  const stopSpeech = () => {
-    if (fallbackTimerRef.current) {
-      window.clearTimeout(fallbackTimerRef.current);
-      fallbackTimerRef.current = null;
+  const stopAudio = () => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
+    setIsLoadingAudio(false);
     setIsPlaying(false);
   };
 
   useEffect(() => {
-    stopSpeech();
-    return () => stopSpeech();
+    stopAudio();
+    setAudioError(null);
+    return () => stopAudio();
   }, [activeLangId]);
 
-  const handlePlaySample = () => {
-    if (isPlaying) {
-      stopSpeech();
+  useEffect(() => {
+    const cache = blobUrlCacheRef.current;
+    return () => {
+      stopAudio();
+      Object.values(cache).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, []);
+
+  const handlePlaySample = async () => {
+    if (isPlaying || isLoadingAudio) {
+      stopAudio();
       return;
     }
 
-    setIsPlaying(true);
+    setAudioError(null);
+    const configuredUrl = VOICE_SAMPLE_URLS[activeLangId]?.trim();
 
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    let sourceUrl = configuredUrl || blobUrlCacheRef.current[activeLangId] || '';
+
+    if (!sourceUrl) {
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      setIsLoadingAudio(true);
+
       try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(currentSim.voiceCall.speechSample);
-        utterance.lang =
-          activeLangId === 'bengali' ? 'bn-IN' : activeLangId === 'hinglish' ? 'hi-IN' : 'en-IN';
-        utterance.rate = 0.96;
-        utterance.onend = () => {
-          setIsPlaying(false);
-          if (fallbackTimerRef.current) {
-            window.clearTimeout(fallbackTimerRef.current);
-            fallbackTimerRef.current = null;
+        const response = await fetch(
+          `/api/voice-sample?lang=${encodeURIComponent(activeLangId)}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          let message = 'Unable to load the voice sample right now. Please try again.';
+          try {
+            const payload = (await response.json()) as { error?: string };
+            if (payload?.error) message = payload.error;
+          } catch {
+            // Keep default message if response body is not JSON
           }
-        };
-        utterance.onerror = () => {
-          setIsPlaying(false);
-        };
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        // Fallback visual timer runs below
+          throw new Error(message);
+        }
+
+        const audioBlob = await response.blob();
+        if (controller.signal.aborted) return;
+
+        sourceUrl = URL.createObjectURL(audioBlob);
+        blobUrlCacheRef.current[activeLangId] = sourceUrl;
+      } catch (error) {
+        if ((error as { name?: string })?.name === 'AbortError') return;
+        setIsLoadingAudio(false);
+        setAudioError(
+          error instanceof Error
+            ? error.message
+            : 'Unable to load the voice sample right now. Please try again.'
+        );
+        return;
+      } finally {
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+        }
+        setIsLoadingAudio(false);
       }
     }
 
-    // Visual safety timer so waveform never gets stuck on environments without TTS voices
-    fallbackTimerRef.current = window.setTimeout(() => {
+    const audio = new Audio(sourceUrl);
+    audio.preload = 'auto';
+    audioRef.current = audio;
+
+    audio.onended = () => {
+      if (audioRef.current === audio) {
+        audioRef.current = null;
+      }
       setIsPlaying(false);
-    }, 8500);
+    };
+
+    audio.onerror = () => {
+      if (audioRef.current === audio) {
+        audioRef.current = null;
+      }
+      setIsPlaying(false);
+      setAudioError('Could not play this voice sample. Please try again.');
+    };
+
+    try {
+      setIsPlaying(true);
+      await audio.play();
+    } catch {
+      if (audioRef.current === audio) {
+        audioRef.current = null;
+      }
+      setIsPlaying(false);
+      setAudioError('Audio playback was blocked. Tap Play Voice Sample to listen.');
+    }
   };
 
   return (
@@ -227,7 +301,12 @@ export const TrilingualSimulator: React.FC = () => {
                       onClick={handlePlaySample}
                       className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-xs inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      {isPlaying ? (
+                      {isLoadingAudio ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Loading Voice...</span>
+                        </>
+                      ) : isPlaying ? (
                         <>
                           <Square className="w-3.5 h-3.5 fill-current" />
                           <span>Stop Voice Sample</span>
@@ -276,8 +355,18 @@ export const TrilingualSimulator: React.FC = () => {
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-mono text-[#FAF8F5]/60">
-                    {isPlaying ? 'Speaking live preview...' : 'Zero busy tones · Simultaneous lines'}
+                  <span
+                    className={`text-[11px] font-mono ${
+                      audioError ? 'text-rose-300' : 'text-[#FAF8F5]/60'
+                    }`}
+                  >
+                    {audioError
+                      ? audioError
+                      : isLoadingAudio
+                        ? 'Preparing warm voice preview...'
+                        : isPlaying
+                          ? 'Playing natural voice sample...'
+                          : 'Zero busy tones · Simultaneous lines'}
                   </span>
                 </div>
 
@@ -386,7 +475,9 @@ export const TrilingualSimulator: React.FC = () => {
                 className="min-h-[46px] px-5 py-3 rounded-xl border border-white/15 hover:bg-white/5 text-[#FAF8F5] font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Volume2 className="w-4 h-4 text-[#14B8A6]" />
-                <span>{isPlaying ? 'Stop Audio' : 'Hear Audio Sample'}</span>
+                <span>
+                  {isLoadingAudio ? 'Loading...' : isPlaying ? 'Stop Audio' : 'Hear Audio Sample'}
+                </span>
               </button>
             </div>
           </div>

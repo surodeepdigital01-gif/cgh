@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from '../router/Router.tsx';
-import { siteConfig } from '../config/siteConfig.ts';
+import { DEMO_SITE_URL, siteConfig } from '../config/siteConfig.ts';
 import { trackEvent } from '../utils/analytics.ts';
 import {
   Phone,
@@ -9,6 +9,7 @@ import {
   MapPin,
   MessageSquare,
   ArrowRight,
+  ExternalLink,
   ShieldCheck,
   Lock,
   CheckCircle2,
@@ -250,6 +251,18 @@ export const Footer: React.FC<FooterProps> = () => {
                   </Link>
                 </li>
               ))}
+              <li className="pt-1">
+                <a
+                  href={DEMO_SITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('live_demo_click', { location: 'footer_system_column' })}
+                  className="text-[#14B8A6] hover:text-[#10B981] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                >
+                  <span>Live 5-Pillar Demo</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </li>
             </ul>
           </div>
 

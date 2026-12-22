@@ -8,6 +8,8 @@
  * All changes will automatically reflect across the entire website.
  */
 
+export const DEMO_SITE_URL = 'https://apex-orthopaedic-spine-clinic.vercel.app/';
+
 export const siteConfig = {
   // Brand & Agency Information
   brand: {

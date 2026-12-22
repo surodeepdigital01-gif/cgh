@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useRouter, Link } from '../router/Router.tsx';
-import { siteConfig, FORM_FALLBACK_WHATSAPP } from '../config/siteConfig.ts';
+import { DEMO_SITE_URL, siteConfig, FORM_FALLBACK_WHATSAPP } from '../config/siteConfig.ts';
 import { submitLeadForm, LeadFormData } from '../utils/formSubmit.ts';
 import { trackEvent } from '../utils/analytics.ts';
 import {
@@ -688,6 +688,18 @@ export const Hero: React.FC = () => {
                       </button>
                     </div>
                   </div>
+
+                  {/* Live Deployed Demo Site CTA */}
+                  <a
+                    href={DEMO_SITE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('live_demo_click', { location: 'hero_demo_card' })}
+                    className="mt-3 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#111B2E]/90 hover:bg-[#14B8A6] border border-[#14B8A6]/40 hover:border-[#14B8A6] text-[#14B8A6] hover:text-[#070D1A] text-xs font-semibold transition-colors duration-200 whitespace-nowrap"
+                  >
+                    <span>Explore Live 5-Pillar Demo</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
                 </motion.div>
               )}
             </div>

@@ -4,7 +4,8 @@ export type TrackableEventName =
   | 'revenue_tab_click'
   | 'pricing_form_submit'
   | 'whatsapp_click'
-  | 'audit_booked';
+  | 'audit_booked'
+  | 'live_demo_click';
 
 const CONSENT_STORAGE_KEY = 'cgh_cookie_consent_v1';
 const CONSENT_EVENT_NAME = 'cgh:cookie-consent-change';
