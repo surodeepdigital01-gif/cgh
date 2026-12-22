@@ -274,7 +274,12 @@ export const AboutPage: React.FC = () => {
                   <h4 className="font-serif font-bold text-[#070D1A] text-sm">
                     60-Second Intro with Surodeep Oraon
                   </h4>
-                  <button onClick={() => setVideoModalOpen(false)} className="p-1 cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setVideoModalOpen(false)}
+                    aria-label="Close intro video"
+                    className="p-1 cursor-pointer"
+                  >
                     <X className="w-5 h-5" />
                   </button>
                 </div>

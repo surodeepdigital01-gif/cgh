@@ -8,14 +8,13 @@ export const FloatingWhatsApp: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [msg, setMsg] = useState('');
 
-  const handleSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    const encoded = encodeURIComponent(
-      msg.trim() ||
-        'Hello Clinic Growth Helpers, I run a healthcare clinic in India and would like to learn more about your done-for-you patient growth system.'
-    );
+  const whatsappUrl = `https://wa.me/918293471447?text=${encodeURIComponent(
+    msg.trim() ||
+      'Hello Clinic Growth Helpers, I run a healthcare clinic in India and would like to learn more about your done-for-you patient growth system.'
+  )}`;
+
+  const handleChatClick = () => {
     trackEvent('whatsapp_click', { location: 'floating_widget' });
-    window.open(`https://wa.me/918293471447?text=${encoded}`, '_blank');
     setIsOpen(false);
   };
 
@@ -66,7 +65,7 @@ export const FloatingWhatsApp: React.FC = () => {
                     </p>
                   </div>
 
-                  <form onSubmit={handleSend} className="space-y-2.5">
+                  <div className="space-y-2.5">
                     <input
                       type="text"
                       value={msg}
@@ -74,14 +73,17 @@ export const FloatingWhatsApp: React.FC = () => {
                       placeholder="Type your clinic city or question..."
                       className="w-full min-h-[44px] px-3 py-2 text-xs bg-[#070D1A] text-[#FAF8F5] border border-white/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#14B8A6] placeholder:text-[#FAF8F5]/40"
                     />
-                    <button
-                      type="submit"
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleChatClick}
                       className="w-full min-h-[44px] py-2.5 px-3 bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer transition-colors"
                     >
                       <span>Start Chat on WhatsApp</span>
                       <Send className="w-3.5 h-3.5" />
-                    </button>
-                  </form>
+                    </a>
+                  </div>
 
                   <p className="text-[11px] text-[#FAF8F5]/60 text-center flex items-center justify-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#14B8A6]" />

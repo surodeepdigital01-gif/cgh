@@ -17,7 +17,9 @@ import { useRouter } from '../router/Router.tsx';
 export const SolutionSection: React.FC = () => {
   const { navigate } = useRouter();
   const [activeId, setActiveId] = useState<string>(siteConfig.services[0].id);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
+  const highlightedId = hoveredId ?? activeId;
   const activePillar =
     siteConfig.services.find((s) => s.id === activeId) || siteConfig.services[0];
 
@@ -89,32 +91,38 @@ export const SolutionSection: React.FC = () => {
         </div>
 
         {/* Interactive 5-Pillar Tab Strip with Framer Motion layoutId */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8"
+          onMouseLeave={() => setHoveredId(null)}
+        >
           {siteConfig.services.map((pillar) => {
-            const isActive = pillar.id === activeId;
+            const isHighlighted = pillar.id === highlightedId;
             return (
               <button
                 key={pillar.id}
                 type="button"
                 onClick={() => setActiveId(pillar.id)}
+                onMouseEnter={() => setHoveredId(pillar.id)}
+                onFocus={() => setHoveredId(pillar.id)}
+                onBlur={() => setHoveredId(null)}
                 className={`relative text-left p-4 rounded-2xl border transition-colors cursor-pointer flex flex-col justify-between min-h-[104px] ${
-                  isActive
+                  isHighlighted
                     ? 'border-[#14B8A6] text-[#FAF8F5]'
-                    : 'bg-white/75 border-[#070D1A]/10 text-[#070D1A] hover:bg-white hover:border-[#14B8A6]/40'
+                    : 'bg-white/75 border-[#070D1A]/10 text-[#070D1A] hover:border-[#14B8A6]/40'
                 }`}
               >
-                {isActive && (
+                {isHighlighted && (
                   <motion.div
                     layoutId="pillar-tab"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     className="absolute inset-0 bg-[#0B1324] rounded-2xl shadow-lg"
                   />
                 )}
 
                 <div className="relative z-10 flex items-center justify-between gap-2 w-full mb-2">
                   <span
-                    className={`font-mono text-xs font-bold uppercase tracking-wider ${
-                      isActive ? 'text-[#14B8A6]' : 'text-[#0F8F83]'
+                    className={`font-mono text-xs font-bold uppercase tracking-wider transition-colors ${
+                      isHighlighted ? 'text-[#14B8A6]' : 'text-[#0F8F83]'
                     }`}
                   >
                     Pillar {pillar.number}
@@ -127,7 +135,11 @@ export const SolutionSection: React.FC = () => {
                 </div>
 
                 <div className="relative z-10 flex items-center gap-2.5">
-                  <span className={isActive ? 'text-[#14B8A6]' : 'text-[#0F8F83]'}>
+                  <span
+                    className={`transition-colors ${
+                      isHighlighted ? 'text-[#14B8A6]' : 'text-[#0F8F83]'
+                    }`}
+                  >
                     {getPillarIcon(pillar.id, 'w-4 h-4 shrink-0')}
                   </span>
                   <span className="font-serif font-bold text-sm leading-snug">

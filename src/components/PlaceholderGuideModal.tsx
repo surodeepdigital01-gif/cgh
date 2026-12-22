@@ -31,6 +31,7 @@ export const PlaceholderGuideModal: React.FC<PlaceholderGuideModalProps> = ({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="text-[#F6F1E9]/60 hover:text-[#F6F1E9] p-1 rounded-md cursor-pointer"
             aria-label="Close checklist"
