@@ -428,7 +428,7 @@ export const Hero: React.FC = () => {
       </div>
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start lg:items-start">
           {/* Left Column: Authority Positioning, Cleanly Spaced Headline & Dual CTAs */}
           <div className="lg:col-span-7 space-y-6">
             {/* Eyebrow pill */}
@@ -572,7 +572,7 @@ export const Hero: React.FC = () => {
                   {/* Frosted Dark Slate Clinic Demo Card */}
                   <div className="bg-[#111B2E]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 shadow-[0_24px_60px_rgba(7,13,26,0.75)] flex flex-col">
                     {/* Header */}
-                    <div className="bg-[#0B1324] px-4 py-3.5 flex items-center justify-between border-b border-white/10">
+                    <div className="shrink-0 bg-[#0B1324] px-4 py-3.5 flex items-center justify-between border-b border-white/10">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-[#14B8A6] flex items-center justify-center font-bold text-[#070D1A] text-xs shrink-0">
                           ASC
@@ -595,8 +595,8 @@ export const Hero: React.FC = () => {
                     </div>
 
                     {/* Chat Thread */}
-                    <div className="p-4 space-y-3 bg-[#070D1A]/70 min-h-[370px] flex flex-col justify-end">
-                      <div className="flex justify-center">
+                    <div className="flex-1 h-[420px] min-h-[420px] max-h-[420px] overflow-y-auto p-4 space-y-3 bg-[#070D1A]/70 flex flex-col justify-end">
+                      <div className="shrink-0 flex justify-center">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#111B2E] border border-white/10 text-[10px] text-[#F7F3E9]/70 font-mono">
                           <Clock className="w-3 h-3 text-[#14B8A6]" />
                           8:42 PM (AFTER OPD HOURS)
@@ -673,7 +673,7 @@ export const Hero: React.FC = () => {
                     </div>
 
                     {/* Footer Input Mock */}
-                    <div className="bg-[#0B1324] px-3.5 py-2.5 flex items-center gap-2 border-t border-white/10">
+                    <div className="shrink-0 bg-[#0B1324] px-3.5 py-2.5 flex items-center gap-2 border-t border-white/10">
                       <div className="flex-1 bg-[#111B2E] rounded-full px-3.5 py-1.5 text-[11px] text-[#F7F3E9]/70 flex items-center justify-between border border-white/10">
                         <span>Appointment Confirmed ✓</span>
                         <MessageSquare className="w-3.5 h-3.5 text-[#14B8A6]" />
