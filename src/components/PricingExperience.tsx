@@ -2,392 +2,503 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   CheckCircle2,
-  ArrowRight,
   PhoneCall,
+  MessageSquare,
   Sparkles,
   ShieldCheck,
+  Building2,
+  Zap,
+  Globe,
   Clock,
-  TrendingUp,
-  Layers,
-  Award,
+  Lock,
 } from 'lucide-react';
 import { useRouter } from '../router/Router.tsx';
-import { FORM_FALLBACK_WHATSAPP } from '../config/siteConfig.ts';
+import { trackEvent } from '../utils/analytics.ts';
 
 /**
  * Retained export for downstream route imports.
  */
 export const PRICING_WEBHOOK_URL = 'https://formspree.io/f/YOUR_PRICING_WEBHOOK_ID';
 
-export type BillingOptionId = 'standard' | 'advance';
+export type BillingOptionId = 'starter' | 'growth-max' | 'enterprise';
 
-interface BillingOption {
-  id: BillingOptionId;
+interface PlanUsageItem {
   label: string;
-  badge?: string;
-  headlinePrice: string;
-  effectiveMonthly: string;
-  whatsappContext: string;
+  value: string;
+  note?: string;
+  icon: 'phone' | 'whatsapp' | 'info';
 }
 
-const SPECIALTY_STRIP = [
-  'Orthopedics & Joint Replacement',
-  'IVF & Fertility',
-  'Hair Transplant',
-  'Dental Implants & Aligners',
-  'Aesthetic Dermatology',
+interface PricingPlan {
+  id: BillingOptionId;
+  eyebrow: string;
+  name: string;
+  badge: string;
+  isPopular?: boolean;
+  setupLabel: string;
+  setupPrice: string;
+  setupMeta: string;
+  retainerPrice: string;
+  retainerMeta: string;
+  annualPill: string;
+  usageBoxTitle: string;
+  usageItems: PlanUsageItem[];
+  deliverablesLead?: string;
+  deliverables: string[];
+  ctaLabel: string;
+  contactNotes: string;
+}
+
+const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'starter',
+    eyebrow: 'Plan 01 · Starter',
+    name: 'Starter Growth System',
+    badge: 'Best for Solo & Single-Location Clinics',
+    setupLabel: 'One-Time Setup',
+    setupPrice: '₹45,000',
+    setupMeta: '+ 18% GST',
+    retainerPrice: '₹22,000 / month',
+    retainerMeta: '+ 18% GST • 12-Month Contract',
+    annualPill: 'Total 1-Year Value: ₹3,09,000 (+ GST)',
+    usageBoxTitle: 'Included Monthly AI Usage Limits',
+    usageItems: [
+      {
+        label: 'AI Call Receptionist:',
+        value: 'Up to 400 mins / month',
+        note: '≈ 200–250 average patient calls',
+        icon: 'phone',
+      },
+      {
+        label: 'AI WhatsApp Bot:',
+        value: 'Up to 3,000 conversations / month',
+        note: 'Official Meta Cloud API',
+        icon: 'whatsapp',
+      },
+      {
+        label: 'Extra Usage:',
+        value: 'Billed strictly at actuals (no markup)',
+        icon: 'info',
+      },
+    ],
+    deliverables: [
+      'Sub-Second Mobile-First Authority Website (100% Clinic-Owned Code)',
+      '24/7 Official WhatsApp Business API Concierge (<5s triage & booking)',
+      '24/7 Bilingual AI Voice Call Receptionist (English, Hindi & Bengali)',
+      'Google Business Profile & Local Map Pack Optimization',
+      'Lead CRM, Call Recordings & 45-Min Reception Handoff Training',
+    ],
+    ctaLabel: 'Start Starter Plan →',
+    contactNotes: 'Interested in Plan 1: Starter Growth System (₹45,000 setup + ₹22,000/mo + GST)',
+  },
+  {
+    id: 'growth-max',
+    eyebrow: 'Plan 02 · Growth Max',
+    name: 'Growth Max Engine',
+    badge: 'For High-Ticket Derm, Dental, Ortho & IVF (1–2 Branches)',
+    isPopular: true,
+    setupLabel: 'One-Time Setup',
+    setupPrice: '₹95,000',
+    setupMeta: '+ 18% GST',
+    retainerPrice: '₹42,000 / month',
+    retainerMeta: '+ 18% GST • 12-Month Contract',
+    annualPill: 'Total 1-Year Value: ₹5,99,000 (+ GST) • Targeting 40% Lift',
+    usageBoxTitle: 'Included Monthly AI Usage Limits',
+    usageItems: [
+      {
+        label: 'AI Call Receptionist:',
+        value: 'Up to 1,000 mins / month',
+        note: '≈ 500–650 average patient calls',
+        icon: 'phone',
+      },
+      {
+        label: 'AI WhatsApp Bot:',
+        value: 'Up to 10,000 conversations / month',
+        note: 'Official Meta Cloud API',
+        icon: 'whatsapp',
+      },
+      {
+        label: 'Extra Usage:',
+        value: 'Billed strictly at actuals (no markup)',
+        icon: 'info',
+      },
+    ],
+    deliverablesLead: 'Everything in Starter, PLUS:',
+    deliverables: [
+      'Meta & Google Search Ads Management + Treatment Landing Pages (ad spend paid directly to Meta/Google)',
+      'Doctor Authority Studio (Monthly NMC-compliant scripted reels & carousels)',
+      'Automated 6-Month Patient Recall & Google Review Engine',
+      'Dedicated Growth Engineer + Monthly Executive ROI Reviews',
+    ],
+    ctaLabel: 'Claim Growth Max Partnership →',
+    contactNotes: 'Interested in Plan 2: Growth Max Engine (₹95,000 setup + ₹42,000/mo + GST)',
+  },
+  {
+    id: 'enterprise',
+    eyebrow: 'Plan 03 · Enterprise',
+    name: 'Enterprise / Multi-Branch',
+    badge: 'For 3+ Branches, Chains & Specialty Hospitals',
+    setupLabel: 'One-Time Setup',
+    setupPrice: 'Starting ₹1,50,000',
+    setupMeta: '+ 18% GST',
+    retainerPrice: 'Starting ₹85,000 / month',
+    retainerMeta: '+ 18% GST • Custom SLA',
+    annualPill: 'Custom ₹12L–₹20L / year Infrastructure',
+    usageBoxTitle: 'Included Monthly AI Usage Limits',
+    usageItems: [
+      {
+        label: 'AI Call Receptionist:',
+        value: 'Custom Pool (2,500+ mins / month)',
+        icon: 'phone',
+      },
+      {
+        label: 'AI WhatsApp Bot:',
+        value: 'Custom Pool (25,000+ conversations / month)',
+        icon: 'whatsapp',
+      },
+      {
+        label: 'Routing:',
+        value: 'Multi-branch smart call & specialty routing',
+        icon: 'info',
+      },
+    ],
+    deliverables: [
+      'Everything in Growth Max across multiple locations',
+      'Custom EHR / Clinic Management Software API Integration',
+      'Dedicated Account Director & Priority Engineering Support',
+      'Custom AI Voice Personas & Regional Languages',
+    ],
+    ctaLabel: 'Request Custom Proposal →',
+    contactNotes:
+      'Interested in Plan 3: Enterprise / Multi-Branch (Starting ₹1,50,000 setup + ₹85,000/mo + GST)',
+  },
 ];
 
-const BILLING_OPTIONS: BillingOption[] = [
+const FAIR_BILLING_ROWS = [
   {
-    id: 'standard',
-    label: 'Standard Annual Plan',
-    headlinePrice: '₹20,00,000 / year',
-    effectiveMonthly: '₹1.67L / month effective · ₹5L × 4 quarterly or ₹10L × 2 semi-annual',
-    whatsappContext: 'Standard Annual Plan (₹20,00,000/yr)',
+    resource: 'AI Call Receptionist Minutes',
+    starter: '400 mins/mo',
+    growthMax: '1,000 mins/mo',
+    enterprise: '2,500+ mins/mo',
   },
   {
-    id: 'advance',
-    label: 'Full Advance Payment',
-    badge: '10% OFF · SAVE ₹2,00,000',
-    headlinePrice: '₹18,00,000 / year',
-    effectiveMonthly: '₹1.50L / month effective · one-time annual payment',
-    whatsappContext: 'Full Advance Payment (₹18,00,000/yr · 10% Off, Save ₹2,00,000)',
-  },
-];
-
-const DELIVERABLES = [
-  'Sub-Second Mobile-First Authority Website (100% Clinic-Owned Code)',
-  '24/7 Official Meta WhatsApp Business API Concierge (<5s reply & triage)',
-  '24/7 Trilingual AI Voice Call Receptionist (English, Hindi & Bengali)',
-  'Google Business Profile & Local Map Pack Dominance',
-  'Patient Acquisition Ads Engine (Meta + Google Search + high-converting landing pages)',
-  'Doctor Authority Studio (monthly scripted reels & NMC-compliant carousels)',
-  'Multi-Branch & Multi-Doctor Smart Routing',
-  'Automated Patient Recall, No-Show Recovery & Google Review Engine',
-  'Lead CRM, Call Recording Dashboard & Reception Handoff Training',
-  'Dedicated Growth Engineer + Bi-Weekly Executive ROI Reviews',
-  'Full 12 Months of System, Ad Funnel & AI Maintenance Included',
-];
-
-const BILLING_TIMELINE = [
-  {
-    phase: 'Months 1–3',
-    badge: '14-Day Turnkey Launch',
-    title: 'Full Build & Launch',
-    description:
-      'Full installation, AI Voice & WhatsApp live, Google/Meta ads activated, Day-90 KPI audit.',
+    resource: 'AI WhatsApp Bot Conversations',
+    starter: '3,000/mo',
+    growthMax: '10,000/mo',
+    enterprise: '25,000+/mo',
   },
   {
-    phase: 'Months 4–6',
-    badge: 'Break-Even & Compounding',
-    title: 'Velocity & Lower CAC',
-    description:
-      'High-ticket bookings hit velocity while organic SEO steadily lowers patient acquisition cost.',
+    resource: 'Overage Billing (If Exceeded)',
+    starter: 'Actual Telecom/API Cost',
+    growthMax: 'Actual Telecom/API Cost',
+    enterprise: 'Custom Volume Rate',
   },
   {
-    phase: 'Months 7–12',
-    badge: 'Full-Velocity Scale & Ownership',
-    title: 'Compounding Market Leadership',
-    description:
-      'Predictable multi-channel patient flow, automated recalls, and 100% permanent ownership of all code, domains, ad accounts, and CRM data.',
+    resource: 'Meta / Google Ad Spend',
+    starter: 'Optional (Direct)',
+    growthMax: 'Paid Direct by Clinic',
+    enterprise: 'Paid Direct by Clinic',
+  },
+  {
+    resource: 'Website & CRM Data Ownership',
+    starter: '100% Clinic Owned',
+    growthMax: '100% Clinic Owned',
+    enterprise: '100% Clinic Owned',
   },
 ];
 
 export interface PricingExperienceProps {
-  planId?: BillingOptionId;
-  onPlanIdChange?: (id: BillingOptionId) => void;
+  clinicName?: string;
+  specialtyLabel?: string;
+  city?: string;
   onSeeProjection?: () => void;
 }
 
 export const PricingExperience: React.FC<PricingExperienceProps> = ({
-  planId: controlledPlanId,
-  onPlanIdChange,
-  onSeeProjection,
+  clinicName,
+  specialtyLabel,
+  city,
 }) => {
   const { navigate } = useRouter();
-  const [internalOption, setInternalOption] = useState<BillingOptionId>('advance');
+  const [hoveredPlanId, setHoveredPlanId] = useState<BillingOptionId | null>(null);
 
-  const selectedOption: BillingOptionId = controlledPlanId ?? internalOption;
-  const setSelectedOption = (id: BillingOptionId) => {
-    if (onPlanIdChange) onPlanIdChange(id);
-    else setInternalOption(id);
+  const handlePlanSelect = (plan: PricingPlan) => {
+    trackEvent('pricing_form_submit', {
+      plan: plan.id,
+      specialty: specialtyLabel || 'unspecified',
+      city: city || 'unspecified',
+    });
+    const clinicContext = clinicName ? ` for ${clinicName}` : '';
+    const locationContext = city ? ` (${city})` : '';
+    navigate('/contact', {
+      specialty: specialtyLabel || '',
+      notes: `${plan.contactNotes}${clinicContext}${locationContext}`,
+    });
   };
 
-  const activeOption =
-    BILLING_OPTIONS.find((opt) => opt.id === selectedOption) || BILLING_OPTIONS[1];
-
-  const claimWhatsAppUrl = `https://wa.me/${FORM_FALLBACK_WHATSAPP}?text=${encodeURIComponent(
-    `Hello Clinic Growth Helpers, I would like to claim the Revenue Dominance System 12-Month Partnership on the ${activeOption.whatsappContext} plan.`
-  )}`;
-
-  const handleProjectionClick = () => {
-    if (onSeeProjection) {
-      onSeeProjection();
+  const handleAuditScroll = () => {
+    const auditEl = document.getElementById('book-audit');
+    if (auditEl) {
+      auditEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      navigate('/#revenue-prediction');
+      navigate('/contact', {
+        notes: 'Requested Free 8:42 PM Secret-Shopper Clinic Audit from Pricing',
+      });
     }
   };
 
   return (
-    <div className="space-y-12">
-      {/* Flagship Single All-Inclusive Pricing Card */}
+    <div className="space-y-10">
+      {/* Three Turnkey Plan Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {PRICING_PLANS.map((plan, idx) => {
+          const isPopular = Boolean(plan.isPopular);
+          const isHovered = hoveredPlanId === plan.id;
+
+          return (
+            <motion.div
+              key={plan.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => setHoveredPlanId(plan.id)}
+              onMouseLeave={() => setHoveredPlanId(null)}
+              className={`relative rounded-3xl flex flex-col h-full overflow-hidden transition-all duration-300 ${
+                isPopular
+                  ? 'bg-[#070D1A] text-[#FAF8F5] border-2 border-[#14B8A6] shadow-[0_0_52px_rgba(20,184,166,0.22)] lg:-translate-y-1'
+                  : `bg-[#111B2E] text-[#FAF8F5] border ${
+                      isHovered ? 'border-[#14B8A6]/60' : 'border-white/10'
+                    } shadow-[0_20px_50px_rgba(7,13,26,0.22)]`
+              }`}
+            >
+              {/* Subtle Top Glow Strip for Growth Max */}
+              {isPopular && (
+                <div className="bg-[#14B8A6] px-5 py-2 flex items-center justify-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-[0.12em] text-[#070D1A]">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                  <span>MOST POPULAR</span>
+                </div>
+              )}
+
+              <div className="p-6 sm:p-7 flex flex-col flex-1 gap-6">
+                {/* Plan Title & Badge */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#14B8A6]">
+                      {plan.id === 'starter' ? (
+                        <Zap className="w-3.5 h-3.5 shrink-0" />
+                      ) : plan.id === 'growth-max' ? (
+                        <Globe className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <Building2 className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                      <span>{plan.eyebrow}</span>
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-tight">
+                    {plan.name}
+                  </h3>
+
+                  <p className="inline-flex items-center px-3 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-medium text-[#FAF8F5]/85 leading-snug">
+                    {plan.badge}
+                  </p>
+                </div>
+
+                {/* Pricing Figures */}
+                <div className="space-y-4 pb-5 border-b border-white/10">
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#FAF8F5]/55 block">
+                      {plan.setupLabel}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-mono text-2xl sm:text-[26px] font-bold tabular-nums text-[#FAF8F5]">
+                        {plan.setupPrice}
+                      </span>
+                      <span className="text-xs italic text-[#FAF8F5]/60">
+                        ({plan.setupMeta})
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#FAF8F5]/55 block">
+                      Monthly Retainer
+                    </span>
+                    <p
+                      className={`font-mono text-xl sm:text-2xl font-bold tabular-nums ${
+                        isPopular ? 'text-[#14B8A6]' : 'text-[#5EEAD4]'
+                      }`}
+                    >
+                      {plan.retainerPrice}
+                    </p>
+                    <p className="text-xs italic text-[#FAF8F5]/60">{plan.retainerMeta}</p>
+                  </div>
+
+                  {/* Total Annual Pill */}
+                  <div
+                    className={`rounded-xl px-3.5 py-2 text-xs font-mono font-semibold tabular-nums leading-snug ${
+                      isPopular
+                        ? 'bg-[#14B8A6]/15 border border-[#14B8A6]/45 text-[#5EEAD4]'
+                        : 'bg-[#070D1A]/80 border border-white/10 text-[#FAF8F5]/90'
+                    }`}
+                  >
+                    {plan.annualPill}
+                  </div>
+                </div>
+
+                {/* Highlighted AI Usage Limits Box */}
+                <div
+                  className={`rounded-2xl p-4 space-y-2.5 border ${
+                    isPopular
+                      ? 'bg-[#111B2E]/90 border-[#14B8A6]/45'
+                      : 'bg-[#070D1A]/70 border-[#14B8A6]/30'
+                  }`}
+                >
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#14B8A6] block">
+                    {plan.usageBoxTitle}
+                  </span>
+
+                  <ul className="space-y-2.5 text-xs leading-relaxed">
+                    {plan.usageItems.map((item) => (
+                      <li key={item.label} className="flex items-start gap-2">
+                        {item.icon === 'phone' ? (
+                          <PhoneCall className="w-3.5 h-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                        ) : item.icon === 'whatsapp' ? (
+                          <MessageSquare className="w-3.5 h-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                        ) : (
+                          <Clock className="w-3.5 h-3.5 text-[#14B8A6] shrink-0 mt-0.5" />
+                        )}
+                        <div className="min-w-0">
+                          <span className="text-[#FAF8F5]/75">{item.label} </span>
+                          <strong className="text-[#FAF8F5] font-semibold">{item.value}</strong>
+                          {item.note && (
+                            <span className="block text-[11px] italic text-[#FAF8F5]/55">
+                              ({item.note})
+                            </span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Deliverables */}
+                <div className="space-y-3 flex-1">
+                  {plan.deliverablesLead && (
+                    <p className="text-xs font-mono font-bold uppercase tracking-wider text-[#14B8A6]">
+                      {plan.deliverablesLead}
+                    </p>
+                  )}
+                  <ul className="space-y-2.5 text-sm text-[#FAF8F5]/85 leading-snug">
+                    {plan.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#14B8A6] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* CTA Pinned to Bottom */}
+                <button
+                  type="button"
+                  onClick={() => handlePlanSelect(plan)}
+                  className={`mt-auto w-full min-h-[50px] px-5 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer text-center ${
+                    isPopular
+                      ? 'bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] shadow-[0_10px_28px_rgba(20,184,166,0.3)]'
+                      : 'bg-white/[0.08] hover:bg-[#14B8A6] text-[#FAF8F5] hover:text-[#070D1A] border border-white/15 hover:border-[#14B8A6]'
+                  }`}
+                >
+                  <span>{plan.ctaLabel}</span>
+                </button>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* AI Usage & Fair Billing Comparison Bar */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-3xl bg-[#070D1A] text-[#FAF8F5] border-2 border-[#14B8A6]/60 shadow-[0_24px_64px_rgba(7,13,26,0.32)] overflow-hidden"
+        transition={{ duration: 0.45, delay: 0.16 }}
+        className="rounded-3xl bg-[#070D1A] text-[#FAF8F5] border border-white/10 shadow-[0_20px_50px_rgba(7,13,26,0.22)] overflow-hidden"
       >
-        {/* Top Accent Strip: One Price For All 5 Specialties */}
-        <div className="px-6 sm:px-10 py-5 bg-[#0B1324] border-b border-white/10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.08em] text-[#14B8A6] shrink-0">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>One Price For All 5 Specialties</span>
-            </span>
-
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs sm:text-[13px] text-[#FAF8F5]/80 font-sans">
-              {SPECIALTY_STRIP.map((spec, idx) => (
-                <React.Fragment key={spec}>
-                  {idx > 0 && (
-                    <span className="text-[#14B8A6]/70" aria-hidden="true">
-                      ·
-                    </span>
-                  )}
-                  <span className="whitespace-nowrap font-medium">{spec}</span>
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Main Card Body */}
-        <div className="p-6 sm:p-10 lg:p-12 space-y-9">
-          {/* Header & Title */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10">
-            <div className="space-y-2.5 max-w-2xl">
-              <span className="label-eyebrow text-[#14B8A6] block">
-                All-Inclusive 12-Month Partnership
-              </span>
-              <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-tight">
-                Revenue Dominance System
-              </h3>
-              <p className="text-sm sm:text-base text-[#FAF8F5]/75 leading-relaxed font-sans">
-                Complete patient acquisition infrastructure, 24/7 trilingual AI front desk, paid ads engine, doctor authority studio, and dedicated growth engineering under one unified annual fee.
-              </p>
-            </div>
-
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#14B8A6]/15 border border-[#14B8A6]/35 text-xs font-mono font-semibold text-[#5EEAD4] self-start lg:self-auto shrink-0 whitespace-nowrap">
-              <Award className="w-4 h-4 text-[#14B8A6]" />
-              <span>12 Months Maintenance Included</span>
-            </div>
-          </div>
-
-          {/* Interactive 2-Option Payment Toggle */}
-          <div className="space-y-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-1.5 rounded-2xl bg-[#0B1324] border border-white/10">
-              {BILLING_OPTIONS.map((option) => {
-                const isSelected = selectedOption === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => setSelectedOption(option.id)}
-                    aria-pressed={isSelected}
-                    className={`relative rounded-xl p-5 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] ${
-                      isSelected ? 'text-[#070D1A]' : 'text-[#FAF8F5] hover:bg-white/[0.04]'
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="unified-pricing-option"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 bg-[#14B8A6] rounded-xl shadow-md"
-                      />
-                    )}
-                    <div className="relative z-10 space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-sans font-bold text-sm sm:text-base">
-                          {option.label}
-                        </span>
-                        {option.badge && (
-                          <span
-                            className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded whitespace-nowrap ${
-                              isSelected
-                                ? 'bg-[#070D1A] text-[#5EEAD4]'
-                                : 'bg-[#10B981]/20 text-[#5EEAD4]'
-                            }`}
-                          >
-                            {option.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p
-                        className={`font-mono text-xl sm:text-2xl font-bold tabular-nums ${
-                          isSelected ? 'text-[#070D1A]' : 'text-[#5EEAD4]'
-                        }`}
-                      >
-                        {option.headlinePrice}
-                      </p>
-                      <p
-                        className={`text-xs font-sans leading-relaxed ${
-                          isSelected ? 'text-[#070D1A]/85 font-medium' : 'text-[#FAF8F5]/65'
-                        }`}
-                      >
-                        {option.effectiveMonthly}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Price Spotlight Box */}
-            <div className="rounded-2xl bg-[#111B2E]/90 border border-[#14B8A6]/35 p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#14B8A6]">
-                    {activeOption.label}
-                  </span>
-                  {activeOption.badge && (
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#10B981] text-[#070D1A]">
-                      {activeOption.badge}
-                    </span>
-                  )}
-                </div>
-                <p className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold tabular-nums text-[#FAF8F5] tracking-tight">
-                  {activeOption.headlinePrice}
-                </p>
-                <p className="text-sm text-[#5EEAD4] font-medium font-mono tabular-nums">
-                  {activeOption.effectiveMonthly}
-                </p>
-                <p className="text-xs text-[#FAF8F5]/60 pt-1 leading-relaxed max-w-2xl">
-                  Excludes 18% GST and direct Google/Meta ad spend (paid directly to platforms with zero agency markup).
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <a
-                  href={claimWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group min-h-[50px] px-7 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-[0_10px_28px_rgba(20,184,166,0.28)] whitespace-nowrap"
-                >
-                  <span>Claim Annual Partnership →</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate('/contact', {
-                      notes: `Inquiry for Revenue Dominance System — ${activeOption.whatsappContext}`,
-                    })
-                  }
-                  className="min-h-[50px] px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-[#FAF8F5] border border-white/20 font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <PhoneCall className="w-4 h-4 text-[#14B8A6]" />
-                  <span>Book Free Clinic Audit</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* All-Inclusive Deliverables (Clean 2-Column Checklist) */}
-          <div className="pt-2 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-              <span className="label-eyebrow text-[#14B8A6]">
-                All-Inclusive Deliverables Included Inside One Partnership
-              </span>
-              <span className="text-xs font-mono text-[#FAF8F5]/60">
-                100% Done-For-You · Zero Hidden Tiers
-              </span>
-            </div>
-
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 text-sm sm:text-[15px] text-[#FAF8F5]/90">
-              {DELIVERABLES.map((item) => (
-                <li key={item} className="flex items-start gap-3 leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* 12-Month Partnership Billing & ROI Timeline */}
-      <div className="rounded-3xl bg-white border border-[#070D1A]/10 shadow-sm p-6 sm:p-8 lg:p-10 space-y-8 text-[#070D1A]">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#070D1A]/10 pb-6">
+        <div className="px-6 sm:px-8 py-5 bg-[#0B1324] border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span className="label-eyebrow text-[#0F8F83] block mb-2">
-              Zero Billing Surprises
+            <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#14B8A6] block mb-1">
+              Transparent Usage Quotas
             </span>
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#070D1A]">
-              12-Month Partnership Billing &amp; ROI Timeline
+            <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#FAF8F5]">
+              AI Usage &amp; Fair Billing
             </h3>
           </div>
-          <span className="text-xs font-mono text-[#070D1A]/65 bg-[#F7F3E9] px-3 py-1.5 rounded-lg border border-[#070D1A]/10 self-start md:self-auto">
-            Revenue Dominance System · 100% Ownership
+          <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#5EEAD4] bg-[#14B8A6]/10 border border-[#14B8A6]/30 px-3 py-1.5 rounded-lg self-start sm:self-auto whitespace-nowrap">
+            <Lock className="w-3.5 h-3.5 text-[#14B8A6]" />
+            <span>Zero Markup on Actuals</span>
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {BILLING_TIMELINE.map((stage, idx) => (
-            <div
-              key={stage.phase}
-              className="p-6 rounded-2xl bg-[#FAF8F5] border border-[#070D1A]/10 flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F8F83] flex items-center gap-1.5">
-                    {idx === 0 ? (
-                      <Clock className="w-3.5 h-3.5 text-[#14B8A6]" />
-                    ) : idx === 1 ? (
-                      <TrendingUp className="w-3.5 h-3.5 text-[#14B8A6]" />
-                    ) : (
-                      <Layers className="w-3.5 h-3.5 text-[#14B8A6]" />
-                    )}
-                    <span>{stage.phase}</span>
-                  </span>
-                  <span className="text-[11px] font-mono font-semibold text-[#070D1A] bg-[#14B8A6]/15 border border-[#14B8A6]/30 px-2.5 py-0.5 rounded">
-                    {stage.badge}
-                  </span>
-                </div>
-
-                <h4 className="text-lg font-serif font-bold text-[#070D1A] leading-snug">
-                  {stage.title}
-                </h4>
-
-                <p className="text-sm text-[#070D1A]/75 leading-relaxed font-sans">
-                  {stage.description}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-white/10 bg-[#111B2E]/60">
+                <th className="py-3.5 px-6 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FAF8F5]/65">
+                  Resource
+                </th>
+                <th className="py-3.5 px-5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FAF8F5]/85">
+                  Starter
+                </th>
+                <th className="py-3.5 px-5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#14B8A6] bg-[#14B8A6]/[0.09] border-x border-[#14B8A6]/20">
+                  Growth Max
+                </th>
+                <th className="py-3.5 px-6 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FAF8F5]/85">
+                  Enterprise
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10 font-sans">
+              {FAIR_BILLING_ROWS.map((row) => (
+                <tr
+                  key={row.resource}
+                  className="hover:bg-white/[0.03] transition-colors"
+                >
+                  <td className="py-4 px-6 font-medium text-[#FAF8F5]">
+                    {row.resource}
+                  </td>
+                  <td className="py-4 px-5 font-mono text-xs sm:text-[13px] tabular-nums text-[#FAF8F5]/80">
+                    {row.starter}
+                  </td>
+                  <td className="py-4 px-5 font-mono text-xs sm:text-[13px] font-semibold tabular-nums text-[#5EEAD4] bg-[#14B8A6]/[0.07] border-x border-[#14B8A6]/20">
+                    {row.growthMax}
+                  </td>
+                  <td className="py-4 px-6 font-mono text-xs sm:text-[13px] tabular-nums text-[#FAF8F5]/85">
+                    {row.enterprise}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Real-World ROI Break-Even Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[#070D1A] text-[#FAF8F5] border border-[#14B8A6]/35 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#14B8A6]">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Real-World ROI Break-Even</span>
+      {/* Bottom Trust Strip */}
+      <div className="rounded-3xl bg-white border border-[#070D1A]/10 shadow-sm px-6 sm:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-[#070D1A]">
+        <div className="flex items-start gap-3.5 max-w-3xl">
+          <div className="w-10 h-10 rounded-xl bg-[#070D1A] text-[#14B8A6] flex items-center justify-center shrink-0 mt-0.5">
+            <ShieldCheck className="w-5 h-5" />
           </div>
-          <p className="text-base sm:text-lg font-serif font-medium text-[#FAF8F5] leading-relaxed">
-            <strong className="text-[#14B8A6]">Why Your Revenue Dominance System Pays for Itself:</strong>{' '}
-            For high-ticket specialties (Orthopedics, IVF, Hair Transplant, Dental Implants), capturing just{' '}
-            <strong className="text-[#FAF8F5] font-semibold">~1 extra case per month</strong> covers your ₹1.50L/month effective Full Advance investment—turning every additional patient into high-margin clinic revenue.
+          <p className="text-sm sm:text-[15px] font-medium text-[#070D1A]/85 leading-relaxed">
+            No Hidden Per-Seat Fees • All prices exclude 18% GST • Zero Lock-In Traps — Your Clinic Permanently Owns Its Website Code, Domain &amp; Patient Database.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={handleProjectionClick}
-          className="min-h-[48px] px-6 py-3.5 rounded-xl bg-[#14B8A6] hover:bg-[#10B981] text-[#070D1A] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer whitespace-nowrap shadow-md"
+          onClick={handleAuditScroll}
+          className="min-h-[46px] px-6 py-3 rounded-xl bg-[#070D1A] hover:bg-[#111B2E] border border-[#070D1A] text-[#FAF8F5] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0 sm:whitespace-nowrap text-center"
         >
-          <span>See 12-Month ROI Projection</span>
-          <ArrowRight className="w-4 h-4" />
+          <span>Book Free 8:42 PM Clinic Audit →</span>
         </button>
       </div>
     </div>
